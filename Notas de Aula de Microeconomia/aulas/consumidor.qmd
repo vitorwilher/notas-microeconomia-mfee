@@ -1,0 +1,281 @@
+# O Problema do Consumidor
+
+No capítulo anterior, montamos as peças: o conjunto orçamentário $\Bset$, os axiomas sobre $\pref$ e a função utilidade $u$ que os representa. Agora colocamos o agente para **otimizar** — o primeiro dos três movimentos do curso. O problema do consumidor é escolher, dentro do orçamento, a cesta que maximiza a utilidade:
+$$
+\xstar\in\Bset\ \text{tal que}\ \xstar\pref\bx\ \text{para todo}\ \bx\in\Bset,
+$$
+que, dada a representação por utilidade, escrevemos como o **problema de maximização da utilidade** (UMP, *utility maximization problem*):
+$$
+\boxed{\ \max_{\bx\in\Rnpos}\ u(\bx)\quad\text{s.a.}\quad \bp\cdot\bx\le y.\ }
+$$
+
+A partir dele extrairemos a **demanda marshalliana** $\bx(\bp,y)$ e a **utilidade indireta** $\vfun(\bp,y)$. Em seguida estudaremos o **problema dual** — minimizar o gasto necessário para atingir um nível de utilidade — de onde saem a **função despesa** $\efun(\bp,u)$ e a **demanda hicksiana** $\xh(\bp,u)$. A ponte entre os dois mundos, a **dualidade**, culmina na **equação de Slutsky**, que decompõe o efeito de um preço sobre a demanda em substituição e renda. Este é o capítulo mais denso do curso; vale segui-lo com lápis na mão.
+
+## O problema de maximização da utilidade
+
+### Existência e unicidade
+
+Antes de resolver, garantimos que há o que resolver.
+
+::: {.callout-important title="Existência e unicidade da solução"}
+**Existência.** Se $y>0$ e $\bp\gg\mathbf 0$, o conjunto $\Bset=\{\bx\in\Rnpos:\bp\cdot\bx\le y\}$ é **não-vazio, fechado e limitado** — logo, **compacto**. Se $u$ é **contínua**, o UMP tem solução.
+
+**Unicidade.** Se as preferências são **estritamente convexas** (Axioma 5, i.e. $u$ estritamente quase-côncava), a solução é **única** — e podemos então escrevê-la como uma **função** $\bx(\bp,y)$.
+:::
+
+A existência é o Teorema de Weierstrass; a unicidade vem de a quase-concavidade estrita impedir dois ótimos distintos (a média deles seria estritamente melhor e factível). Sem unicidade, $\bx(\bp,y)$ seria uma *correspondência*; com ela, é uma função bem-definida.
+
+::: {.callout-note title="Ferramenta matemática — Weierstrass e quase-concavidade"}
+**Existência:** uma função contínua sobre um conjunto **compacto** atinge máximo (Weierstrass). **Unicidade:** $u$ é **estritamente quase-côncava** quando seus conjuntos contorno superior $\{\bx:u(\bx)\ge a\}$ são estritamente convexos; com restrição convexa, o argmax é único. *(Compacidade e Weierstrass: capítulo* Funções de Várias Variáveis*; quase-concavidade: capítulo* Otimização *das Notas de Matemática.)*
+:::
+
+### As condições de Kuhn-Tucker
+
+O UMP é uma maximização com uma restrição de desigualdade ($\bp\cdot\bx\le y$) e restrições de não-negatividade ($x_i\ge 0$). A ferramenta exata é **Kuhn-Tucker**. Seja $u$ continuamente diferenciável, estritamente quase-côncava, com $\nabla u(\bx)\neq\mathbf 0$. Monta-se o Lagrangeano com multiplicadores $\lambda$ (orçamento) e $\boldsymbol\mu$ (não-negatividade):
+$$
+\mathcal{L}(\bx,\lambda,\boldsymbol\mu)=u(\bx)+\lambda\,(y-\bp\cdot\bx)+\boldsymbol\mu\cdot\bx,
+$$
+e impõem-se as condições de **Kuhn-Tucker**:
+$$
+\begin{aligned}
+&\text{(CPO)}\quad \partial_i\mathcal{L}=\partial_iu(\xstar)-\lambda^* p_i+\mu_i^*=0,\quad i=1,\dots,n;\\
+&\text{(viabilidade)}\quad y-\bp\cdot\xstar\ge 0,\qquad x_i^*\ge 0;\\
+&\text{(folga complementar)}\quad \lambda^*\,(y-\bp\cdot\xstar)=0,\qquad \mu_i^*\,x_i^*=0;\\
+&\text{(sinais)}\quad \lambda^*\ge 0,\qquad \mu_i^*\ge 0.
+\end{aligned}
+$$
+
+Sob **não-saciedade local**, a restrição orçamentária é **ativa** ($\bp\cdot\xstar=y$, com $\lambda^*>0$). Para uma solução **interior** ($\xstar\gg\mathbf 0$, logo $\boldsymbol\mu^*=\mathbf 0$ por folga complementar), o Lagrangeano se reduz a
+$$
+\mathcal{L}(\bx,\lambda)=u(\bx)+\lambda\,(y-\bp\cdot\bx),
+$$
+e a CPO vira $\partial_iu(\xstar)=\lambda^* p_i$. Dividindo a condição do bem $i$ pela do bem $j$:
+$$
+\boxed{\ \frac{\partial_iu(\xstar)}{\partial_ju(\xstar)}=\frac{p_i}{p_j}\quad\Longleftrightarrow\quad \MRS_{ij}=\frac{p_i}{p_j}.\ }
+$$
+É a **tangência** prometida no fim do capítulo anterior: no ótimo interior, a taxa marginal de substituição iguala a razão de preços — a curva de indiferença tangencia a reta orçamentária. Resolver o problema é **expressar $(\bx,\lambda)$ em função de $(\bp,y)$**.
+
+::: {.callout-note title="Ferramenta matemática — Kuhn-Tucker e o multiplicador"}
+Quando a restrição é uma **desigualdade**, as condições de primeira ordem ganham as cláusulas de **folga complementar** ($\lambda\cdot(\text{folga})=0$) e de **sinal** ($\lambda\ge 0$): ou a restrição morde (e $\lambda>0$), ou sobra (e $\lambda=0$). O multiplicador $\lambda^*$ é a **utilidade marginal da renda** — veremos adiante, pelo teorema do envelope, que $\partial \vfun/\partial y=\lambda^*$. *(Lagrangeano, Kuhn-Tucker e interpretação do multiplicador estão no capítulo* Otimização com Restrição *das Notas de Matemática.)*
+:::
+
+::: {.callout-tip title="Condições suficientes"}
+As CPO são **necessárias**. Que elas sejam **suficientes** — que o ponto crítico seja de fato o máximo global — vem da **quase-concavidade** de $u$: se $(\xstar,\lambda^*)\gg\mathbf 0$ resolve o sistema e $u$ é quase-côncava, então $\xstar$ resolve o UMP. (Prova no apêndice: se existisse $\hat{\bx}$ factível e melhor, a quase-concavidade forçaria $\nabla u(\xstar)\cdot(\hat{\bx}-\xstar)<0$, contradizendo a CPO.)
+:::
+
+## Demanda marshalliana e utilidade indireta
+
+A solução do UMP define dois objetos centrais:
+$$
+\bx(\bp,y)\equiv\arg\max_{\bx\in\Rnpos}\{u(\bx):\bp\cdot\bx\le y\}\quad(\text{\textbf{demanda marshalliana}}),
+$$
+$$
+\vfun(\bp,y)\equiv\max_{\bx\in\Rnpos}\{u(\bx):\bp\cdot\bx\le y\}=u(\bx(\bp,y))\quad(\text{\textbf{utilidade indireta}}).
+$$
+A demanda diz **o que** o agente compra; a utilidade indireta diz **quão bem** ele fica, como função do ambiente $(\bp,y)$. É uma **função-valor** — e por isso o teorema do envelope a torna tão tratável.
+
+### Propriedades da utilidade indireta
+
+Suponha $u$ contínua e estritamente crescente em $\Rnpos$. Então $\vfun(\bp,y)$ é:
+
+1. **Contínua** em $\Rnposs\times\Rpos$. *(Teorema do Máximo de Berge.)*
+
+2. **Homogênea de grau zero** em $(\bp,y)$: como $(\lambda\bp,\lambda y)$ define o mesmo $\Bset$ que $(\bp,y)$, o máximo é o mesmo — $\vfun(\lambda\bp,\lambda y)=\vfun(\bp,y)$.
+
+3. **Estritamente crescente em $y$.** Pelo teorema do envelope aplicado a $\vfun(\bp,y)=\max_{\bx}\mathcal{L}(\bx,\lambda)$,
+$$
+\frac{\partial \vfun}{\partial y}=\frac{\partial\mathcal{L}}{\partial y}\bigg|_{\xstar}=\lambda^*>0.
+$$
+A utilidade indireta cresce com a renda à taxa $\lambda^*$ — eis a leitura de $\lambda$ como **utilidade marginal da renda**.
+
+4. **Decrescente em $\bp$.** Duas provas. *(i) Direta:* se $\bp^1>\bp^0$ e $\bx^0$ é ótima a $\bp^0$, então $\bp^1\cdot\bx^0\le \bp^0\cdot\bx^0\le y$, logo $\bx^0$ ainda é factível a $\bp^1$ e $\vfun(\bp^1,y)\ge u(\bx^0)=\vfun(\bp^0,y)$ — preço maior, bem-estar menor. *(ii) Envelope:*
+$$
+\frac{\partial \vfun}{\partial p_i}=\frac{\partial\mathcal{L}}{\partial p_i}\bigg|_{\xstar}=-\lambda^* x_i(\bp,y)<0.
+$$
+
+5. **Quase-convexa em $(\bp,y)$.** Os conjuntos $\{(\bp,y):\vfun(\bp,y)\le \bar v\}$ são convexos. *(Prova: se $\bp^t=t\bp^1+(1-t)\bp^2$ e $y^t=ty^1+(1-t)y^2$, qualquer cesta factível ao orçamento médio é factível a pelo menos um dos dois originais, logo $\vfun(\bp^t,y^t)\le\max\{\vfun(\bp^1,y^1),\vfun(\bp^2,y^2)\}$.)*
+
+::: {.callout-tip title="Identidade de Roy"}
+Dividindo a propriedade 4 pela 3 — ambas saídas do envelope — recupera-se a demanda **diretamente da utilidade indireta**, sem reotimizar:
+$$
+\boxed{\ x_i(\bp,y)=-\frac{\partial \vfun(\bp,y)/\partial p_i}{\partial \vfun(\bp,y)/\partial y}.\ }
+$$
+Esta é a **identidade de Roy** [@roy1947]. É a primeira face da dualidade: a função-valor *codifica* a demanda.
+:::
+
+::: {.callout-note title="Ferramenta matemática — Teorema do envelope e Teorema do Máximo"}
+O **teorema do envelope** diz que, para derivar uma função-valor $\vfun(\bp,y)=\mathcal L(\xstar(\bp,y),\lambda^*)$ em relação a um parâmetro, basta derivar $\mathcal L$ pela aparição **direta** do parâmetro, mantendo $\xstar$ fixo: $\partial_y\vfun=\partial_y\mathcal L=\lambda^*$ e $\partial_{p_i}\vfun=\partial_{p_i}\mathcal L=-\lambda^* x_i$. O **Teorema do Máximo (Berge)** garante que a função-valor é **contínua** e a demanda, **semicontínua superior**, quando o objetivo é contínuo e a restrição varia continuamente. *(Envelope: capítulo* Otimização*; continuidade de funções-valor: capítulo* Funções de Várias Variáveis *das Notas de Matemática.)*
+:::
+
+### Propriedades da demanda marshalliana
+
+Da otimização **na fronteira** do orçamento (Cap. 1) já temos, para $\bx(\bp,y)$, **exaustão da renda** ($\bp\cdot\bx(\bp,y)=y$) e **homogeneidade de grau zero**. A *racionalidade* acrescenta uma terceira, mais profunda: a **matriz de Slutsky**
+$$
+\mathbf{s}(\bp,y)\equiv\big[\,\partial_j x_i(\bp,y)+\partial_y x_i(\bp,y)\,x_j(\bp,y)\,\big]_{i,j}
+$$
+é **simétrica** e **negativa semidefinida**. A demonstração espera a equação de Slutsky (adiante), onde mostraremos que $\mathbf s(\bp,y)$ coincide com a Hessiana da função despesa.
+
+## O problema dual: minimização de despesa
+
+Há uma segunda maneira, **dual**, de olhar a mesma escolha: em vez de "qual a melhor cesta que cabe na renda $y$?", perguntamos "**qual o menor gasto** para atingir a utilidade $u$?". É o **problema de minimização de despesa** (EMP):
+$$
+\efun(\bp,u)\equiv\min_{\bx\in\Rnpos}\ \bp\cdot\bx\quad\text{s.a.}\quad u(\bx)\ge u\qquad(\text{\textbf{função despesa}}),
+$$
+$$
+\xh(\bp,u)\equiv\arg\min_{\bx\in\Rnpos}\{\bp\cdot\bx:u(\bx)\ge u\}\qquad(\text{\textbf{demanda hicksiana} ou \emph{compensada}}).
+$$
+A demanda hicksiana $\xh(\bp,u)$ responde "quanto comprar para atingir $u$ ao menor custo, dados os preços" — é a demanda que mantém a **utilidade** constante (e não a renda). Geometricamente, é o ponto da curva de indiferença $u$ que toca a reta de iso-despesa mais baixa: de novo a tangência $\MRS=p_1/p_2$, agora vista pelo lado do custo.
+
+### Propriedades da função despesa
+
+Com $u$ contínua e estritamente crescente, $\efun(\bp,u)$ é:
+
+1. **Zero no nível mínimo de utilidade**: $\efun(\bp,u_{\min})=0$, pois $u(\mathbf 0)=u_{\min}$ e $\bp\cdot\mathbf 0=0$.
+2. **Contínua** em $\Rnposs\times U$ *(Berge, de novo)*.
+3. **Estritamente crescente em $u$**: pelo envelope, $\partial_u\efun(\bp,u)=\mu^*>0$ (o multiplicador do EMP).
+4. **Não-decrescente em $\bp$**: se $\bp^1\ge\bp^0$ e $\bx^0$ minimiza a $\bp^0$, então $\efun(\bp^1,u)\le\bp^1\cdot\bx^0$... — na direção certa, $\efun(\bp^0,u)=\bp^0\cdot\bx^0\le\bp^1\cdot\bx^0$, logo $\efun$ sobe com o preço.
+5. **Homogênea de grau 1 em $\bp$**: $\efun(\lambda\bp,u)=\lambda\,\efun(\bp,u)$ — dobrar todos os preços dobra o gasto mínimo.
+6. **Côncava em $\bp$.** Para $\bp^t=t\bp^1+(1-t)\bp^2$, se $\bx^t$ minimiza a $\bp^t$, então $\bp^1\cdot\bx^t\ge\efun(\bp^1,u)$ e $\bp^2\cdot\bx^t\ge\efun(\bp^2,u)$, donde $\efun(\bp^t,u)=\bp^t\cdot\bx^t\ge t\,\efun(\bp^1,u)+(1-t)\,\efun(\bp^2,u)$.
+
+::: {.callout-tip title="Lema de Shephard"}
+A derivada da função despesa em relação a um preço **é** a demanda hicksiana daquele bem:
+$$
+\boxed{\ \frac{\partial \efun(\bp,u)}{\partial p_i}=x_i^{h}(\bp,u).\ }
+$$
+*(Prova: teorema do envelope aplicado a $\efun(\bp,u)=\min_{\bx}\mathcal L$ — $\partial_{p_i}\efun=\partial_{p_i}\mathcal L|_{\xh}=x_i^h$.)* É o gêmeo dual da identidade de Roy: agora a função-valor codifica a demanda **compensada**, e de forma ainda mais limpa (sem dividir por nada). O lema de Shephard é o cavalo de batalha das próximas propriedades.
+:::
+
+### Propriedades da demanda hicksiana
+
+1. **Lei da demanda compensada**: a curva de demanda de Hicks é **não-positivamente inclinada**,
+$$
+\frac{\partial x_i^{h}(\bp,u)}{\partial p_i}\le 0.
+$$
+*Prova:* por Shephard, $\partial_i x_i^h=\partial^2_{ii}\efun$, que é $\le 0$ pela **concavidade** de $\efun$ em $\bp$. Diferentemente da demanda marshalliana (que pode subir com o preço — bens de Giffen), a **hicksiana sempre desce**: sem efeito-renda, só sobra substituição.
+2. **Matriz de substituição** $\sigma(\bp,u)\equiv[\partial_j x_i^h]_{i,j}$ é a **Hessiana de $\efun$**, logo **negativa semidefinida**.
+3. **Simetria** (lei de reciprocidade): $\partial_j x_i^h=\partial_i x_j^h$. *Prova:* por Shephard, $\partial_j x_i^h=\partial^2_{ij}\efun=\partial^2_{ji}\efun=\partial_i x_j^h$ — a igualdade central é o **teorema de Young**.
+4. **Homogênea de grau zero em $\bp$**: $\xh(\lambda\bp,u)=\xh(\bp,u)$ (a cesta de menor custo não muda se todos os preços escalam).
+
+::: {.callout-note title="Ferramenta matemática — Concavidade, Hessiana e Teorema de Young"}
+Que $\efun$ seja **côncava** em $\bp$ equivale a sua **Hessiana** $\sigma=[\partial^2_{ij}\efun]$ ser **negativa semidefinida** — e a diagonal de uma matriz negativa semidefinida é $\le 0$ (daí a lei da demanda compensada). A **simetria** $\partial^2_{ij}\efun=\partial^2_{ji}\efun$ é o **teorema de Young** (Clairaut–Schwarz), válido porque $\efun$ é $C^2$. *(Concavidade e o critério da Hessiana: capítulo* Otimização*; igualdade das derivadas cruzadas: capítulo* Funções de Várias Variáveis *das Notas de Matemática.)*
+:::
+
+## Dualidade
+
+Os problemas A (UMP) e B (EMP) são **duas faces da mesma escolha**. Se $u$ é contínua, estritamente crescente e estritamente quase-côncava, $\bp\gg\mathbf 0$, $y>0$, valem as **identidades de dualidade**:
+$$
+\boxed{\ \efun(\bp,\vfun(\bp,y))=y,\qquad \vfun(\bp,\efun(\bp,u))=u.\ }
+$$
+A primeira diz: o gasto mínimo para atingir a utilidade que $y$ compra é exatamente $y$. A segunda, sua inversa. Disso decorrem as **relações entre as demandas**:
+$$
+\boxed{\ x_i(\bp,y)=x_i^{h}(\bp,\vfun(\bp,y)),\qquad x_i^{h}(\bp,u)=x_i(\bp,\efun(\bp,u)).\ }
+$$
+Em palavras: a **hicksiana coincide com a marshalliana** quando a renda é continuamente ajustada para dar exatamente o mínimo necessário à utilidade $u$. Esta é a chave que abre a equação de Slutsky.
+
+::: {.callout-tip title="O mapa da dualidade"}
+$$
+\begin{array}{ccc}
+\textbf{UMP}\ \max u\ \text{s.a.}\ \bp\cdot\bx\le y & \xrightarrow{\ \text{Roy}\ } & \bx(\bp,y),\ \vfun(\bp,y)\\[4pt]
+\big\updownarrow\ \text{dualidade} & & \big\updownarrow\ x_i=x_i^h(\bp,\vfun)\\[4pt]
+\textbf{EMP}\ \min \bp\cdot\bx\ \text{s.a.}\ u\ge u & \xrightarrow{\ \text{Shephard}\ } & \xh(\bp,u),\ \efun(\bp,u)
+\end{array}
+$$
+Quatro objetos, ligados por duas identidades de função-valor (Roy e Shephard) e duas identidades de demanda. Saber transitar entre eles **é** dominar a teoria do consumidor.
+:::
+
+## A equação de Slutsky
+
+Eis o resultado que organiza toda a estática comparativa do consumidor. Como $x_i^h(\bp,u)\equiv x_i(\bp,\efun(\bp,u))$ é uma **identidade**, podemos diferenciá-la em relação a $p_j$:
+$$
+\partial_j x_i^h(\bp,u)=\partial_j x_i(\bp,\efun)+\partial_y x_i(\bp,\efun)\cdot\partial_j\efun(\bp,u).
+$$
+Pelo lema de Shephard, $\partial_j\efun=x_j^h=x_j$; avaliando em $u=\vfun(\bp,y)$ e isolando $\partial_j x_i$:
+$$
+\boxed{\ \underbrace{\frac{\partial x_i(\bp,y)}{\partial p_j}}_{\text{efeito-preço total}}=\underbrace{\frac{\partial x_i^{h}(\bp,u^*)}{\partial p_j}}_{\text{efeito-substituição}}-\underbrace{\frac{\partial x_i(\bp,y)}{\partial y}\,x_j(\bp,y)}_{\text{efeito-renda}}.\ }
+$$
+Esta é a **equação de Slutsky** [@slutsky1915]. Ela quebra a reação da demanda a um preço em duas forças:
+
+- **Efeito-substituição** ($\partial_j x_i^h$): a recomposição da cesta ao longo da **mesma** curva de indiferença — sempre na direção "fugir do que encareceu". Para o próprio bem ($i=j$) é **sempre $\le 0$** (lei da demanda compensada).
+- **Efeito-renda** ($-\partial_y x_i\cdot x_j$): a perda de poder de compra. Seu sinal depende de o bem ser **normal** ($\partial_y x_i>0$) ou **inferior** ($\partial_y x_i<0$).
+
+A demanda marshalliana só pode se inclinar "para cima" (**bem de Giffen**) se o efeito-renda for inferior **e** forte o bastante para dominar o efeito-substituição. Slutsky explica por que isso é raro.
+
+### Em elasticidades, e a simetria de Slutsky
+
+Multiplicando por $p_j/x_i$ e identificando elasticidades:
+$$
+\varepsilon_{ij}=\hat\varepsilon_{ij}-\eta_i\,w_j,
+$$
+onde $\varepsilon_{ij}$ é a elasticidade-preço marshalliana, $\hat\varepsilon_{ij}$ a hicksiana (compensada), $\eta_i$ a elasticidade-renda e $w_j=p_j x_j/y$ a fração de gasto. Finalmente, a propriedade adiada da demanda marshalliana: como a **matriz de Slutsky** $\mathbf s(\bp,y)=[\partial_j x_i+(\partial_y x_i)x_j]$ é igual à **matriz de substituição** $\sigma(\bp,u)=[\partial_j x_i^h]$ — que é a Hessiana de $\efun$ —, ela herda **simetria** e **negatividade semidefinida**. As restrições observáveis sobre a demanda (homogeneidade, adding-up, simetria e negatividade de Slutsky) são, juntas, **todo** o conteúdo testável da teoria.
+
+::: {.callout-note title="Compensação de Slutsky × compensação de Hicks"}
+Há duas formas de "compensar" a renda ao mudar um preço. **Hicks**: dar a renda exata para voltar à **curva de indiferença** original (utilidade constante) — é a $\xh$ destas notas. **Slutsky**: dar a renda exata para poder comprar a **cesta** original (poder de compra constante). As duas diferem fora do limite, mas geram a **mesma inclinação** no ponto inicial; por isso a decomposição vale igual. Varian usa a compensação de Slutsky por ser observável (depende de cestas, não de utilidade); Jehle-Reny usa Hicks.
+:::
+
+## Bem-estar: medindo a perda de uma mudança de preço
+
+A função despesa dá, de graça, a medida monetária correta do impacto de uma mudança de preços sobre o consumidor. Se o preço vai de $\bp^0$ a $\bp^1$ (utilidade indo de $u^0$ a $u^1$), definem-se:
+$$
+\text{Variação Compensatória}:\ \mathrm{CV}=\efun(\bp^1,u^0)-\efun(\bp^0,u^0),
+$$
+$$
+\text{Variação Equivalente}:\ \mathrm{EV}=\efun(\bp^1,u^1)-\efun(\bp^0,u^1).
+$$
+A **CV** é quanto seria preciso dar ao agente, aos **novos** preços, para mantê-lo na utilidade **antiga**; a **EV**, quanto tirar, aos preços **antigos**, para deixá-lo na utilidade **nova**. Pelo lema de Shephard, ambas são **integrais da demanda hicksiana** no preço que mudou — por exemplo, para uma alta só em $p_1$,
+$$
+\mathrm{CV}=\int_{p_1^0}^{p_1^1} x_1^{h}(p_1,\bp_{-1},u^0)\,dp_1.
+$$
+São a tradução rigorosa, via dualidade, da ideia intuitiva de "excedente do consumidor" — que retomaremos em Equilíbrio Parcial. *(A demanda hicksiana, por descer sempre, garante que essas áreas estão bem-definidas.)*
+
+## Laboratório computacional em R
+
+O ponto alto do capítulo — a **matriz de Slutsky** simétrica e negativa semidefinida, a **identidade de Roy**, a coincidência entre o ótimo numérico e a fórmula fechada — pode ser *verificado* rodando código, sem álgebra. Tomamos $u=x_1^{a}x_2^{b}$.
+
+Primeiro, resolvemos o UMP numericamente (com `constrOptim`) e comparamos com a demanda fechada:
+
+```{r}
+#| label: lab-consumidor-ump
+a <- 0.3; b <- 0.7; p <- c(2, 3); y <- 60
+xm <- function(p, y) c(a*y/((a+b)*p[1]), b*y/((a+b)*p[2]))   # demanda fechada
+sol <- constrOptim(c(1, 1), function(x) -(x[1]^a * x[2]^b), grad = NULL,
+                   ui = rbind(c(-p[1], -p[2]), c(1, 0), c(0, 1)), ci = c(-y, 0, 0))
+rbind(numerico = sol$par, fechado = xm(p, y))
+```
+
+Agora as propriedades de racionalidade, por diferenças numéricas (a função `jac` está no preâmbulo). A matriz de Slutsky $s_{ij}=\partial_j x_i+(\partial_y x_i)\,x_j$ deve sair **simétrica** e com autovalores $\le 0$:
+
+```{r}
+#| label: lab-consumidor-slutsky
+v  <- function(p, y) { x <- xm(p, y); x[1]^a * x[2]^b }      # utilidade indireta
+Dp <- jac(function(pp) xm(pp, y), p)                         # d x_i / d p_j
+Dy <- (xm(p, y + 1e-4) - xm(p, y - 1e-4)) / (2e-4)          # d x_i / d y
+x  <- xm(p, y); S <- Dp + outer(Dy, x)                      # matriz de Slutsky
+S
+c(simetrica = isSymmetric(round(S, 7)),
+  autovalores_nao_positivos = all(eigen(S)$values <= 1e-9))
+```
+
+E a identidade de Roy, $x_i=-\dfrac{\partial_{p_i} v}{\partial_y v}$, recupera a demanda:
+
+```{r}
+#| label: lab-consumidor-roy
+gp <- jac(function(pp) v(pp, y), p)                          # gradiente de v em p
+gy <- (v(p, y + 1e-4) - v(p, y - 1e-4)) / (2e-4)            # d v / d y
+rbind(roy = as.numeric(-gp/gy), demanda = x)
+```
+
+Os três blocos são a teoria do capítulo transformada em teste: se algum falhasse, o erro estaria na conta — não no código.
+
+## Exercícios
+
+1. **Cobb-Douglas completa.** Para $u(\bx)=x_1^{\alpha}x_2^{1-\alpha}$, resolva o UMP e mostre que $x_1(\bp,y)=\alpha y/p_1$ e $x_2=(1-\alpha)y/p_2$. Obtenha $\vfun(\bp,y)$, verifique a identidade de Roy e calcule $\efun(\bp,u)$ e $\xh(\bp,u)$. Confirme as identidades de dualidade.
+
+2. **Slutsky na Cobb-Douglas.** Com as demandas do item 1, calcule os três termos da equação de Slutsky para $\partial x_1/\partial p_2$ e interprete os sinais. Há algum bem inferior? Algum Giffen? Justifique.
+
+3. **Envelope na prática.** Para a CES $u(\bx)=(x_1^{\rho}+x_2^{\rho})^{1/\rho}$, $\rho<1$, derive $\vfun$ e use o envelope ($\partial_y\vfun=\lambda$, $\partial_{p_i}\vfun=-\lambda x_i$) para recuperar as demandas sem reotimizar.
+
+4. **Propriedades qualitativas.** Prove que $\efun(\bp,u)$ é côncava em $\bp$ e conclua que $\partial x_i^h/\partial p_i\le 0$. Por que a mesma conclusão **não** vale para $\partial x_i/\partial p_i$ (marshalliana)?
+
+5. **Simetria.** Mostre que $\partial x_i^h/\partial p_j=\partial x_j^h/\partial p_i$ (lei de reciprocidade) e explique por que a versão marshalliana, $\partial x_i/\partial p_j$, **não** é simétrica — mas a matriz de Slutsky $\mathbf s(\bp,y)$ é.
+
+6. **Bem-estar.** Para um imposto que eleva $p_1$, compare $\mathrm{CV}$, $\mathrm{EV}$ e a variação do excedente do consumidor (área sob a demanda marshalliana). Mostre que, para preferências quase-lineares, as três coincidem.

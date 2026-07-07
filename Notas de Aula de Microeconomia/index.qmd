@@ -1,0 +1,162 @@
+---
+lang: pt-BR
+bibliography: referencias.bib
+format:
+  pdf:
+    pdf-engine: lualatex
+    toc: false
+    number-sections: true
+    geometry:
+      - margin=2.5cm
+    fontsize: 11pt
+header-includes:
+  - |
+    \usepackage{etoolbox}
+    \usepackage{graphicx}
+    \usepackage{hyperref}
+    \usepackage{amsmath,amssymb,mathtools}
+    \usepackage{bbm}
+    \usepackage{tikz}
+    \usetikzlibrary{arrows.meta,calc,decorations.markings,positioning,intersections}
+    \renewcommand{\maketitle}{}
+    \newcommand{\R}{\mathbb{R}}
+    \newcommand{\Rn}{\mathbb{R}^{n}}
+    \newcommand{\Rpos}{\mathbb{R}_{+}}
+    \newcommand{\Rnpos}{\mathbb{R}^{n}_{+}}
+    \newcommand{\Rnposs}{\mathbb{R}^{n}_{++}}
+    \newcommand{\bx}{\boldsymbol{x}}
+    \newcommand{\by}{\boldsymbol{y}}
+    \newcommand{\bp}{\boldsymbol{p}}
+    \newcommand{\bw}{\boldsymbol{w}}
+    \newcommand{\bz}{\boldsymbol{z}}
+    \newcommand{\Bset}{\mathbb{B}}
+    \newcommand{\xstar}{\boldsymbol{x}^{*}}
+    \newcommand{\pref}{\succeq}
+    \newcommand{\prefs}{\succ}
+    \newcommand{\indif}{\sim}
+    \newcommand{\vfun}{v}
+    \newcommand{\efun}{e}
+    \newcommand{\xh}{x^{h}}
+    \newcommand{\MRS}{\mathrm{TMgS}}
+    \newcommand{\MRT}{\mathrm{TMgT}}
+    \newcommand{\MRTS}{\mathrm{TMgST}}
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup-r
+#| echo: false
+#| include: false
+library(ggplot2)
+suppressMessages(library(dplyr))
+theme_notas <- function(base_size = 11) {
+  theme_minimal(base_size = base_size) +
+    theme(panel.grid.minor = element_blank(),
+          plot.title = element_blank(),
+          axis.title = element_text(face = "italic"),
+          legend.position = "bottom",
+          legend.title = element_blank())
+}
+theme_set(theme_notas())
+# paleta consistente com os diagramas TikZ das notas
+az <- "#1f4e79"; vd <- "#2e7d32"; vm <- "#b3261e"; lr <- "#e07b00"; cz <- "grey45"
+# jacobiana por diferenças centrais (usada nas verificações numéricas)
+jac <- function(f, x, h = 1e-5) {
+  fx <- f(x); n <- length(x); m <- length(fx); J <- matrix(0, m, n)
+  for (j in 1:n) { xu <- x; xd <- x; xu[j] <- xu[j] + h; xd[j] <- xd[j] - h
+    J[, j] <- (f(xu) - f(xd)) / (2 * h) }
+  J
+}
+```
+
+```{=latex}
+\begin{titlepage}
+\thispagestyle{empty}
+\centering
+
+\begin{center}
+\includegraphics[width=4.5cm]{epge.png}
+\end{center}
+
+\vfill
+
+{\Huge Notas de Aula de Microeconomia para o Mestrado e Doutorado em Economia\par}
+
+\vspace{1.5em}
+
+{\Large\bfseries MFEE/FGV — Professor Carlos Eugênio Ellery Lustosa da Costa\par}
+
+\vspace{1.5em}
+
+{\large Vitor Wilher\footnote{Bacharel e Mestre em Economia pela UFF, Candidato ao PhD em Economia pela EPGE/FGV. É Especialista em Ciências de Dados e Inteligência Artificial Generativa pela PUC-Rio. Atualmente, exerce a função de Data Tech Lead na Análise Macro (\url{http://analisemacro.com.br}). Saiba mais em \url{https://github.com/vitorwilher}.}\par}
+
+\vspace{0.5em}
+
+\vfill
+
+{\small Versão preliminar — compilada ao longo do curso. Baseada nos slides da disciplina (Prof. Carlos Eugênio da Costa), em Jehle e Reny (2011) e em Varian (2015).\par}
+
+\end{titlepage}
+
+\begingroup\small
+\tableofcontents
+\endgroup
+\clearpage
+```
+
+{{< include aulas/introducao.qmd >}}
+
+\newpage
+
+<!-- 1 — A Escolha Individual -->
+{{< include aulas/escolha.qmd >}}
+
+\newpage
+
+<!-- 2 — O Problema do Consumidor -->
+{{< include aulas/consumidor.qmd >}}
+
+\newpage
+
+<!-- 3 — Equilíbrio Parcial -->
+{{< include aulas/equilibrio_parcial.qmd >}}
+
+\newpage
+
+<!-- 4 — Equilíbrio Geral -->
+{{< include aulas/equilibrio_geral.qmd >}}
+
+\newpage
+
+<!-- 5 — A Teoria da Firma -->
+{{< include aulas/firma.qmd >}}
+
+\newpage
+
+<!-- 6 — A Escolha sob Incerteza e Finanças -->
+{{< include aulas/incerteza.qmd >}}
+
+\newpage
+
+<!-- 7 — Produção -->
+{{< include aulas/producao.qmd >}}
+
+\newpage
+
+<!-- 8 — Tópicos em Teoria da Escolha -->
+{{< include aulas/topicos.qmd >}}
+
+\newpage
+
+<!-- Gabaritos das Listas de Exercícios -->
+{{< include aulas/gabaritos.qmd >}}
+
+\newpage
+
+# Referências
+
+::: {#refs}
+:::

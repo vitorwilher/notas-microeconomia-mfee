@@ -1,0 +1,242 @@
+# Tópicos em Teoria da Escolha
+
+Fechamos o curso voltando ao ponto de partida — o consumidor dos Capítulos 1 e 2 — com o instrumental completo. Este capítulo é uma coleção de extensões, cada uma respondendo a uma pergunta prática que o modelo básico deixou em aberto: como *medir* em dinheiro o efeito de uma mudança de preços? O que muda quando a renda vem de uma **dotação** (trabalho, poupança) e não de um cheque? Como tratar orçamentos **não-lineares** (imposto de renda progressivo)? Por que demandas de **curto prazo** são menos elásticas que as de longo? E quando podemos **agregar bens** em índices ("alimentação", "transporte") sem violar a teoria? O fio comum: tudo se resolve com os objetos duais — $\vfun$, $\efun$, demandas marshalliana e hicksiana — e o teorema do envelope.
+
+## Utilidade e bem-estar
+
+A variação da utilidade quando os preços passam de $\bp^0$ para $\bp^1$ é $\vfun(\bp^1,y)-\vfun(\bp^0,y)$ — correta, porém em *utils*, uma unidade sem significado. Comecemos pelo caso em que somente um preço variou, o do bem $i$:
+$$
+\vfun(\bp^1,y)-\vfun(\bp^0,y)=\int_{\bp^0}^{\bp^1}\partial_i\vfun(\bp,y)\,dp_i=-\int_{\bp^0}^{\bp^1}\partial_y\vfun(\bp,y)\,x_i(\bp,y)\,dp_i,
+$$
+usando Roy na segunda igualdade. Suponhamos $\partial_y\vfun(\bp,y)$ **constante**. Neste caso,
+$$
+-\frac{1}{\partial_y\vfun(\bp,y)}\int_{\bp^0}^{\bp^1}\partial_i\vfun(\bp,y)\,dp_i=\int_{\bp^0}^{\bp^1}x_i(\bp,y)\,dp_i
+$$
+— a variação no bem-estar é proporcional à variação na **área abaixo da curva de demanda**: o **excedente do consumidor**. A hipótese que sustenta o atalho é forte (utilidade marginal da renda constante — quase-linearidade, de novo); sem ela, o excedente marshalliano é só uma aproximação, e as medidas exatas são as que definimos no Capítulo 2:
+
+- A **variação compensatória** $CV$ da mudança de preço é definida por $\vfun(\bp^1,y+CV)=\vfun(\bp^0,y)$. Expressa pelas funções gasto (e usando $y=\efun(\bp^0,\vfun(\bp^0,y))$):
+$$
+CV=\efun(\bp^1,v^0)-\efun(\bp^0,v^0);
+$$
+- A **variação equivalente** $EV$ é definida por $\vfun(\bp^1,y)=\vfun(\bp^0,y-EV)$, donde
+$$
+EV=\efun(\bp^1,v^1)-\efun(\bp^0,v^1).
+$$
+
+Pelo lema de Shephard, ambas são **integrais de linha da demanda hicksiana** entre $\bp^0$ e $\bp^1$ — a mesma curva de demanda compensada, avaliada em utilidades de referência diferentes:
+$$
+\boxed{\ CV=\int_{\bp^0}^{\bp^1}\boldsymbol\chi(\bp,v^0)\cdot\frac{d\bp}{dt}\,dt,\qquad EV=\int_{\bp^0}^{\bp^1}\boldsymbol\chi(\bp,v^1)\cdot\frac{d\bp}{dt}\,dt,\ }
+$$
+onde escrevemos $\boldsymbol\chi(\bp,u)$ para a demanda hicksiana. Para um único preço e bem normal, a demanda marshalliana corre entre as duas hicksianas, e $EV\le\Delta CS\le CV$ (para uma alta de preço): o excedente do consumidor é um compromisso entre as duas medidas exatas — e coincide com ambas no caso quase-linear.
+
+::: {.callout-note title="Ferramenta matemática — Integrais de linha e independência do caminho"}
+Com vários preços mudando, $CV$ é a integral do campo vetorial $\boldsymbol\chi(\bp,v^0)$ ao longo de um caminho de $\bp^0$ a $\bp^1$. O valor **não depende do caminho** porque $\boldsymbol\chi$ é um gradiente ($\boldsymbol\chi=\nabla_{\bp}\efun$, Shephard) — e campos-gradiente têm integral de linha igual à diferença de potencial, $\efun(\bp^1,\cdot)-\efun(\bp^0,\cdot)$. A simetria da matriz de substituição (Young) é exatamente a condição de integrabilidade. A área sob a demanda *marshalliana*, em contraste, depende do caminho quando os efeitos-renda diferem entre bens — mais um motivo para preferir as medidas hicksianas. *(Gradientes e derivadas cruzadas: capítulo* Funções de Várias Variáveis*; integral como antiderivada: capítulo* Integral Definida *das Notas de Matemática.)*
+:::
+
+## Comprando e vendendo
+
+Suponha que, em vez de uma renda, o agente possua uma **dotação inicial** $\bar{\bx}$ de bens que possa vender no mercado para comprar as mercadorias de seu interesse — o consumidor da economia de trocas do Capítulo 4. Neste caso,
+$$
+\hat\vfun(\bp;\bar{\bx})\equiv\max_{\bx\in\Rnpos}\ u(\bx)\quad\text{s.t.}\quad\bp\cdot\bar{\bx}\ge\bp\cdot\bx,
+$$
+com $\hat{\bx}(\bp;\bar{\bx})$ o argmax correspondente. A reta orçamentária agora **passa pela dotação** (consumir a própria dotação é sempre viável) e tem inclinação $-p_1/p_2$: mudanças de preço *giram* o orçamento em torno de $\bar{\bx}$.
+
+O que acontece com a demanda de um bem $j$ quando aumenta o preço do bem $i$? Primeiro, há o efeito tradicional medido pela demanda marshalliana, $\partial_ix_j$; segundo, a renda do agente também é afetada, de modo independente, pelo aumento de $p_i$. Seja $y\equiv\bp\cdot\bar{\bx}$. O efeito total é
+$$
+\frac{dx_j}{dp_i}=\partial_ix_j(\bp,y)+\partial_yx_j(\bp,y)\,\bar x_i,
+$$
+e substituindo a equação de Slutsky do Capítulo 2 ($\partial_ix_j=\partial_i\chi_j-\partial_yx_j\,x_i$):
+$$
+\boxed{\ \frac{dx_j}{dp_i}=\partial_i\chi_j(\bp,u)-\partial_yx_j(\bp,y)\,\big(x_i-\bar x_i\big).\ }
+$$
+É a **equação de Slutsky com dotação**: o efeito-renda agora é ponderado pela **demanda líquida** $x_i-\bar x_i$, não pela bruta. A diferença muda sinais e vidas: para um *vendedor líquido* do bem $i$ ($x_i<\bar x_i$), uma alta de $p_i$ tem efeito-renda **positivo** — o produtor de comida fica mais rico quando a comida encarece. Graficamente, a decomposição ganha um terceiro passo: substituição (giro compensado), efeito-renda ordinário e **efeito-renda da dotação** (a revalorização de $\bar{\bx}$).
+
+### Oferta de trabalho
+
+Seja $w$ o salário — i.e., o **preço do lazer**. A pessoa tem uma dotação inicial de $\bar L$ horas (e.g., 168 horas semanais); vende $\bar L-l$ no mercado de trabalho e consome $l$ de lazer; com o salário recebido, consome bens a preços $\bp$. O problema do consumidor/trabalhador é
+$$
+\hat\vfun(\bp,w;\bar L)=\max_{l\in\Rpos,\,\bx\in\R^{n-1}_{+}}\ u(\bx,l)\quad\text{s.t.}\quad w(\bar L-l)\ge\bp\cdot\bx.
+$$
+Escrevendo $y=w\bar L$, a equação de Slutsky com dotação dá
+$$
+\frac{dl}{dw}=\partial_wl^{h}(\bp,w,u)-\partial_yl(\bp,w,y)\,\big(l-\bar L\big).
+$$
+O que acontece quando o lazer é **normal**? Como $l<\bar L$ (o agente é *vendedor* de tempo), o termo $-(l-\bar L)=\bar L-l>0$: o efeito-renda é **positivo** para o lazer — e vai **contra** o efeito-substituição (que reduz o lazer quando seu preço $w$ sobe). Salário mais alto torna o lazer mais caro (trabalhe mais!), mas enriquece o dono das horas (trabalhe menos!). Se o efeito-renda domina a partir de algum nível salarial, a curva de oferta de trabalho **verga para trás** (*backward-bending*).
+
+```{=latex}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+\draw[->] (0,0) -- (4.6,0) node[below] {trabalho $\bar L-l$};
+\draw[->] (0,0) -- (0,4.0) node[left] {$w$};
+\draw[thick,blue!70!black] plot[smooth,tension=0.9] coordinates {(0.7,0.4) (1.9,1.1) (2.9,2.0) (3.1,2.6) (2.7,3.3) (2.1,3.8)};
+\draw[dashed] (3.12,0) node[below] {$L^{*}$} -- (3.12,2.35);
+\node[blue!70!black,right] at (3.15,3.1) {\small oferta de trabalho};
+\end{tikzpicture}
+\caption{Oferta de trabalho \emph{backward-bending}: para salários baixos domina a substituição (trabalha-se mais); para salários altos, o efeito-renda da dotação de tempo domina e a oferta recua.}
+\label{fig:trabalho}
+\end{figure}
+```
+
+### Escolha intertemporal
+
+O mesmo aparato lê a poupança. Com dois períodos, consumos $x_1,x_2$ e dotações $\bar x_1,\bar x_2$:
+$$
+\hat\vfun(1,R^{-1};\bar x_1,\bar x_2)=\max_{\bx}\ u(x_1)+\beta u(x_2)\quad\text{s.t.}\quad x_1+x_2R^{-1}\le\bar x_1+\bar x_2R^{-1},
+$$
+em que a restrição deve ser lida como "o **valor presente** do consumo não pode ser maior do que o valor presente da renda". O vetor de preços é $\bp=(1,R^{-1})$, onde $R=1+r$ é a taxa de juros bruta. Duas coisas a compreender: (1) o aumento da taxa de juros é uma *redução* em um preço — o preço do consumo futuro; (2) o efeito-renda, mais uma vez, depende de o agente ser ofertante (**devedor**) ou demandante líquido (**poupador**) de consumo futuro: juros mais altos empobrecem o devedor (e o fazem consumir menos hoje por *dois* motivos) e enriquecem o poupador (para quem substituição e renda brigam — a resposta da poupança a juros é teoricamente ambígua).
+
+## Restrições orçamentárias não-lineares
+
+Reescrevamos o efeito-renda como $\partial_yx_i\,dy$. Quando a restrição orçamentária do agente é walrasiana, $y=\sum_kp_kx_k$ e $dy=x_j\,dp_j$: a variação no preço afeta **todas** as unidades, marginais e inframarginais. O que acontece, porém, quando $p_j=\tilde p_j(x)$ — o preço depende da quantidade? A própria definição de "variação de preço" merece cuidado: qual preço, o *marginal* ou o *inframarginal*? No primeiro caso teremos novamente efeito-renda e efeito-substituição; no segundo, **somente efeito-renda** — e a fórmula do efeito-renda deve ser revista.
+
+O exemplo canônico é o **imposto de renda progressivo**:
+$$
+\max_{(c,l)\in\R^2_{+}}\ u(c,l)\quad\text{s.a.}\quad(\bar L-l)\,w\,(1-t^i)+c\le I^{i},
+$$
+em que, sendo $Y=Lw$ a renda tributável, a alíquota **marginal** varia por faixa:
+$$
+t^{i}=\begin{cases}t_0&\text{se }0\le Y<Y_1\\ t_1&\text{se }Y_1\le Y<Y_2\\ t_2&\text{se }Y>Y_2\end{cases}
+$$
+(note que $t_i$ denota a alíquota *marginal*, que difere do imposto total $T(Y)$ quando as alíquotas marginais são diferentes nas faixas superiores). O orçamento vira uma linha quebrada, e o truque é **linearizá-lo localmente**: em cada faixa, o agente age como se enfrentasse o salário líquido $(1-t^i)w$ e uma **renda virtual** $I^i=Y\tau-T(Y)$ — o intercepto da extensão da reta local. A oferta de trabalho é então função de $\big((1-t^i)w,\,I^i\big)$, e o efeito de mudar a alíquota da faixa $j$ decompõe-se em
+$$
+dl=\chi_{i=j}\,[\partial_wl]\,w\,dt^{j}+\partial_{I}l\;\partial_{t^j}I^{i}\,dt^{j},
+$$
+onde $\chi_{i=j}$ é a função indicador (1 se o agente está na faixa $j$). A análise separa uma parte **tradicional** — o termo entre colchetes, que só opera se a alíquota mudada é a *marginal* do agente — e uma parte de **não-linearidade**: mudar alíquotas de faixas *inferiores* à do agente altera apenas sua renda virtual (efeito-renda puro, sem substituição). A distinção é o pão de cada dia da economia do trabalho e das finanças públicas empíricas.
+
+## Demanda condicional e a segunda lei da demanda
+
+Dividimos os bens em dois grupos, $\bx=(\bx_1,\bx_2)$, e consideramos o problema em que só o primeiro pode ser ajustado:
+$$
+\max_{\bx_1}\ u(\bx_1,\bx_2)\quad\text{s.t.}\quad\bp_1\cdot\bx_1\le y,
+$$
+cuja solução dá a **utilidade indireta condicional** $\vfun(\bp_1,y;\bx_2)$ e a **demanda condicional** $\bx_1(\bp_1,y;\bx_2)$ — a demanda de "curto prazo", quando parte da cesta (a casa, o carro, o contrato) está travada. Como sempre, os resultados mais fortes são os hicksianos. Considere a minimização de despesas do indivíduo que **não pode ajustar** sua demanda do bem $j$:
+$$
+\hat E(\bp_{-j},\bar u;p_jx_j)\equiv p_jx_j+\min_{\bx_{-j}}\ \bp_{-j}\cdot\bx_{-j}\quad\text{s.t.}\quad u(\bx_{-j},x_j)=\bar u,
+$$
+a **função despesa de curto prazo**. Naturalmente $\hat E(\bp_{-j},\bar u;p_jx_j)\ge E(\bp,\bar u)$, com igualdade quando $x_j$ está no nível ótimo: $E(\bp,\bar u)\equiv\min_{x_j}\hat E(\bp_{-j},\bar u;p_jx_j)$ — a mesma estrutura envelope do custo de curto e longo prazos da firma (Capítulo 5). A demanda hicksiana **condicional** $\hat{\boldsymbol\chi}_{-j}(\bp_{-j},\bar u,x_j)$ se relaciona com a hicksiana por $\hat{\boldsymbol\chi}_{-j}(\bp_{-j},\bar u,\chi_j(\bp,\bar u))=\boldsymbol\chi_{-j}(\bp,\bar u)$. Tomemos um bem $k\ne j$ e diferenciemos essa identidade em $p_k$ e em $p_j$; combinando as duas equações (e usando $\partial_{x_j}\hat\chi_k\cdot\partial_j\chi_j=\partial_j\chi_k$):
+$$
+\boxed{\ \partial_k\hat\chi_k(\bp_{-j},\bar u,\chi_j)=\partial_k\chi_k(\bp,\bar u)-\frac{\partial_j\chi_k(\bp,\bar u)\,\partial_k\chi_j(\bp,\bar u)}{\partial_j\chi_j(\bp,\bar u)}.\ }
+$$
+A demanda hicksiana condicional é uma hicksiana com todas as suas propriedades usuais (é produto de uma minimização de despesas), em particular $\partial_k\hat\chi_k<0$. E o último termo: o numerador é $(\partial_j\chi_k)^2\ge0$ pela **simetria** da demanda hicksiana, o denominador é negativo pela **negatividade** de $\partial_j\chi_j$ — logo o termo subtraído é $\le0$ e
+$$
+\partial_k\chi_k(\bp,\bar u)\le\partial_k\hat\chi_k(\bp_{-j},\bar u,\chi_j)<0:
+$$
+**"a elasticidade da demanda hicksiana de longo prazo é maior do que a elasticidade de curto prazo"** — a *segunda lei da demanda*. Fixar uma margem de ajuste só pode amortecer a resposta: é o mesmo princípio de Le Chatelier que vimos na firma (demanda de insumos vs. condicional), agora do lado do consumo. Gasolina cara morde pouco no mês seguinte (o carro está na garagem) e muito em cinco anos (o carro, o bairro e o emprego mudam).
+
+## Demanda Frisch e variações transitórias dos preços
+
+Slutsky compensa *renda*; Hicks compensa *utilidade*; há uma terceira compensação, útil sobretudo em macroeconomia: manter constante a **utilidade marginal da renda** — o nosso multiplicador de Lagrange $\lambda$. Definamos a **demanda Frisch**
+$$
+x_i^{f}(\bp,\lambda)\equiv x_i(\bp,\phi(\bp,\lambda)),
+$$
+onde $y=\phi(\bp,\lambda)$ inverte $\lambda\equiv\partial_y\vfun(\bp,y)$ e $x_i(\cdot)$ é a demanda marshalliana. Diferenciando e usando o teorema da função implícita, $\partial_j\phi(\bp,\lambda)=-\partial^2_{yj}\vfun/\partial^2_{yy}\vfun$; da identidade de Roy, $\partial_j\vfun=-\partial_y\vfun\,x_j$, donde $\partial^2_{jy}\vfun=-\partial^2_{yy}\vfun\,x_j-\partial_y\vfun\,\partial_yx_j$ e
+$$
+\partial_j\phi(\bp,\lambda)=x_j(\bp,y)+\frac{\partial_y\vfun(\bp,y)}{\partial^2_{yy}\vfun(\bp,y)}\,\partial_yx_j(\bp,y).
+$$
+Substituindo, temos a representação completa da demanda Frisch:
+$$
+\partial_jx_i^{f}(\bp,\lambda)=\underbrace{\partial_jx_i+\partial_yx_i\,x_j}_{\partial_j\chi^i(\bp,u)}\ \underbrace{+\ \frac{\partial_y\vfun}{\partial^2_{yy}\vfun}}_{-A^{-1}}\,\partial_yx_i\,\partial_yx_j
+$$
+— o efeito-substituição hicksiano **mais** um termo de "recomposição da renda" governado pela curvatura de $\vfun$ em $y$. Se $i=j$ (e supondo $\partial^2_{yy}\vfun<0$),
+$$
+\partial_ix_i^{f}(\bp,\lambda)=\partial_i\chi^{i}(\bp,u)-A^{-1}\big(\partial_yx_i\big)^2<0,
+$$
+a demanda Frisch é a **mais elástica das três** (Frisch $\le$ Hicks $\le$ 0). E é **simétrica** também — o caminho rápido para ver isso: pela identidade de Roy, $\partial_{\bp}\vfun=-\lambda\bx$; mantendo $\lambda$ constante, $\partial^2_{\bp\bp}\vfun=-\lambda\,\partial_{\bp}\bx^{f}$, simétrica pelo teorema de Young. A leitura econômica do título da seção: para **variações transitórias de preços**, um consumidor com acesso a poupança quase não ajusta $\lambda$ (a utilidade marginal da riqueza de vida inteira mal se move) — a resposta observada é a Frisch, e é por isso que elasticidades-Frisch calibram os modelos macro de consumo e oferta de trabalho.
+
+## Separabilidade
+
+Trabalhamos o curso inteiro com "bens"; na prática, estimam-se demandas por *grupos* — alimentação, vestuário, transporte. Quando isso é legítimo?
+
+### O teorema do bem composto
+
+**(Hicks, 1936.)** Suponha que os preços possam ser particionados em dois grupos, $\bp\equiv(\bp_1,\bp_2)$, tais que o grupo $\bp_2$ sempre se mova **de forma conjunta**: $\bp_2=\theta\bp_2^0$, onde $\theta$ é um escalar e $\bp_2^0$ um "valor inicial" do vetor de preços. Como $\bp_2^0$ é fixo, pode ser considerado um parâmetro, e definimos
+$$
+\hat E(\bp_1,\theta,u)\equiv E(\bp_1,\theta\bp_2^0,u).
+$$
+Pode-se mostrar que $\hat E(\cdot)$ é uma função despesa com todas as propriedades usuais — crescente, côncava e homogênea de grau 1 em $(\bp_1,\theta)$, crescente e ilimitada em $u$. Além disso,
+$$
+\partial_\theta\hat E(\bp_1,\theta,u)=\sum_{p_i\in\bp_2}\partial_iE(\bp_1,\theta\bp_2^0,u)\,p_i^0=\sum_{p_i\in\bp_2}\chi^{i}(\bp_1,\theta\bp_2^0,u)\,p_i^0,
+$$
+que é o nosso equivalente ao lema de Shephard: o "bem composto" — cuja quantidade é o gasto no grupo a preços iniciais e cujo preço é $\theta$ — comporta-se **exatamente como um bem** da teoria. Preços relativos internos constantes são a licença para agregar.
+
+### Separabilidade fraca
+
+Uma função utilidade é dita (fracamente) **separável** quando é possível particionar os bens $\bx\equiv(\bx_1,\dots,\bx_m)$ de maneira a escrevê-la como
+$$
+u(\bx)\equiv\hat u\big(v_1(\bx_1),v_2(\bx_2),\dots,v_m(\bx_m)\big).
+$$
+A primeira consequência: para dois bens do grupo $G$, a taxa marginal de substituição entre eles **é independente dos bens que não pertencem ao grupo**,
+$$
+\frac{\partial_{x_i}u(\bx)}{\partial_{x_j}u(\bx)}=\frac{\partial_{x_i}v_G(\bx_G)}{\partial_{x_j}v_G(\bx_G)},
+$$
+e portanto, *dado um valor total para a despesa no grupo*, a decisão de consumo dentro do grupo depende somente dos preços do grupo. A demanda marshalliana pode ser escrita como
+$$
+x_i(\bp,y)=\hat x_i\big(\bp_G,\phi_G(\bp,y)\big)\quad\forall i\in G,
+$$
+onde $\phi_G$ é a despesa alocada ao grupo. Duas implicações testáveis: (1) os preços dos *outros* grupos só afetam a demanda do bem $i$ **através da despesa do grupo**, $\partial_jx_i=\partial_{y_G}\hat x_i\cdot\partial_j\phi_G$ para $j\notin G$ — restrições fortes sobre substitutibilidade entre grupos; (2) dentro do grupo, o efeito-preço decompõe-se em um **efeito direto** (com todas as propriedades da demanda marshalliana) e um **efeito indireto** via variação da despesa do grupo.
+
+O mesmo vale para a hicksiana, $\chi^{i}(\bp,u)=\hat x_i(\bp_G,\psi_G(\bp,u))$, e aqui a simetria de Slutsky rende um resultado notável: para $i\in G$ e $j\in H$ (grupos distintos), $\partial_j\chi^i=\partial_i\chi^j$ força
+$$
+\partial_j\chi^{i}(\bp,u)=\partial_{y_G}\hat x_i\big(\bp_G,\psi_G\big)\,\partial_{y_H}\hat x_j\big(\bp_H,\psi_H\big)\,\kappa_{GH},
+$$
+com $\kappa_{GH}=\kappa_{HG}$ **comum a todos os pares** $(i,j)\in G\times H$: a substituição entre grupos é governada por um único número por par de grupos — **o efeito-substituição entre bens de grupos diferentes é proporcional aos efeitos-renda** ($\kappa_{GH}=\sum_{i\in G}\partial_i\psi_H\,p_i$ mede o efeito sobre os gastos totais no grupo $H$ de uma variação proporcional de todos os preços do grupo $G$, mantendo a utilidade). Os $\kappa_{IJ}$, $I,J=1,\dots,m$, formam uma **matriz de Slutsky de grupos**. Apesar disso, não é possível definir uma regra de *alocação* entre os grupos a não ser que as condições do teorema do bem composto valham — ou sem *two-stage budgeting*.
+
+### Two-stage budgeting
+
+O problema pode ser visto como
+$$
+\max_{\bar v}\ \hat u(\bar v_1,\dots,\bar v_m)\quad\text{s.t.}\quad\sum_{G=1}^{m}E_G(\bp_G,\bar v_G)\le y
+$$
+— escolher "quantidades" $\bar v_G$ de cada subutilidade pagando o gasto mínimo $E_G$ para atingi-las. O que torna difícil o estágio mais alto é que os "preços" dos "bens" $\bar v_G$ **não são constantes**. Uma forma de contornar: supor que
+$$
+E_G(\bp_G,\bar v_G)\equiv e_G(\bp_G)\,\bar v_G
+$$
+— o gasto é linear na subutilidade, com $e_G(\bp_G)$ fazendo papel de **índice de preços do grupo** (é o caso quando cada $v_G$ é homotética). Então o problema se divide em dois estágios: (II) no estágio de baixo, determinam-se os índices $e_G(\bp_G)$ e a alocação *dentro* de cada grupo; (I) no de cima, tomando os índices como preços, escolhe-se a cesta de grupos:
+$$
+\max_{\bar v}\ \hat u(\bar v_1,\dots,\bar v_m)\quad\text{s.t.}\quad\sum_{G=1}^{m}p_G\bar v_G\le y,\qquad p_G=e_G(\bp_G)
+$$
+— e o consumidor de $n$ bens vira, legitimamente, um consumidor de $m$ "bens compostos". É a justificativa teórica de toda cesta de índices (IPCA e afins) e dos sistemas de demanda estimados por estágios.
+
+### Separabilidade forte (ou aditiva)
+
+Neste caso,
+$$
+u(\bx)\equiv\hat u\big(v_1(\bx_1)+v_2(\bx_2)+\dots+v_m(\bx_m)\big).
+$$
+A principal consequência adicional é que $\kappa_{IJ}=\kappa$ para todo $I$ e todo $J$ — **um único** parâmetro de substituição entre todos os pares de grupos. É uma camisa de força poderosa (e testável): com aditividade, conhecer os efeitos-renda praticamente determina a matriz de substituição inteira — a base do modelo de demanda linear de gastos (Stone-Geary) e das calibrações macro com utilidade aditiva no tempo, onde os "grupos" são períodos e $\kappa$ vira a elasticidade de substituição intertemporal.
+
+## Laboratório computacional em R
+
+A **preferência revelada** é testável diretamente sobre dados de escolha. Geramos escolhas de um consumidor Cobb-Douglas sob três sistemas de preços — que, por virem de maximização, devem satisfazer o **axioma fraco (WARP)** — e checamos a consistência par a par.
+
+```{r}
+#| label: lab-topicos-warp
+aa <- 0.5; y <- 12
+P <- rbind(c(1, 2), c(2, 1), c(1, 1))                        # três sistemas de preços
+X <- t(apply(P, 1, function(p) c(aa*y/p[1], (1-aa)*y/p[2]))) # escolhas ótimas
+Cost <- P %*% t(X)                                           # Cost[t,j] = p_t . x_j
+RP <- sweep(Cost, 1, diag(Cost), "<=")                       # x_j factível quando comprou x_t?
+viola <- FALSE
+for (s in 1:3) for (j in 1:3)
+  if (s != j && RP[s, j] && RP[j, s] && any(abs(X[s, ] - X[j, ]) > 1e-9)) viola <- TRUE
+list(escolhas = round(X, 3), viola_WARP = viola)
+```
+
+Nenhuma violação — como tinha de ser, já que as escolhas vieram de uma utilidade. Troque uma linha de `X` "na mão" e o teste acusa a inconsistência: é assim que se confronta a teoria com dados reais de consumo, sem nunca observar a utilidade.
+
+## Exercícios
+
+1. **CV, EV e CS.** Para $u(x_1,x_2)=\ln x_1+x_2$ e uma alta de $p_1^0=1$ para $p_1^1=2$ ($p_2=1$, $y$ grande): calcule $CV$, $EV$ e $\Delta CS$ e verifique que coincidem. Repita com $u=x_1^{1/2}x_2^{1/2}$ e mostre que $EV<\Delta CS<CV$. O que explica a diferença?
+
+2. **Slutsky com dotação.** Um agricultor consome e vende arroz ($x_1$, dotação $\bar x_1$) e compra o resto ($x_2$). Mostre que uma alta no preço do arroz pode *aumentar* seu consumo de arroz sem que arroz seja um bem de Giffen. Que condição sobre $x_1-\bar x_1$ e o efeito-renda gera isso?
+
+3. **Oferta de trabalho.** Com $u(c,l)=c^{\alpha}l^{1-\alpha}$ e dotação $\bar L$: (a) derive a oferta de trabalho e mostre que é *vertical* (substituição e renda se cancelam exatamente); (b) adicione renda não-salarial $y_0>0$ e mostre que a oferta passa a ser crescente no salário. Interprete via equação de Slutsky com dotação.
+
+4. **Imposto progressivo.** Um agente enfrenta alíquotas $t_0<t_1$ com limite de faixa $Y_1$. (a) Desenhe o conjunto orçamentário $(l,c)$ e identifique a renda virtual da segunda faixa. (b) Mostre que uma redução de $t_0$ (faixa inferior à do agente) gera *só* efeito-renda sobre sua oferta de trabalho, e preveja o sinal. (c) Por que muitos contribuintes se acumulam exatamente na quebra $Y_1$ (*bunching*)?
+
+5. **Segunda lei da demanda.** Prove, a partir da identidade $\hat\chi_k(\bp_{-j},\bar u,\chi_j(\bp,\bar u))=\chi_k(\bp,\bar u)$, a fórmula da demanda condicional e conclua $|\partial_k\hat\chi_k|\le|\partial_k\chi_k|$. Compare, termo a termo, com o resultado de Le Chatelier da firma (Capítulo 5) — o que faz o papel de $\partial^2_{yy}c$?
+
+6. **Frisch.** Para $u=\sum_i\beta_i\ln x_i$: (a) calcule as demandas marshalliana, hicksiana e Frisch do bem $i$ e ordene as três elasticidades-preço próprias; (b) verifique a simetria de $\partial_{\bp}\bx^f$; (c) explique por que a elasticidade-Frisch é a relevante para um choque de preço *de um mês* para um consumidor com poupança.
+
+7. **Separabilidade.** Suponha $u=\hat u(v_A(\bx_A),v_B(\bx_B))$ com $v_A,v_B$ homotéticas. (a) Construa os índices $e_A(\bp_A)$, $e_B(\bp_B)$ e resolva o problema em dois estágios para $\hat u$ Cobb-Douglas. (b) Verifique a restrição $\partial_j\chi^i=\partial_{y_A}\hat x_i\,\partial_{y_B}\hat x_j\,\kappa_{AB}$ para um par de bens. (c) Que padrão de substituição entre um bem de $A$ e os bens de $B$ essa estrutura *proíbe*?

@@ -1,0 +1,199 @@
+# Produção
+
+No Capítulo 5, estudamos a firma de *produto único* através da função de produção $f$ e da função custo. Este capítulo generaliza: firmas que usam **muitos insumos para produzir muitos produtos**, descritas pela linguagem — devida a Debreu [-@debreu1959] — que já usamos na definição de equilíbrio competitivo do Capítulo 4: conjuntos de produção e vetores de *netputs*. O ganho não é só generalidade; é também elegância: com a convenção de sinais certa, o problema da firma vira a maximização de **um único produto interno**, e toda a teoria — lucro, oferta, estática comparativa — sai de meia dúzia de argumentos de convexidade.
+
+## Tecnologia
+
+::: {.callout-important title="Definições — plano de produção e conjunto de possibilidades"}
+Um **plano de produção** é um vetor
+$$
+\by\equiv(y_1,y_2,\dots,y_m)\in\R^{m},
+$$
+tal que $y_i>0$ se $i$ é um **produto** e $y_j<0$ se $j$ é um **insumo** (fator de produção).
+
+O **conjunto de possibilidades de produção**, $\mathbb Y\subset\R^m$, caracteriza as tecnologias produtivas: um plano é **factível** (viável) quando $\by\in\mathbb Y$; qualquer $\by\notin\mathbb Y$ é dito inviável tecnologicamente. Por meio de $\mathbb Y$ particionamos o espaço de planos de produção em viáveis e inviáveis.
+:::
+
+Uma tecnologia é descrita por meio das **propriedades de $\mathbb Y$**. As mais usadas:
+
+- $\mathbb Y\ne\emptyset$ — *existe alguma produção factível*;
+- **No free lunch**: $\mathbb Y\cap\R^{L}_{+}\subseteq\{\mathbf 0\}$ — não se pode produzir algo a partir de nada;
+- $\mathbb Y$ é **fechado**: $\by_n\to\by$ com $\by_n\in\mathbb Y$ para todo $n$ implica $\by\in\mathbb Y$ (hipótese de *continuidade*);
+- **Free disposal**: $\by\in\mathbb Y$ e $\by'\le\by\Rightarrow\by'\in\mathbb Y$ — quantidades adicionais de insumos (ou produto) podem ser descartadas sem custo;
+- **Possibilidade de inação**: $\mathbf 0\in\mathbb Y$;
+- **Irreversibilidade**: $\by\in\mathbb Y\Rightarrow-\by\notin\mathbb Y$ (exemplo: se incluímos o tempo de disponibilidade na descrição dos bens, insumos devem ser usados *antes* de os produtos existirem);
+- **Retornos de escala**: *não-crescentes* se $\by\in\mathbb Y\Rightarrow\alpha\by\in\mathbb Y$ para todo $\alpha\in[0,1]$ (a tecnologia é **divisível**); *não-decrescentes* se $\by\in\mathbb Y\Rightarrow\alpha\by\in\mathbb Y$ para todo $\alpha\ge1$ (a tecnologia é **replicável**); *constantes* se é divisível e replicável;
+- **Aditividade** (ou livre entrada): $\by,\by'\in\mathbb Y\Rightarrow\by+\by'\in\mathbb Y$;
+- **Convexidade**: $\by,\by'\in\mathbb Y\Rightarrow\lambda\by+(1-\lambda)\by'\in\mathbb Y$ para todo $\lambda\in[0,1]$;
+- **$\mathbb Y$ é um cone convexo**: $\by,\by'\in\mathbb Y$, $\alpha\ge0$, $\beta\ge0$ implicam $\alpha\by+\beta\by'\in\mathbb Y$ (equivale a convexidade + retornos constantes).
+
+É útil dispor de uma descrição funcional. A **função de transformação** $F(\cdot)$ é definida por
+$$
+\mathbb Y\equiv\{\by\in\R^m;F(\by)\le0\},
+$$
+com $F(\by)=0$ se $\by$ está na **fronteira de transformação**. Supondo $F$ diferenciável, definimos a **Taxa Marginal de Transformação** do bem $l$ pelo bem $k$,
+$$
+\MRT_{lk}(\by)\equiv\frac{\partial_{y_l}F(\by)}{\partial_{y_k}F(\by)}
+$$
+— em quanto a produção do bem $k$ pode aumentar (ou o uso do insumo $k$ ser reduzido) se for reduzida em uma unidade a produção do bem $l$ (ou aumentada a quantidade do insumo $l$). A TMT unifica os objetos do Capítulo 5: entre dois insumos, é a TMgST; entre um insumo e um produto, a produtividade marginal; entre dois produtos, o custo de oportunidade na fronteira.
+
+## Maximização de lucro
+
+O problema de maximização de lucro da firma é
+$$
+\boxed{\ \max_{\by\in\mathbb Y}\ \bp\cdot\by\ }
+$$
+— com a convenção de sinais, $\bp\cdot\by$ *é* receita menos custo. Usando a função de transformação,
+$$
+\max_{\by}\ \bp\cdot\by\quad\text{s.a.}\quad F(\by)\le0,
+$$
+donde a escolha ótima $\by^*$ é caracterizada por $\bp=\lambda\,\partial_{\by}F(\by^*)$: o vetor de preços é **normal à fronteira de transformação** — equivalentemente, $\MRT_{lk}(\by^*)=p_l/p_k$ para todo par de bens. A firma leva a fronteira até o hiperplano de isolucro mais alto.
+
+```{=latex}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+% fronteira: y2 = 2 sqrt(-y1), y1<=0 ; p=(1,1): otimo (-1,2), pi=1
+\fill[blue!8] plot[domain=-4.2:0,samples=70] (\x,{2*sqrt(-\x)}) -- (0,-1.2) -- (-4.2,-1.2) -- cycle;
+\draw[->] (-4.6,0) -- (1.6,0) node[below] {$y_1$ (insumo)};
+\draw[->] (0,-1.4) -- (0,3.8) node[left] {$y_2$ (produto)};
+\draw[thick,blue!60!black] plot[domain=-4.2:0,samples=70] (\x,{2*sqrt(-\x)});
+\node[blue!60!black] at (-3.0,1.5) {$\mathbb Y$};
+\draw[gray] (-3.4,3.4) -- (0.4,-0.4);
+\draw[gray] (-2.6,3.6) -- (1.2,-0.2) node[below right,gray!80!black] {\small $\bp\cdot\by=\pi(\bp)$};
+\fill (-1,2) circle (1.8pt) node[above right] {$\by^{*}$};
+\draw[->,thick,red!65!black] (-1,2) -- (-0.35,2.65) node[right] {$\bp$};
+\end{tikzpicture}
+\caption{Maximização de lucro com um insumo ($y_1<0$) e um produto ($y_2>0$): a firma escolhe o ponto da fronteira de transformação que alcança a reta de isolucro mais alta; nele, $\bp$ é normal à fronteira.}
+\label{fig:producao}
+\end{figure}
+```
+
+Existe solução? **Nem sempre** — retornos não-decrescentes com lucro positivo permitem replicar e escalar indefinidamente (o argumento do Capítulo 5, agora em geral: se $\mathbb Y$ é cone e $\bp\cdot\by>0$ para algum $\by$, então $\sup\bp\cdot\by=+\infty$). Supondo que exista uma solução, e que seja única, definimos a **função lucro** e a **função oferta**
+$$
+\pi(\bp)\equiv\max_{\by\in\mathbb Y}\ \bp\cdot\by\qquad\text{e}\qquad \by(\bp)\equiv\arg\max_{\by\in\mathbb Y}\ \bp\cdot\by.
+$$
+
+### Propriedades da função lucro
+
+1. **Homogênea de grau 1 em $\bp$**: dobrar todos os preços dobra o lucro (a escolha ótima não muda);
+
+2. **$\pi$ recupera $\mathbb Y$** (quando $\mathbb Y$ é convexo e fechado, com free disposal):
+$$
+\mathbb Y=\{\by\in\R^n;\ \bp\cdot\by\le\pi(\bp)\ \ \forall\bp\gg\mathbf 0\}.
+$$
+*Ideia da demonstração:* $-\mathbb Y$ é não-vazio, convexo e fechado; sua **função suporte** $\mu_{-\mathbb Y}(\bp)\equiv\inf\{\bp\cdot(-\by);\by\in\mathbb Y\}$ define, para cada $\bp$, um semi-espaço $\{\by:\bp\cdot(-\by)\ge\mu_{-\mathbb Y}(\bp)\}$ que contém $-\mathbb Y$; e se $\bar{\by}\notin-\mathbb Y$, existe $\bp$ com $-\bp\cdot\bar{\by}<\mu_{-\mathbb Y}(\bp)$ (separação). Logo a interseção dos semi-espaços é exatamente $\mathbb Y$ — e $\pi(\bp)=-\mu_{-\mathbb Y}(\bp)$. Um conjunto convexo fechado *é* a interseção dos semi-espaços que o contêm: a função lucro carrega **toda** a informação da tecnologia (a dualidade, mais uma vez);
+
+3. **Convexa em $\bp$.** *Demonstração:* tome $\bp^0,\bp^1$ e $\bp^t=t\bp^0+(1-t)\bp^1$, $t\in(0,1)$, com escolhas ótimas $\by^0,\by^1,\by^t$. Como $\by^t$ era factível aos outros preços, $\bp^0\cdot\by^0\ge\bp^0\cdot\by^t$ e $\bp^1\cdot\by^1\ge\bp^1\cdot\by^t$; combinando,
+$$
+t\,\underbrace{\bp^0\cdot\by^0}_{\pi(\bp^0)}+(1-t)\,\underbrace{\bp^1\cdot\by^1}_{\pi(\bp^1)}\ge\underbrace{\bp^t\cdot\by^t}_{\pi(\bp^t)}.\qquad\blacksquare
+$$
+A intuição econômica da convexidade: quem pode *reagir* aos preços prefere preços voláteis a preços médios — a firma reotimiza em cada realização;
+
+4. **Lema de Hotelling** [@hotelling1932]: se o conjunto $\by(\bp)$ é unitário, $\pi(\bp)$ é diferenciável e
+$$
+\boxed{\ \nabla\pi(\bp)=\by(\bp).\ }
+$$
+*Demonstração:* pelo teorema da dualidade, se $-\mathbb Y$ é convexo e fechado e $\mu_{-\mathbb Y}$ é sua função suporte, então existe um único $-\bar{\by}\in-\mathbb Y$ com $\bar{\bp}\cdot(-\bar{\by})=\mu_{-\mathbb Y}(\bar{\bp})$ se e só se $\mu_{-\mathbb Y}$ é diferenciável em $\bar{\bp}$, com $\nabla\mu_{-\mathbb Y}(\bar{\bp})=-\bar{\by}$; como $\pi=-\mu_{-\mathbb Y}$, segue o resultado. (Alternativamente: envelope, como Roy e Shephard — Hotelling é o terceiro irmão.)
+
+::: {.callout-note title="Ferramenta matemática — Máximo de funções lineares e hiperplanos"}
+Para cada $\by$ fixo, $\bp\mapsto\bp\cdot\by$ é **linear**; $\pi(\bp)=\max_{\by}\bp\cdot\by$ é um **máximo de funções lineares** — e o máximo (envelope superior) de funções lineares/convexas é sempre **convexo**, com gradiente igual ao da função linear ativa (Hotelling). A recuperação de $\mathbb Y$ usa que conjunto convexo fechado = interseção de semi-espaços — a forma geométrica do **teorema do hiperplano separador**. *(Produto interno, hiperplanos e semi-espaços: capítulo* Álgebra Linear*; convexidade: capítulo* Otimização *das Notas de Matemática.)*
+:::
+
+### Propriedades da função oferta
+
+1. Se $\mathbb Y$ é **convexo**, o conjunto $\by(\bp)$ é convexo para todo $\bp$; se $\mathbb Y$ é **estritamente convexo**, $\by(\bp)$ é um único ponto (ou é vazio). *Demonstração:* se $\by_0,\by_1\in\by(\bp)$, ambos rendem $\pi(\bp)$; qualquer combinação $\by_2=\lambda\by_0+(1-\lambda)\by_1$ está em $\mathbb Y$ (convexidade) e rende o mesmo lucro (linearidade), logo $\by_2\in\by(\bp)$. Sob convexidade estrita com $\by_0\ne\by_1$, $\by_2$ é *interior* — e bastaria escolher um plano com menos insumos ou mais produtos suficientemente próximo de $\by_2$ para lucrar mais, contradição;
+
+2. Se $\by(\bar{\bp})$ é diferenciável em $\bar{\bp}$, então
+$$
+\partial_{\bp}\by(\bar{\bp})=\partial^2_{\bp\bp}\pi(\bar{\bp})\ \text{é \textbf{simétrica} e \textbf{positiva semidefinida}},
+$$
+com $\partial^2_{\bp\bp}\pi(\bar{\bp})\,\bar{\bp}=\mathbf 0$ ("semi", pois a homogeneidade de grau zero de $\by(\bp)$ zera a matriz na direção dos próprios preços).
+
+A positividade da diagonal é a **lei da oferta**: $\partial y_l/\partial p_l\ge0$ — subiu o preço do produto, a oferta não cai; subiu o preço do insumo ($p_l$ com $y_l<0$), o uso não sobe. Note o contraste com o consumidor: **não há "efeito-renda" na firma**, e a lei vale *sem compensação nenhuma*. A matriz de Slutsky precisava ser compensada; a matriz de oferta, não.
+
+## Agregação
+
+E a oferta *de mercado*? Sejam as funções lucro e as correspondências de oferta individuais, $\pi^j(\bp)$ e $\by^j(\bp)$, $j=1,\dots,J$. A **função oferta agregada** é
+$$
+\by(\bp)\equiv\sum_j\by^{j}(\bp)\equiv\Big\{\by\in\R^{L};\by=\sum_j\by_j\ \text{para algum}\ \by_j\in\by^{j}(\bp)\Big\},
+$$
+e o **conjunto de possibilidades de produção agregado** é $\mathbb Y\equiv\sum_j\mathbb Y_j$. Sejam $\pi^*(\bp)$ e $\by^*(\bp)$ a função lucro e a oferta associadas a esse conjunto agregado. Duas observações imediatas: se cada $\by^j(\bp)$ é diferenciável, cada $\partial_{\bp}\by^j$ é simétrica e positiva semidefinida, e como essas propriedades são **preservadas pela adição**, $\partial_{\bp}\by(\bp)=\sum_j\partial_{\bp}\by^j(\bp)$ também o é. Mais forte:
+
+::: {.callout-important title="Teorema — agregação exata"}
+Para todo $\bp\gg\mathbf 0$:
+$$
+\text{(i)}\ \ \pi^{*}(\bp)=\sum_j\pi^{j}(\bp);\qquad
+\text{(ii)}\ \ \by^{*}(\bp)=\sum_j\by^{j}(\bp).
+$$
+:::
+
+*Demonstração.* (i) Para qualquer escolha de planos individuais $\{\by_j\}$ com $\by_j\in\mathbb Y^j$, temos $\sum_j\by_j\in\mathbb Y$, donde $\pi^*(\bp)\ge\bp\cdot\sum_j\by_j=\sum_j\bp\cdot\by_j$; tomando cada $\by_j\in\by^j(\bp)$, $\pi^*(\bp)\ge\sum_j\pi^j(\bp)$. Na direção oposta, qualquer $\by\in\mathbb Y$ se decompõe como $\by=\sum_j\by_j$ com $\by_j\in\mathbb Y^j$, e $\bp\cdot\by=\sum_j\bp\cdot\by_j\le\sum_j\pi^j(\bp)$; como vale para todo $\by$, vale para $\by^*(\bp)$, e $\pi^*(\bp)\le\sum_j\pi^j(\bp)$. (ii) segue do mesmo sanduíche: uma soma de ótimos individuais atinge $\pi^*$ (logo está em $\by^*$), e qualquer ótimo agregado precisa, na decomposição, dar $\bp\cdot\by_j=\pi^j(\bp)$ para todo $j$ (senão a soma não atingiria $\sum_j\pi^j$). $\blacksquare$
+
+A leitura é importante: **no lado da produção, a agregação é perfeita**. A oferta agregada maximiza o lucro agregado como se a economia tivesse uma única "firma representativa" com tecnologia $\sum_j\mathbb Y_j$ — os preços *descentralizam* a alocação de produção entre as firmas de forma eficiente, sem que nenhum planejador precise decidir quem produz o quê. Contraste com o lado do consumo, onde Sonnenschein–Mantel–Debreu (Capítulo 3) destruiu qualquer esperança de um "consumidor representativo" sem hipóteses fortes: a diferença é que firmas maximizam a *mesma* função objetivo linear ($\bp\cdot\by$), enquanto consumidores maximizam utilidades diferentes sob orçamentos que dependem da distribuição de renda.
+
+## Eficiência
+
+::: {.callout-important title="Definição e Teoremas — eficiência produtiva"}
+Um vetor $\by\in\mathbb Y$ é **eficiente** quando não existe nenhum outro $\hat{\by}\in\mathbb Y$ tal que $\hat{\by}>\by$ (produzir mais de algo, ou usar menos de algo, sem piorar em nada).
+
+**Teorema 1.** Se $\by\in\mathbb Y$ maximiza lucros para algum vetor de preços $\bp\gg\mathbf 0$, então $\by$ é eficiente.
+
+**Teorema 2 (recíproca, sob convexidade).** Suponha que $\mathbb Y$ é convexo. Então, para todo $\by$ eficiente, $\by$ é a escolha maximizadora de lucro para algum vetor de preços $\bp>\mathbf 0$.
+:::
+
+*Demonstração do Teorema 1.* Suponha que não: tome $\by\in\by^*(\bp)$ e $\hat{\by}\in\mathbb Y$ com $\hat{\by}>\by$. Como $\bp\gg\mathbf 0$, $\bp\cdot\hat{\by}-\bp\cdot\by=\bp\cdot(\hat{\by}-\by)>0$ — contradizendo $\by\in\by^*(\bp)$. $\blacksquare$
+
+*Demonstração do Teorema 2 (esboço).* Tome $\by$ eficiente e defina $P_y\equiv\{\hat{\by}\in\R^L;\hat{\by}\gg\by\}$. Pela eficiência, $\mathbb Y\cap P_y=\emptyset$. (i) Como $P_y$ é convexo (e $\mathbb Y$ também), o **teorema do hiperplano separador** dá $\bp\ne\mathbf 0$ com $\bp\cdot\hat{\by}\ge\bp\cdot\widehat{\widehat{\by}}$ para todo $\hat{\by}\in P_y$, $\widehat{\widehat{\by}}\in\mathbb Y$. (ii) $\bp>\mathbf 0$: se algum $p_l<0$, tomaríamos $\hat{\by}\gg\by$ com entrada $\hat y_l$ enorme e violaríamos $\bp\cdot(\hat{\by}-\by)\ge0$. (iii) Para qualquer $\bar{\by}\in\mathbb Y$, $\bp\cdot\hat{\by}\ge\bp\cdot\bar{\by}$ para todo $\hat{\by}\in P_y$; como $\hat{\by}$ pode ser escolhido arbitrariamente próximo de $\by$, concluímos $\bp\cdot\by\ge\bp\cdot\bar{\by}$ para todo $\bar{\by}\in\mathbb Y$ — $\by$ maximiza lucro a $\bp$. $\blacksquare$
+
+O par de teoremas é a versão produtiva dos dois teoremas do bem-estar do Capítulo 4 — e com a mesma assimetria: a ida é de graça, a volta cobra **convexidade**. Com $\mathbb Y$ não-convexo (retornos crescentes), há planos eficientes que nenhum sistema de preços sustenta.
+
+## Sobre os objetivos da firma, de novo
+
+Retomamos, agora com o instrumental completo, a justificativa do Capítulo 5 para a maximização de lucro. Toda firma $j$, caracterizada por $\mathbb Y^j$, é de propriedade de indivíduos, com participações $\theta^i_j$ ($\sum_i\theta^i_j=1$); a restrição orçamentária do indivíduo $i$ é $\bp\cdot\bx^i\le\bp\cdot\bar{\bx}^i+\sum_j\theta^i_j\,\bp\cdot\by^j$, e — para firmas tomadoras de preços — a escolha $\by^j\in\arg\max_{\by\in\mathbb Y^j}\bp\cdot\by$ é **unanimemente** preferida pelos acionistas. As hipóteses implícitas eram três; vejamos o que acontece quando cada uma falha:
+
+1. **Preços fixos.** Se os preços forem passíveis de manipulação pela firma (ambiente não-concorrencial), um novo canal de influência do comportamento da firma sobre os conjuntos de consumo factíveis (restrições orçamentárias) dos agentes aparece: o acionista-consumidor pode preferir lucro menor com preços mais favoráveis às suas compras. A unanimidade morre com o poder de mercado;
+2. **Lucros determinísticos.** Se a produção é vendida antes ou depois de resolvida a incerteza, o lucro passa a ser incerto — e a pergunta relevante é: *será que a firma deve maximizar o lucro esperado?* Fluxos incertos devem ser "ajustados pelo risco". Porém, com **mercados incompletos** (conceitos que ficarão mais claros no estudo do equilíbrio geral com incerteza), não há unanimidade sobre o "valor do lucro": cada indivíduo pode atribuir um valor diferente a lucros que ocorram em estados da natureza distintos. Com mercados completos, os preços dos ativos contingentes dão o deflator comum e a unanimidade renasce;
+3. **Acionistas administram a firma.** Em muitos casos os administradores não são os donos — e pode haver conflito de interesses entre os objetivos dos administradores e os dos donos. Parte importante dos estudos de **finanças corporativas** está relacionada aos contratos que permitem alinhar os interesses de administradores e acionistas.
+
+## Laboratório computacional em R
+
+A tecnologia $f(k,l)=A\,k^{a}l^{b}$ tem **isoquantas** $l=(\bar q/(A k^{a}))^{1/b}$, $\MRTS=(a/b)(l/k)$ e retornos de escala $2^{a+b}$ — crescentes, constantes ou decrescentes conforme $a+b\gtrless 1$.
+
+```{r}
+#| label: fig-lab-producao
+#| fig-cap: "Isoquantas de $f(k,l)=k^{0{,}4}l^{0{,}5}$ para três níveis de produto: convexas para a origem, refletem TMST decrescente."
+#| fig-width: 5
+#| fig-height: 3.4
+A <- 1; a <- 0.4; b <- 0.5
+esc <- 2^(a + b)                                    # fator ao dobrar todos os insumos
+g <- expand.grid(k = seq(0.3, 10, length.out = 300), q = c(1, 2, 3))
+g$l <- (g$q/(A*g$k^a))^(1/b)                         # isoquantas
+ggplot(subset(g, l <= 10), aes(k, l, group = factor(q))) +
+  geom_line(color = az) +
+  coord_cartesian(xlim = c(0, 10), ylim = c(0, 10)) +
+  labs(x = "k", y = "l")
+```
+
+```{r}
+#| label: lab-producao-escala
+c(expoente_a_mais_b = a + b, fator_ao_dobrar_insumos = esc)
+```
+
+Como $a+b=0{,}9<1$, dobrar $k$ e $l$ multiplica o produto por $2^{0{,}9}\approx1{,}87<2$: **retornos decrescentes de escala**. Ajuste `a` e `b` para $a+b=1$ (constantes) ou $>1$ (crescentes) e as isoquantas mudam de espaçamento.
+
+## Exercícios
+
+1. **Propriedades de $\mathbb Y$.** Para a tecnologia de produto único $\mathbb Y=\{(-x_1,-x_2,y):y\le f(x_1,x_2),\ x_1,x_2\ge0\}$ com $f$ Cobb-Douglas $x_1^{\alpha}x_2^{\beta}$: (a) verifique no free lunch, inação e free disposal; (b) mostre que $\mathbb Y$ é convexo se e só se $\alpha+\beta\le1$, e é um cone se e só se $\alpha+\beta=1$; (c) relacione com retornos de escala.
+
+2. **TMT.** Para a fronteira $F(y_1,y_2)=y_1^2+y_2^2-1=0$ (dois produtos, insumos implícitos): calcule $\MRT_{12}$ e resolva o problema da firma para $\bp=(p_1,p_2)$. Verifique o lema de Hotelling calculando $\pi(\bp)$ e diferenciando.
+
+3. **Hotelling e Le Chatelier.** Usando $\nabla\pi=\by(\bp)$ e a convexidade de $\pi$: (a) prove a lei da oferta $\partial y_l/\partial p_l\ge0$; (b) explique por que a matriz $\partial_{\bp}\by$ é simétrica — que "lei de reciprocidade" isso impõe entre o efeito do salário sobre a oferta de produto e o efeito do preço do produto sobre a demanda de trabalho?
+
+4. **Recuperação da tecnologia.** Seja $\pi(p_1,p_2)=p_2^2/(4p_1)$ (um insumo, bem 1; um produto, bem 2). Recupere $\by(\bp)$ por Hotelling e a fronteira de transformação eliminando os preços. Confirme que a tecnologia é $y_2=\sqrt{-y_1}$.
+
+5. **Agregação.** Duas firmas com custos $c_1(y)=y^2$ e $c_2(y)=2y^2$ (produto único, preço $p$). (a) Calcule as ofertas e lucros individuais e agregados e verifique o teorema de agregação. (b) Mostre que a alocação de produção entre as firmas minimiza o custo total de produzir $y_1+y_2$ — os preços descentralizam a eficiência produtiva.
+
+6. **Eficiência sem preços.** Exiba uma tecnologia não-convexa e um plano eficiente que não maximiza lucro a preço algum. (Sugestão: fronteira $y_2=g(-y_1)$ com $g$ convexa em um trecho.) Qual passo da prova do Teorema 2 falha?
+
+7. **Objetivos da firma.** Uma firma tem dois acionistas (50\% cada) e escolhe entre os planos $A$, que rende lucro 10 nos dois estados da natureza, e $B$, que rende $(22,0)$ nos estados $(s_1,s_2)$. Não há mercados para transferir renda entre estados. O acionista 1 só valoriza consumo em $s_1$; o 2, em $s_2$. Mostre que não há unanimidade e discuta: que mercado, se existisse, a restauraria?

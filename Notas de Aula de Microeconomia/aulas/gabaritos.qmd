@@ -1,0 +1,342 @@
+# Gabaritos das Listas de Exercícios
+
+Este capítulo reúne as **soluções comentadas** das duas listas de exercícios da disciplina (monitor: Eudes Augusto Barros Torres). O objetivo não é só "dar a resposta", mas mostrar *como* cada resultado se encaixa na teoria dos Capítulos 1 (*A Escolha Individual*) e 2 (*O Problema do Consumidor*): toda a Lista 1 é **otimização do consumidor** (montar o problema, aplicar a tangência $\MRS=p_1/p_2$, ler a demanda marshalliana); a Lista 2 explora a **dualidade** — Stone-Geary, hicksiana, dispêndio, Shephard, Slutsky, utilidade indireta e Roy. Recomenda-se tentar cada questão com lápis na mão *antes* de ler a solução.
+
+## Lista 1 — Restrição, preferências e demanda
+
+### Questão 1 — A reta orçamentária
+
+Com dois bens, a fronteira do conjunto orçamentário $\Bset=\{\bx\in\Rnpos:p_1x_1+p_2x_2\le y\}$ é a reta
+$$
+x_2=\frac{y}{p_2}-\frac{p_1}{p_2}\,x_1,
+$$
+de **inclinação** $-p_1/p_2$ (o preço relativo) e **interceptos** $y/p_1$ (eixo $x_1$) e $y/p_2$ (eixo $x_2$).
+
+- **(a)** $p_1=p_2=10,\ y=30$: interceptos $(3,0)$ e $(0,3)$, inclinação $-1$.
+- **(b)** $p_1=p_2=10,\ y=60$: interceptos $(6,0)$ e $(0,6)$, inclinação $-1$.
+- **(c)** $p_1=30,\ p_2=10,\ y=30$: interceptos $(1,0)$ e $(0,3)$, inclinação $-3$.
+
+```{=latex}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=0.85,>=Stealth]
+\draw[->] (0,0) -- (7,0) node[below] {$x_1$};
+\draw[->] (0,0) -- (0,7) node[left] {$x_2$};
+% (a) y=30, p=(10,10): (3,0)-(0,3)
+\draw[very thick,blue] (3,0) -- (0,3);
+% (b) y=60, p=(10,10): (6,0)-(0,6)
+\draw[very thick,green!55!black] (6,0) -- (0,6);
+% (c) y=30, p=(30,10): (1,0)-(0,3)
+\draw[very thick,red] (1,0) -- (0,3);
+\node[blue]        at (2.35,1.55) {(a)};
+\node[green!55!black] at (4.5,3.1) {(b)};
+\node[red]         at (0.95,2.35) {(c)};
+\fill (3,0) circle (1.3pt) node[below] {$3$};
+\fill (6,0) circle (1.3pt) node[below] {$6$};
+\fill (1,0) circle (1.3pt) node[below] {$1$};
+\fill (0,3) circle (1.3pt) node[left]  {$3$};
+\fill (0,6) circle (1.3pt) node[left]  {$6$};
+\end{tikzpicture}
+\caption{As três retas orçamentárias. De (a) para (b), só a renda dobra: deslocamento \emph{paralelo} para fora. De (a) para (c), só $p_1$ triplica: a reta \emph{gira} em torno do intercepto $x_2=y/p_2$ (que não muda), ficando mais íngreme.}
+\label{fig:gab-orcamento}
+\end{figure}
+```
+
+**(d) Comparação.** Uma variação da **renda** $y$ altera apenas os interceptos, mantendo a inclinação $-p_1/p_2$: a reta se desloca **paralelamente** — para fora se $y$ sobe (caso a$\to$b), para dentro se cai. É o efeito de "abrir/fechar" o conjunto de escolhas sem mexer no *trade-off* entre os bens. Já uma variação nos **preços relativos** muda a inclinação: em (c), como só $p_1$ subiu, a reta **gira** em torno do intercepto do eixo $x_2$ (o bem cujo preço não mudou, $y/p_2=3$, é fixo) e fica mais inclinada. Note que (a) e (c) partilham o mesmo intercepto vertical — é a assinatura de uma mudança de preço relativo, distinta do deslocamento paralelo da renda. *(Estes são exatamente os movimentos que dão a homogeneidade de grau zero da demanda: escalar $\bp$ e $y$ juntos leva à mesma reta.)*
+
+### Questão 2 — Por que curvas de indiferença não se cruzam
+
+Suponha, por absurdo, que duas curvas de indiferença **distintas** $I$ e $I'$ se interceptem num ponto $A$. Escolha $B\in I$ e $C\in I'$ de modo que $B$ tenha **estritamente mais de todos os bens** que $C$ (i.e. $B\gg C$) — sempre é possível, pois as curvas são distintas e cada uma se estende. Então:
+
+$$
+\underbrace{A\indif B}_{\text{mesma curva }I},\qquad \underbrace{A\indif C}_{\text{mesma curva }I'}
+\ \overset{\text{transitividade}}{\Longrightarrow}\ B\indif C.
+$$
+
+Mas, por **monotonicidade estrita** (mais é melhor), $B\gg C\Rightarrow B\prefs C$. Chegamos a $B\indif C$ **e** $B\prefs C$ ao mesmo tempo — contradição. Logo, curvas de indiferença **não podem se cruzar**.
+
+::: {.callout-note title="Ferramenta matemática — os axiomas em ação"}
+A inconsistência é lógica, não geométrica: ela usa exatamente **transitividade** (Axioma 2) para concluir $B\indif C$ e **monotonicidade** (Axioma 4$'$) para concluir $B\prefs C$. Sem transitividade, o cruzamento não geraria contradição — e "a melhor cesta" poderia nem existir. Ver Cap. 1, *Os dois axiomas de racionalidade*.
+:::
+
+### Questão 3 — Racionalidade e a condição de tangência
+
+**(a) "O maior e mais rápido".** A regra ordena jogadores por **dominância vetorial**: $A\pref B$ se, e só se, $A$ é *ao mesmo tempo* maior e mais rápido que $B$. Essa relação é **transitiva** (se $A$ domina $B$ e $B$ domina $C$, então $A$ domina $C$), mas **não é completa**: se $A$ é maior porém mais lento que $B$, os dois são **incomparáveis** — a regra é silenciosa. Como racionalidade exige completeza *e* transitividade, a preferência do técnico **não é racional**: falha na completeza. (É uma ordem parcial estrita — o tipo de "preferência" que reaparece no critério de Pareto no Cap. 4.)
+
+**(b) Enquanto $\MRS\neq p_1/p_2$, dá para melhorar.** A afirmação é **verdadeira**. Considere uma realocação que respeita o orçamento: gaste $dx_1$ a mais do bem 1 e financie-o cortando o bem 2 exatamente na proporção que mantém o gasto constante,
+$$
+p_1\,dx_1+p_2\,dx_2=0\ \Longrightarrow\ dx_2=-\frac{p_1}{p_2}\,dx_1.
+$$
+A variação de utilidade dessa troca (bens diferenciáveis) é
+$$
+du=\frac{\partial u}{\partial x_1}\,dx_1+\frac{\partial u}{\partial x_2}\,dx_2
+=\frac{\partial u}{\partial x_2}\left(\frac{\partial u/\partial x_1}{\partial u/\partial x_2}-\frac{p_1}{p_2}\right)dx_1
+=\frac{\partial u}{\partial x_2}\left(\MRS_{12}-\frac{p_1}{p_2}\right)dx_1.
+$$
+Como $\partial u/\partial x_2>0$, o **sinal de $du$** é o de $\big(\MRS_{12}-p_1/p_2\big)\,dx_1$. Logo:
+
+- se $\MRS_{12}>p_1/p_2$, escolha $dx_1>0$ (mais do bem 1) e $du>0$;
+- se $\MRS_{12}<p_1/p_2$, escolha $dx_1<0$ (menos do bem 1) e ainda $du>0$.
+
+Em qualquer dos casos, **enquanto $\MRS_{12}\neq p_1/p_2$ existe uma troca factível que eleva a utilidade** — o consumidor ainda não está no ótimo. A melhora só se esgota quando $\boxed{\MRS_{12}=p_1/p_2}$, a **tangência** entre curva de indiferença e reta orçamentária (Cap. 2, *condições de Kuhn-Tucker*). $\blacksquare$
+
+### Questão 4 — Complementares perfeitos (Leontief)
+
+Com $u(x_1,x_2)=\min\{\alpha x_1,\beta x_2\}$, a utilidade só cresce se **ambos** os termos crescem: gastar num bem além do ponto em que $\alpha x_1=\beta x_2$ é desperdício, pois o $\min$ não sobe. Logo, no ótimo, os bens são consumidos em **proporção fixa**:
+$$
+\alpha x_1=\beta x_2\ \Longleftrightarrow\ x_2=\frac{\alpha}{\beta}\,x_1.
+$$
+(Não há tangência aqui — o *kink* do $\min$ torna a função não-diferenciável; usamos a estrutura de complementaridade.) Substituindo na restrição, que a monotonicidade fraca deixa **ativa** ($p_1x_1+p_2x_2=y$):
+$$
+p_1x_1+p_2\,\frac{\alpha}{\beta}\,x_1=y\ \Longrightarrow\ x_1\left(\frac{\beta p_1+\alpha p_2}{\beta}\right)=y.
+$$
+Daí as **demandas marshallianas**:
+$$
+\boxed{\ x_1(\bp,y)=\frac{\beta\,y}{\beta p_1+\alpha p_2},\qquad x_2(\bp,y)=\frac{\alpha\,y}{\beta p_1+\alpha p_2}.\ }
+$$
+São homogêneas de grau zero em $(\bp,y)$ e exaurem a renda, como manda o Cap. 1. Não há efeito-substituição: uma alta em $p_1$ reduz *ambas* as demandas via puro efeito-renda.
+
+### Questão 5 — Cobb-Douglas
+
+**(a) Demanda marshalliana.** Para $u=x_1^{\alpha}x_2^{\beta}$, as utilidades marginais dão
+$$
+\MRS_{12}=\frac{\partial u/\partial x_1}{\partial u/\partial x_2}=\frac{\alpha x_1^{\alpha-1}x_2^{\beta}}{\beta x_1^{\alpha}x_2^{\beta-1}}=\frac{\alpha}{\beta}\,\frac{x_2}{x_1}.
+$$
+A tangência $\MRS_{12}=p_1/p_2$ dá $\dfrac{\alpha}{\beta}\dfrac{x_2}{x_1}=\dfrac{p_1}{p_2}$, ou seja $p_2x_2=\dfrac{\beta}{\alpha}\,p_1x_1$. Levando à restrição $p_1x_1+p_2x_2=y$:
+$$
+p_1x_1\left(1+\frac{\beta}{\alpha}\right)=y\ \Longrightarrow\ p_1x_1\,\frac{\alpha+\beta}{\alpha}=y.
+$$
+Portanto
+$$
+\boxed{\ x_1(\bp,y)=\frac{\alpha}{\alpha+\beta}\,\frac{y}{p_1},\qquad x_2(\bp,y)=\frac{\beta}{\alpha+\beta}\,\frac{y}{p_2}.\ }
+$$
+A Cobb-Douglas gasta **frações fixas** da renda em cada bem: $w_1=p_1x_1/y=\alpha/(\alpha+\beta)$ e $w_2=\beta/(\alpha+\beta)$. É a fórmula que a Lista 2 reutiliza.
+
+**(b) Preferências homotéticas.** Uma preferência é **homotética** quando $\bx\indif\by\Rightarrow \lambda\bx\indif\lambda\by$ para todo $\lambda>0$ — os raios que partem da origem cortam todas as curvas de indiferença com a mesma inclinação. A Cobb-Douglas é **homogênea de grau $\alpha+\beta$**:
+$$
+u(\lambda\bx)=(\lambda x_1)^{\alpha}(\lambda x_2)^{\beta}=\lambda^{\alpha+\beta}x_1^{\alpha}x_2^{\beta}=\lambda^{\alpha+\beta}u(\bx).
+$$
+Logo, se $u(\bx)=u(\by)$ então $u(\lambda\bx)=\lambda^{\alpha+\beta}u(\bx)=\lambda^{\alpha+\beta}u(\by)=u(\lambda\by)$, isto é, $\lambda\bx\indif\lambda\by$. Toda utilidade homogênea (a menos de transformação monótona) representa preferências homotéticas. Consequência operacional: a demanda é **linear na renda**, $x_i=(\text{fração})\,y/p_i$, então o **caminho de expansão** é um raio pela origem. $\blacksquare$
+
+**(c) $\MRS$ constante ao longo de um raio.** Sobre um raio $x_2=t\,x_1$ com $t>0$ fixo,
+$$
+\MRS_{12}=\frac{\alpha}{\beta}\,\frac{x_2}{x_1}=\frac{\alpha}{\beta}\,t=\text{constante}.
+$$
+A $\MRS$ depende **só da razão** $x_2/x_1$, não da escala — que é a leitura infinitesimal exata da homoteticidade do item (b). $\blacksquare$
+
+### Questão 6 — Utilidade CES
+
+Seja $u(\bx)=\big(x_1^{\rho}+x_2^{\rho}\big)^{1/\rho}$, $\bx\in\Rnposs$.
+
+**(a) Problema do consumidor.** As utilidades marginais são $\partial_i u=\big(x_1^\rho+x_2^\rho\big)^{1/\rho-1}x_i^{\rho-1}$, de modo que
+$$
+\MRS_{12}=\frac{x_1^{\rho-1}}{x_2^{\rho-1}}=\left(\frac{x_1}{x_2}\right)^{\rho-1}.
+$$
+A tangência $\MRS_{12}=p_1/p_2$ dá $\dfrac{x_1}{x_2}=\Big(\dfrac{p_1}{p_2}\Big)^{1/(\rho-1)}$, isto é $x_1=x_2\,(p_1/p_2)^{1/(\rho-1)}$. Substituindo em $p_1x_1+p_2x_2=y$ e agrupando as potências de preço (usando $p_1\cdot p_1^{1/(\rho-1)}=p_1^{\rho/(\rho-1)}$):
+$$
+x_2\,p_2^{-1/(\rho-1)}\Big(p_1^{\rho/(\rho-1)}+p_2^{\rho/(\rho-1)}\Big)=y.
+$$
+Daí a **demanda marshalliana da CES**:
+$$
+\boxed{\ x_i(\bp,y)=\frac{p_i^{\,1/(\rho-1)}}{p_1^{\,\rho/(\rho-1)}+p_2^{\,\rho/(\rho-1)}}\;y,\qquad i=1,2.\ }
+$$
+É exatamente a fórmula que a Lista 2 (Questão 3) toma como ponto de partida. Ela é homogênea de grau zero em $(\bp,y)$ e exaure a renda.
+
+**(b) $\rho=1$: indiferença linear.** Com $\rho=1$, $u(\bx)=x_1+x_2$ (bens **substitutos perfeitos**). As curvas de indiferença são as retas $x_1+x_2=\bar u$, de inclinação **constante** $-1$. A $\MRS_{12}=(x_1/x_2)^{0}=1$ não varia, o que confirma a linearidade — e faz a solução ser tipicamente de **canto** (compra-se só o bem mais barato), não interior.
+
+::: {.callout-important title="Convexidade exige \\texorpdfstring{$\\rho\\le 1$}{rho <= 1}"}
+A fórmula acima vem da condição de tangência, que só localiza o **máximo** quando as preferências são **convexas** — o que, para a CES, requer $\rho\le 1$ (com $\rho\to 0$ recuperando a Cobb-Douglas e $\rho\to-\infty$ a Leontief). Para $\rho>1$ (como o $\rho=\tfrac32$ da Lista 2) o conjunto contorno superior é **não-convexo**, a tangência é um *mínimo* e o verdadeiro ótimo do consumidor é um **canto**. A Lista 2, no entanto, chama a expressão acima de "a demanda marshalliana" para explorar suas propriedades **algébricas** (homogeneidade, simetria de Slutsky), que valem para qualquer $\rho\neq 1$ — é nesse sentido restrito que a usamos lá.
+:::
+
+### Questão 7 — Transformação monótona
+
+**(a) Escolhas ótimas.** Para $u(x_1,x_2)=\alpha\ln x_1+\beta\ln x_2$,
+$$
+\MRS_{12}=\frac{\alpha/x_1}{\beta/x_2}=\frac{\alpha}{\beta}\,\frac{x_2}{x_1}.
+$$
+A tangência é **idêntica** à da Questão 5, e a mesma álgebra leva a
+$$
+\boxed{\ x_1(\bp,y)=\frac{\alpha}{\alpha+\beta}\,\frac{y}{p_1},\qquad x_2(\bp,y)=\frac{\beta}{\alpha+\beta}\,\frac{y}{p_2}.\ }
+$$
+
+**(b) Comparação com a Questão 5.** As demandas são **exatamente as mesmas**. A razão é que
+$$
+\alpha\ln x_1+\beta\ln x_2=\ln\!\big(x_1^{\alpha}x_2^{\beta}\big)=\ln u_{\text{CD}}(\bx),
+$$
+ou seja, a utilidade log é uma **transformação monótona crescente** ($\ln$) da Cobb-Douglas. Como a utilidade é **ordinal** (Cap. 1, *A utilidade é ordinal*), ambas representam **as mesmas preferências** e, portanto, geram a mesma $\MRS$, o mesmo ótimo e a mesma demanda. A escolha da representação é uma conveniência de cálculo — aqui o $\ln$ transforma o produto num soma e simplifica as derivadas. $\blacksquare$
+
+## Lista 2 — Dualidade, Slutsky e formas funcionais
+
+### Questão 1 — Utilidade Stone-Geary (o sistema de gasto linear)
+
+Com $u(\bx)=\prod_{i=1}^{n}(x_i-a_i)^{b_i}$, $b_i\ge 0$, $\sum_i b_i=1$, e $a_i\ge 0$ o nível de **subsistência** do bem $i$, maximizar $u$ equivale a maximizar $\ln u=\sum_i b_i\ln(x_i-a_i)$ (transformação monótona). O Lagrangeano da restrição $\sum_i p_ix_i=y$ é
+$$
+\mathcal{L}=\sum_i b_i\ln(x_i-a_i)+\lambda\Big(y-\sum_i p_ix_i\Big),
+$$
+com condições de primeira ordem
+$$
+\frac{b_i}{x_i-a_i}=\lambda\,p_i\ \Longrightarrow\ p_i(x_i-a_i)=\frac{b_i}{\lambda}.
+$$
+Somando em $i$ e usando $\sum_i b_i=1$:
+$$
+\sum_i p_i(x_i-a_i)=\frac{1}{\lambda}\sum_i b_i=\frac{1}{\lambda}.
+$$
+Mas o lado esquerdo é $\sum_i p_ix_i-\sum_i p_ia_i=y-\bp\cdot\boldsymbol{a}$, logo $\lambda=\dfrac{1}{y-\bp\cdot\boldsymbol{a}}$. Substituindo de volta em $p_i(x_i-a_i)=b_i/\lambda$:
+$$
+\boxed{\ x_i(\bp,y)=a_i+\frac{b_i}{p_i}\Big(y-\textstyle\sum_{j}p_ja_j\Big).\ }
+$$
+
+::: {.callout-tip title="Interpretação — Linear Expenditure System (LES)"}
+A demanda tem duas parcelas: o consumidor primeiro compra o **mínimo de subsistência** $a_i$ de cada bem (gasto $\bp\cdot\boldsymbol{a}$) e depois reparte a **renda supranumerária** $\,y-\bp\cdot\boldsymbol{a}\,$ entre os bens em **frações fixas** $b_i$ — pois $p_i(x_i-a_i)=b_i\,(y-\bp\cdot\boldsymbol{a})$. É o **sistema de gasto linear** (Stone-Geary), a espinha dorsal de muitas calibrações empíricas. Requer $y>\bp\cdot\boldsymbol{a}$ (renda suficiente para a subsistência). Note que, com $a_i=0$, ele colapsa na Cobb-Douglas da Lista 1.
+:::
+
+### Questão 2 — Demanda marshalliana, hicksiana e a função dispêndio
+
+Seja $u(x_1,x_2)=2x_1^{1/2}+4x_2^{1/2}$, com $p_1,p_2>0$.
+
+**(a) Demanda marshalliana.** As utilidades marginais são $\partial_1u=x_1^{-1/2}$ e $\partial_2u=2x_2^{-1/2}$, logo
+$$
+\MRS_{12}=\frac{x_1^{-1/2}}{2x_2^{-1/2}}=\frac12\left(\frac{x_2}{x_1}\right)^{1/2}.
+$$
+A tangência $\MRS_{12}=p_1/p_2$ dá $\Big(\dfrac{x_2}{x_1}\Big)^{1/2}=\dfrac{2p_1}{p_2}$, ou seja $x_2=\dfrac{4p_1^2}{p_2^2}\,x_1$. Levando à restrição $p_1x_1+p_2x_2=y$:
+$$
+p_1x_1+\frac{4p_1^2}{p_2}\,x_1=y\ \Longrightarrow\ p_1x_1\left(\frac{p_2+4p_1}{p_2}\right)=y.
+$$
+Portanto
+$$
+\boxed{\ x_1(\bp,y)=\frac{p_2\,y}{p_1\,(p_2+4p_1)},\qquad x_2(\bp,y)=\frac{4p_1\,y}{p_2\,(p_2+4p_1)}.\ }
+$$
+
+**(b) Demanda hicksiana.** O problema dual minimiza $\bp\cdot\bx$ sujeito a $u(\bx)\ge u$; a tangência é a **mesma** ($x_2=4(p_1/p_2)^2x_1$, donde $x_2^{1/2}=2(p_1/p_2)x_1^{1/2}$), mas agora a *restrição ativa* é o nível de utilidade $2x_1^{1/2}+4x_2^{1/2}=u$. Substituindo:
+$$
+u=2x_1^{1/2}+8\frac{p_1}{p_2}x_1^{1/2}=2x_1^{1/2}\,\frac{p_2+4p_1}{p_2}\ \Longrightarrow\ x_1^{1/2}=\frac{u\,p_2}{2\,(p_2+4p_1)}.
+$$
+Elevando ao quadrado e obtendo $x_2^h$ a partir de $x_2^{1/2}=2(p_1/p_2)x_1^{1/2}$:
+$$
+\boxed{\ x_1^{h}(\bp,u)=\frac{u^2\,p_2^{2}}{4\,(p_2+4p_1)^{2}},\qquad x_2^{h}(\bp,u)=\frac{u^2\,p_1^{2}}{(p_2+4p_1)^{2}}.\ }
+$$
+
+**(c) Função dispêndio e Lema de Shephard.** Por definição $\efun(\bp,u)=p_1x_1^h+p_2x_2^h$:
+$$
+\efun(\bp,u)=\frac{u^2}{(p_2+4p_1)^2}\left[\frac{p_1p_2^2}{4}+p_2p_1^2\right]
+=\frac{u^2\,p_1p_2}{(p_2+4p_1)^2}\cdot\frac{p_2+4p_1}{4}
+=\boxed{\ \frac{u^2\,p_1p_2}{4\,(p_2+4p_1)}.\ }
+$$
+Verificamos o **Lema de Shephard**, $\partial_i\efun(\bp,u)=x_i^{h}(\bp,u)$. Derivando em $p_1$ (usando $\partial_{p_1}\!\big[p_1/(p_2+4p_1)\big]=p_2/(p_2+4p_1)^2$):
+$$
+\frac{\partial \efun}{\partial p_1}=\frac{u^2}{4}\,p_2\cdot\frac{p_2}{(p_2+4p_1)^2}=\frac{u^2p_2^2}{4(p_2+4p_1)^2}=x_1^{h}(\bp,u).\ \checkmark
+$$
+E em $p_2$ (com $\partial_{p_2}\!\big[p_2/(p_2+4p_1)\big]=4p_1/(p_2+4p_1)^2$):
+$$
+\frac{\partial \efun}{\partial p_2}=\frac{u^2}{4}\,p_1\cdot\frac{4p_1}{(p_2+4p_1)^2}=\frac{u^2p_1^2}{(p_2+4p_1)^2}=x_2^{h}(\bp,u).\ \checkmark
+$$
+As duas derivadas devolvem exatamente as hicksianas do item (b), confirmando o lema (Cap. 2, *Lema de Shephard*). $\blacksquare$
+
+::: {.callout-note title="Ferramenta matemática — por que Shephard funciona"}
+O Lema de Shephard é o **teorema do envelope** aplicado à função-valor do EMP: como $\efun(\bp,u)=\min_{\bx}\{\bp\cdot\bx:u(\bx)\ge u\}$, derivar em $p_i$ pega só a aparição **direta** do preço no objetivo, $\partial_{p_i}(\bp\cdot\bx)=x_i$, avaliada no ótimo $\xh$. É a versão dual e mais limpa da identidade de Roy. Ver Cap. 2 e o capítulo *Otimização* das Notas de Matemática.
+:::
+
+### Questão 3 — CES: homogeneidade e simetria de Slutsky ($\rho=\tfrac32$)
+
+Da Lista 1 (Questão 6), a demanda marshalliana da CES é $x_i=p_i^{1/(\rho-1)}y/\big(p_1^{\rho/(\rho-1)}+p_2^{\rho/(\rho-1)}\big)$. Com $\rho=\tfrac32$ temos $1/(\rho-1)=2$ e $\rho/(\rho-1)=3$, logo, escrevendo $D\equiv p_1^3+p_2^3$:
+$$
+x_1(\bp,y)=\frac{p_1^{2}\,y}{p_1^{3}+p_2^{3}}=\frac{p_1^2 y}{D},\qquad x_2(\bp,y)=\frac{p_2^{2}\,y}{D}.
+$$
+
+**(a) Homogeneidade de grau zero.** Escalando $(\bp,y)\mapsto(t\bp,ty)$, $t>0$:
+$$
+x_1(t\bp,ty)=\frac{(tp_1)^2\,(ty)}{(tp_1)^3+(tp_2)^3}=\frac{t^{3}\,p_1^2y}{t^{3}\,(p_1^3+p_2^3)}=\frac{p_1^2y}{D}=x_1(\bp,y),
+$$
+e igualmente para $x_2$. As potências de $t$ se cancelam ($t^3$ em cima e embaixo): a demanda é **homogênea de grau zero**. Economicamente, multiplicar todos os preços e a renda pelo mesmo fator não muda o conjunto orçamentário — logo, não muda a escolha (Cap. 1). $\blacksquare$
+
+**(b) Simetria da matriz de Slutsky.** O elemento $(i,j)$ da matriz de Slutsky é
+$$
+s_{ij}=\frac{\partial x_i}{\partial p_j}+\frac{\partial x_i}{\partial y}\,x_j.
+$$
+Precisamos de $s_{12}=s_{21}$. As derivadas relevantes (com $\partial_{p_j}D=3p_j^2$):
+$$
+\frac{\partial x_1}{\partial y}=\frac{p_1^2}{D},\quad
+\frac{\partial x_2}{\partial y}=\frac{p_2^2}{D},\quad
+\frac{\partial x_1}{\partial p_2}=p_1^2y\cdot\frac{-3p_2^2}{D^2}=-\frac{3p_1^2p_2^2\,y}{D^2},\quad
+\frac{\partial x_2}{\partial p_1}=-\frac{3p_1^2p_2^2\,y}{D^2}.
+$$
+Então
+$$
+s_{12}=-\frac{3p_1^2p_2^2y}{D^2}+\frac{p_1^2}{D}\cdot\frac{p_2^2y}{D}=-\frac{3p_1^2p_2^2y}{D^2}+\frac{p_1^2p_2^2y}{D^2}=-\frac{2p_1^2p_2^2\,y}{D^2},
+$$
+$$
+s_{21}=-\frac{3p_1^2p_2^2y}{D^2}+\frac{p_2^2}{D}\cdot\frac{p_1^2y}{D}=-\frac{2p_1^2p_2^2\,y}{D^2}.
+$$
+Logo $\boxed{\,s_{12}=s_{21}\,}$: a matriz de Slutsky é **simétrica**. $\blacksquare$
+
+::: {.callout-note title="Por que a simetria não é coincidência"}
+A simetria de Slutsky **não** depende do valor $\rho=\tfrac32$: é uma consequência da racionalidade. Pela equação de Slutsky, $s_{ij}=\partial_j x_i^{h}$ — o efeito-substituição —, que é a Hessiana da função dispêndio $\efun$; e Hessianas de funções $C^2$ são simétricas pelo **teorema de Young**, $\partial^2_{ij}\efun=\partial^2_{ji}\efun$. A conta acima é a verificação direta, num caso concreto, de um teorema geral (Cap. 2, *A equação de Slutsky*).
+:::
+
+### Questão 4 — Utilidade indireta da Cobb-Douglas e identidade de Roy
+
+Da Lista 1, a demanda Cobb-Douglas é $x_1=\dfrac{\alpha y}{(\alpha+\beta)p_1}$, $x_2=\dfrac{\beta y}{(\alpha+\beta)p_2}$. A **utilidade indireta** é o valor de $u$ na cesta ótima:
+$$
+\vfun(\bp,y)=x_1^{\alpha}x_2^{\beta}
+=\left(\frac{\alpha y}{(\alpha+\beta)p_1}\right)^{\!\alpha}\left(\frac{\beta y}{(\alpha+\beta)p_2}\right)^{\!\beta}
+=\underbrace{\frac{\alpha^{\alpha}\beta^{\beta}}{(\alpha+\beta)^{\alpha+\beta}}}_{\equiv\,K}\;\frac{y^{\alpha+\beta}}{p_1^{\alpha}p_2^{\beta}}.
+$$
+Ou seja $\boxed{\ \vfun(\bp,y)=K\,\dfrac{y^{\alpha+\beta}}{p_1^{\alpha}p_2^{\beta}}\ }$ com $K=\alpha^{\alpha}\beta^{\beta}/(\alpha+\beta)^{\alpha+\beta}$ constante.
+
+**(a) Homogeneidade de grau zero.** Escalando $(\bp,y)\mapsto(t\bp,ty)$:
+$$
+\vfun(t\bp,ty)=K\,\frac{(ty)^{\alpha+\beta}}{(tp_1)^{\alpha}(tp_2)^{\beta}}=K\,\frac{t^{\alpha+\beta}y^{\alpha+\beta}}{t^{\alpha+\beta}p_1^{\alpha}p_2^{\beta}}=\vfun(\bp,y).\ \checkmark
+$$
+
+**(b) Monotonicidade.** Como $\alpha,\beta>0$ e $K>0$,
+$$
+\frac{\partial \vfun}{\partial y}=(\alpha+\beta)\,\frac{\vfun}{y}>0,\qquad
+\frac{\partial \vfun}{\partial p_1}=-\alpha\,\frac{\vfun}{p_1}<0,\qquad
+\frac{\partial \vfun}{\partial p_2}=-\beta\,\frac{\vfun}{p_2}<0.
+$$
+Estritamente **crescente na renda** (mais orçamento, mais bem-estar) e **decrescente nos preços** (bens mais caros, menos bem-estar) — como toda utilidade indireta (Cap. 2, *Propriedades da utilidade indireta*). $\checkmark$
+
+**(c) Identidade de Roy.** Recupera-se a demanda dividindo as derivadas acima:
+$$
+-\frac{\partial \vfun/\partial p_1}{\partial \vfun/\partial y}
+=-\frac{-\alpha\,\vfun/p_1}{(\alpha+\beta)\,\vfun/y}
+=\frac{\alpha}{\alpha+\beta}\,\frac{y}{p_1}=x_1(\bp,y),
+$$
+e, do mesmo modo, $-\dfrac{\partial_{p_2}\vfun}{\partial_y\vfun}=\dfrac{\beta}{\alpha+\beta}\dfrac{y}{p_2}=x_2(\bp,y)$. A **identidade de Roy** devolve exatamente a demanda marshalliana de partida — fechando a dualidade sem reotimizar. $\blacksquare$
+
+::: {.callout-note title="Ferramenta matemática — Roy pelo envelope"}
+A identidade de Roy, $x_i=-\dfrac{\partial_{p_i}\vfun}{\partial_y\vfun}$, também é o teorema do envelope: $\partial_{p_i}\vfun=-\lambda x_i$ e $\partial_y\vfun=\lambda$, cujo quociente elimina o multiplicador $\lambda$. Aqui verificamos, na Cobb-Douglas, essa identidade geral. Ver Cap. 2, *Identidade de Roy*.
+:::
+
+## Verificação numérica em R
+
+As contas simbólicas da Lista 2 podem ser conferidas por **diferenças numéricas** — se o código concorda com a fórmula fechada, a álgebra está certa. Usamos a função `jac` do preâmbulo.
+
+**Questão 2 — Lema de Shephard.** As derivadas da função dispêndio devem devolver as hicksianas:
+
+```{r}
+#| label: gab-shephard
+e  <- function(p, u) u^2*p[1]*p[2] / (4*(p[2] + 4*p[1]))                 # dispêndio
+xh <- function(p, u) c(u^2*p[2]^2 / (4*(p[2]+4*p[1])^2),                 # hicksianas
+                       u^2*p[1]^2 / (p[2]+4*p[1])^2)
+p <- c(2, 3); u <- 5
+rbind(shephard = as.numeric(jac(function(pp) e(pp, u), p)),
+      hicksiana = xh(p, u))
+```
+
+**Questão 3 — simetria de Slutsky da CES ($\rho=\tfrac32$).**
+
+```{r}
+#| label: gab-slutsky
+Dd   <- function(p) p[1]^3 + p[2]^3
+xces <- function(p, y) c(p[1]^2*y/Dd(p), p[2]^2*y/Dd(p))
+p <- c(2, 3); y <- 10
+Dp <- jac(function(pp) xces(pp, y), p)
+Dy <- (xces(p, y+1e-4) - xces(p, y-1e-4)) / (2e-4)
+x  <- xces(p, y); S <- Dp + outer(Dy, x)
+S
+c(simetrica = isSymmetric(round(S, 7)),
+  negativa_semidefinida = all(eigen(S)$values <= 1e-9))
+```
+
+A matriz sai **simétrica** — como pede o item (b) —, mas repare que ela **não** é negativa semidefinida (a diagonal é positiva). Isso não é erro: é a assinatura do alerta feito na Lista 1, Questão 6 — com $\rho=\tfrac32>1$ as preferências são **não-convexas**, e a "demanda" da CES não vem de uma genuína maximização de utilidade. A simetria é uma identidade algébrica; a negatividade semidefinida exigiria a convexidade que falta aqui.

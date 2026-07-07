@@ -1,0 +1,21 @@
+# =====================================================================
+# WHITELIST — ignora TUDO por padrão e libera apenas o que é publicável.
+# Protege material de terceiros com direitos autorais (livros-texto do
+# Varian e do Jehle-Reny, slides do professor, listas e ementa), que NÃO
+# deve ir para um repositório público.
+# =====================================================================
+/*
+
+# Liberado (autoria própria + site):
+!/.gitignore
+!/README.md
+!/docs/
+!/Notas de Aula de Microeconomia/
+
+# Artefatos de build e lixo do sistema dentro das pastas liberadas:
+Notas de Aula de Microeconomia/.quarto/
+Notas de Aula de Microeconomia/*_files/
+Notas de Aula de Microeconomia/*_cache/
+**/.DS_Store
+**/.Rhistory
+**/.RData

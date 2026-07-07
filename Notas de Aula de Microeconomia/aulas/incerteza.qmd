@@ -1,0 +1,374 @@
+# A Escolha sob Incerteza e Finanças
+
+Quando pensamos em teoria das decisões, podemos distinguir **ações** e **consequências**: uma ação é escolhida e gera uma consequência, e o indivíduo racional — com preferências definidas sobre consequências — deve escolher as ações que levam às consequências preferíveis. Até agora a distinção foi irrelevante, já que cada ação levava a uma consequência de forma *determinística*. O propósito deste capítulo é considerar situações em que a relação é **estocástica**.
+
+A estratégia é a de sempre: tentar utilizar a teoria do consumidor que já conhecemos. A primeira pergunta é: **qual o objeto de escolha?** A resposta: preferências sobre **distribuições de probabilidade** de obter cestas diferentes de bens. Tratamos os diferentes resultados de um evento aleatório como **estados da natureza**, e um *plano de consumo contingente* como uma especificação do que seria consumido para cada realização possível da natureza. Pessoas têm preferências sobre esses planos exatamente como têm pelos consumos em si.
+
+Poderíamos representar essas preferências por $u(c(s_1),c(s_2))$; seria razoável que dependessem também das probabilidades, $u(c(s_1),c(s_2),\pi_1,\pi_2)$. Uma forma particularmente conveniente é a **separável nas probabilidades**:
+$$
+u(c(s_1),c(s_2),\pi_1,\pi_2)=\pi_1\,\nu(c(s_1))+\pi_2\,\nu(c(s_2))
+$$
+— a **utilidade esperada**. Este capítulo pergunta: que hipóteses sobre as preferências *justificam* essa forma? Há (basicamente) três axiomatizações, que diferem quanto ao caráter das probabilidades envolvidas: **von Neumann–Morgenstern** [@vonNeumann1944] as toma como algo *objetivo*; **Savage** [@savage1954] supõe que as probabilidades (crenças) são *subjetivas*; **Anscombe–Aumann** [@anscombeAumann1963] admite que algumas são objetivas e outras subjetivas (a ideia de dispositivos de aleatorização, importante em teoria dos jogos). Seguimos vNM.
+
+## Loterias e os axiomas de von Neumann–Morgenstern
+
+Seja $C$ o conjunto de possíveis *resultados* (outcomes), suposto finito: $C=\{x_s\}_{s=1}^{S}$.
+
+- Uma **loteria simples** $L$ é um vetor $(x_1,\pi_1;\dots;x_S,\pi_S)$ que associa a cada resultado uma probabilidade ($\pi_s\ge0$, $\sum_s\pi_s=1$). Fixados os resultados, uma loteria é identificada pelo seu vetor de probabilidades, e o conjunto de todas as loterias é o simplexo
+$$
+\mathcal L\equiv\Big\{(\pi_1,\dots,\pi_S):\textstyle\sum_{s=1}^S\pi_s=1\Big\}.
+$$
+- Uma **loteria composta** é uma loteria cujos resultados são também loterias: de $L=(\pi_1,\dots,\pi_S)$ e $L'=(\pi'_1,\dots,\pi'_S)$ formamos $L^{\alpha}=\alpha L+(1-\alpha)L'$, $\alpha\in[0,1]$. A loteria $L''=(\alpha\pi_1+(1-\alpha)\pi'_1,\dots,\alpha\pi_S+(1-\alpha)\pi'_S)$ associa a cada resultado a mesma probabilidade total que $L^\alpha$: é a **loteria reduzida** de $L^\alpha$.
+
+::: {.callout-important title="Os axiomas de vNM"}
+**Axioma 1 (consequencialismo, ou "axioma da redução").** Indivíduos possuem uma ordenação de preferências definida apenas sobre loterias *reduzidas*: $\pref$ é definida apenas sobre $\mathcal L$ — só a distribuição final importa, não o mecanismo em estágios que a gera.
+
+**Axioma 2 (racionalidade).** $\pref$ em $\mathcal L$ é **completa** e **transitiva**.
+
+**Axioma 3 (continuidade).** Para todos $L,L',L''\in\mathcal L$, os conjuntos
+$$
+A\equiv\{\alpha\in[0,1]:\alpha L+(1-\alpha)L'\pref L''\}\quad\text{e}\quad B\equiv\{\alpha\in[0,1]:\alpha L+(1-\alpha)L'\preceq L''\}
+$$
+são **fechados** em $[0,1]$.
+
+**Axioma 4 (independência).** Para todos $L,L',L''\in\mathcal L$ e $\alpha\in(0,1)$,
+$$
+L\pref L'\iff \alpha L+(1-\alpha)L''\pref\alpha L'+(1-\alpha)L''.
+$$
+:::
+
+Os três primeiros axiomas são velhos conhecidos: completude, transitividade e continuidade (pequenas mudanças nas probabilidades não revertem o ordenamento — se $L\prefs L'\prefs L''$, misturar $L$ com um pouquinho de $L''$ ainda supera $L'$), e um ordenamento completo, transitivo e contínuo é representável por uma função utilidade **contínua** $U:\mathcal L\to\R$. A novidade — e o coração da teoria — é a **independência**: preferir $L$ a $L'$ não pode ser revertido por misturar ambas, *nas mesmas proporções*, com uma terceira loteria irrelevante.
+
+Por que aceitar a independência aqui, se a rejeitaríamos na teoria do consumidor? Considere o exemplo: uma pessoa prefere uma cesta com 1 bolo e 1 garrafa de vinho a uma cesta com 3 bolos e nenhuma garrafa. Se um "axioma da independência" valesse para *cestas*, ela teria que preferir 2 bolos e 2 vinhos a 3 bolos e 1,5 garrafa, simplesmente porque
+$$
+(2,2)=0{,}5\times(1,1)+0{,}5\times(3,3)\quad\text{e}\quad(3,3/2)=0{,}5\times(3,0)+0{,}5\times(3,3)
+$$
+— mas não há violação alguma de racionalidade em supor $(1,1)\pref(3,0)$ *e* $(3,3/2)\pref(2,2)$: bolo e vinho são complementares *no estômago*. O axioma faz sentido no contexto estocástico porque, ao contrário do consumo sob certeza, **o consumidor não consome uma coisa *e* outra, mas uma coisa *ou* outra**: os ramos de uma loteria nunca se misturam, e o ramo comum $L''$ é de fato irrelevante.
+
+### O teorema da utilidade esperada
+
+::: {.callout-important title="Definição e Teorema — utilidade esperada"}
+Uma função utilidade $U:\mathcal L\to\R$ é uma **utilidade esperada** se existe um vetor $(u_1,\dots,u_S)$ tal que, para toda loteria $L=(\pi_1,\dots,\pi_S)\in\mathcal L$,
+$$
+U(L)=u_1\pi_1+u_2\pi_2+\dots+u_S\pi_S.
+$$
+**Teorema (linearidade).** $U$ é uma utilidade esperada se e somente se é **linear em probabilidades**: $U\big(\sum_k\alpha_kL_k\big)=\sum_k\alpha_kU(L_k)$ para quaisquer loterias e pesos $\alpha_k\ge0$, $\sum_k\alpha_k=1$.
+
+**Teorema (existência).** Se $\pref$ em $\mathcal L$ é consequencialista (Axioma 1), racional (Axioma 2), contínua (Axioma 3) e independente (Axioma 4), então existem números $u_s$ para cada resultado $s=1,\dots,S$ tais que, para quaisquer $L=(\pi_1,\dots,\pi_S)$ e $L'=(\pi'_1,\dots,\pi'_S)$,
+$$
+L\pref L'\iff\sum_{s=1}^S\pi_su_s\ge\sum_{s=1}^S\pi'_su_s.
+$$
+
+**Teorema (unicidade).** Se $U$ representa $\pref$ como utilidade esperada, então $\widetilde U$ é outra representação de utilidade esperada das mesmas preferências se e somente se existem escalares $\beta>0$ e $\gamma$ tais que $\widetilde U(L)=\beta\,U(L)+\gamma$.
+:::
+
+A unicidade é **afim positiva** — muito mais rígida que a liberdade monotônica da utilidade ordinal. Uma consequência: se $U$ e $\widetilde U=\beta U+\gamma$ representam o indivíduo, então
+$$
+u_1-u_2>u_3-u_4\implies\beta u_1-\beta u_2>\beta u_3-\beta u_4
+$$
+— o **sinal das diferenças de utilidades** é o mesmo para qualquer representação. Diferenças de utilidade têm, portanto, um significado (um sentido de *intensidade* de preferência invariante à representação); isto **não** quer dizer que a utilidade esperada tenha significado cardinal pleno — só diferenças, e só seus sinais.
+
+## Loterias monetárias e aversão ao risco
+
+Como a incerteza afeta o bem-estar dos indivíduos? A pergunta não pode estar dissociada das decisões induzidas por diferentes ambientes e preferências. Três aspectos importam: a **caracterização das preferências por riscos**; a forma como a **renda inicial** afeta essas preferências; e a **natureza mesma do risco**.
+
+Passamos a loterias com resultados monetários. Seja $F:\Rpos\to[0,1]$ uma função (cumulativa) de distribuição — se $\tilde y$ segue a lei $F$, então $F(y)=\Pr(\tilde y\le y)$. A utilidade esperada sobre loterias com payoffs monetários pode ser escrita como
+$$
+U(F)\equiv\int u(y)\,dF(y),
+$$
+onde $u(\cdot)$ — a utilidade *de Bernoulli* sobre a renda — é suposta estritamente crescente e contínua.
+
+::: {.callout-important title="Aversão ao risco: três definições equivalentes"}
+Um indivíduo é **avesso ao risco** se e somente se qualquer uma das seguintes condições vale:
+
+1. para toda loteria $F$, ele prefere (fracamente) a loteria degenerada que paga $\int y\,dF(y)$ com probabilidade 1 à loteria $F$;
+2. $\displaystyle\int u(y)\,dF(y)\le u\!\left(\int y\,dF(y)\right)$ para todo $F$;
+3. $u(\cdot)$ é **côncava**.
+
+(Versões *estritas*, de **neutralidade** — indiferença — e de **amor ao risco** — desigualdades invertidas — são análogas.)
+:::
+
+::: {.callout-note title="Ferramenta matemática — Desigualdade de Jensen"}
+A equivalência entre (2) e (3) é a **desigualdade de Jensen**: $u$ é côncava se e só se $u(E[\tilde y])\ge E[u(\tilde y)]$ para toda variável aleatória $\tilde y$ — a média das imagens fica abaixo da imagem da média, porque a corda de uma função côncava corre abaixo do gráfico. *(Concavidade e cordas: capítulo* Otimização*; valor esperado como integral: capítulo* Integral Definida *das Notas de Matemática.)*
+:::
+
+### Equivalente de certeza e prêmios
+
+Três medidas monetárias organizam a discussão:
+
+- O **equivalente de certeza** da loteria $F$ para um indivíduo com utilidade $u$ é o valor certo $c(F,u)$ que o deixa indiferente à loteria:
+$$
+u(c(F,u))=\int u(y)\,dF(y);
+$$
+- O **prêmio de risco** $P$ é a quantidade de renda tal que
+$$
+P=\int y\,dF(y)-c(F,u)
+$$
+— quanto o agente aceita "pagar" (em valor esperado) para trocar a loteria pelo seu equivalente certo;
+- O **prêmio de probabilidade** $\pi(x,\varepsilon,u)$, para renda $x$ e $\varepsilon>0$ fixos, é o desvio de probabilidade que torna uma aposta $\pm\varepsilon$ aceitável:
+$$
+u(x)=\left[\tfrac12+\pi(x,\varepsilon,u)\right]u(x+\varepsilon)+\left[\tfrac12-\pi(x,\varepsilon,u)\right]u(x-\varepsilon).
+$$
+
+::: {.callout-important title="Teorema — cinco caracterizações"}
+Para um indivíduo com utilidade sobre a renda $u(\cdot)$, são equivalentes: **(i)** o indivíduo é avesso ao risco; **(ii)** $u$ é côncava; **(iii)** $c(F,u)\le\int y\,dF(y)$ para todo $F$; **(iv)** $P\ge0$ para todo $F$; **(v)** $\pi(x,\varepsilon,u)\ge0$ para todos $x,\varepsilon$.
+:::
+
+O esqueleto da prova: (ii)$\iff$(i),(iii) é Jensen mais $u$ crescente; (iii)$\iff$(iv) é a definição de $P$; para (v), da aversão ao risco $\tfrac12u(x+\varepsilon)+\tfrac12u(x-\varepsilon)<u(x)$ segue $0<u(x)-\tfrac12[u(x+\varepsilon)+u(x-\varepsilon)]=\pi(x,\varepsilon,u)[u(x+\varepsilon)-u(x-\varepsilon)]$, e como $u$ é crescente, $\pi>0$; a volta define $y'=x+\varepsilon$, $y''=x-\varepsilon$ e recupera a concavidade nos pontos médios.
+
+```{=latex}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+% u = 1.5 sqrt(x); loteria 1 ou 5 com prob 1/2: Eu=2.427, u(3)=2.598, CE=2.618
+\draw[->] (0,0) -- (6.6,0) node[below] {$y$};
+\draw[->] (0,0) -- (0,3.9) node[left] {$u$};
+\draw[thick,blue!70!black] plot[domain=0.25:6.2,samples=90] (\x,{1.5*sqrt(\x)}) node[right] {$u(y)$};
+\draw[gray] (1,1.5) -- (5,3.354);
+\draw[dashed] (1,0) node[below] {$y_1$} -- (1,1.5);
+\draw[dashed] (5,0) node[below] {$y_2$} -- (5,3.354);
+\draw[dashed] (3,0) node[below] {$E[\tilde y]$} -- (3,2.598);
+\draw[dashed] (2.618,0) -- (2.618,2.427);
+\node[below] at (2.45,0) {$c$};
+\draw[dashed] (0,2.427) node[left] {\small $E[u]$} -- (3,2.427);
+\draw[dashed] (0,2.598) node[left] {\small $u(E[\tilde y])$} -- (3,2.598);
+\fill (1,1.5) circle (1.4pt); \fill (5,3.354) circle (1.4pt);
+\fill (3,2.427) circle (1.4pt); \fill (2.618,2.427) circle (1.4pt);
+\fill (3,2.598) circle (1.4pt);
+\draw[<->,thick,red!65!black] (2.618,0.35) -- node[above] {\small $P$} (3,0.35);
+\end{tikzpicture}
+\caption{Aversão ao risco com $u$ côncava: a utilidade esperada da loteria (na corda) fica abaixo de $u(E[\tilde y])$; o equivalente de certeza $c$ fica à esquerda da média, e a diferença é o prêmio de risco $P$.}
+\label{fig:risco}
+\end{figure}
+```
+
+## Medidas de tolerância ao risco: Arrow–Pratt
+
+Concavidade é qualitativa; para *comparar* agentes e *quantificar* prêmios, precisamos de uma medida local.
+
+::: {.callout-important title="Definição — coeficientes de Arrow–Pratt"}
+Dada uma utilidade $u(\cdot)$ duas vezes diferenciável,
+$$
+r_A(y,u)=-\frac{u''(y)}{u'(y)}\qquad\text{e}\qquad r_R(x,u)=-\frac{u''(x)\,x}{u'(x)}
+$$
+são os coeficientes de **aversão absoluta** e **relativa** ao risco [@pratt1964; @arrow1965]. O recíproco $\tau(x,u)=1/r_A(x,u)$ é a **tolerância ao risco**.
+:::
+
+Note que $r_A$ é invariante a transformações afins de $u$ — mede as *preferências*, não a representação. E ordena corretamente os agentes:
+
+**Definições (equivalentes) de "$u_2$ é mais avesso ao risco que $u_1$":**
+
+1. $r_A(y,u_2)\ge r_A(y,u_1)$ para todo $y$;
+2. existe uma função côncava $\psi(\cdot)$ tal que $u_2(y)=\psi[u_1(y)]$ para todo $y$;
+3. $c(F,u_2)\le c(F,u_1)$ para todo $F$;
+4. $P^2\ge P^1$ para todo $F$;
+5. $\pi(x,\varepsilon,u_2)\ge\pi(x,\varepsilon,u_1)$ para todos $x,\varepsilon$;
+6. se $\int u_2(y)\,dF(y)\ge u_2(\bar y)$, então $\int u_1(y)\,dF(y)\ge u_1(\bar y)$ (toda loteria que o mais avesso aceita, o menos avesso também aceita).
+
+Para ver (1)$\iff$(2): sempre existe $\psi$ crescente com $u_2=\psi(u_1)$ (ambas crescem na renda); supondo duas vezes diferenciáveis, $u_2'=\psi'u_1'$ e $u_2''=\psi''(u_1')^2+\psi'u_1''$, donde
+$$
+r_A(x,u_2)=-\frac{\psi''(u_1(x))}{\psi'(u_1(x))}\,u_1'(x)+r_A(x,u_1),
+$$
+e $r_A(x,u_2)>r_A(x,u_1)\iff\psi''<0$.
+
+### A aproximação de Arrow–Pratt
+
+Quanto vale o prêmio de risco para riscos *pequenos*? Defina implicitamente $g(k)$ por
+$$
+E[u(x+k\tilde\varepsilon)]=u(x-g(k)),\qquad E[\tilde\varepsilon]=0.
+$$
+Usando uma expansão de Taylor em torno de $k=0$,
+$$
+\boxed{\ g(k)\simeq-\frac{u''(x)}{u'(x)}\,\frac{E[\tilde\varepsilon^2]}{2}\,k^2=r_A(x,u)\,\frac{\sigma^2_{k\tilde\varepsilon}}{2},\ }
+$$
+a **aproximação de Arrow–Pratt**: para riscos pequenos, o prêmio é proporcional ao coeficiente de aversão absoluta e à **variância** — riscos pequenos custam "pouco ao quadrado", e só o segundo momento importa. Para um risco *multiplicativo* $\tilde x=x(1+k\tilde\varepsilon)$, o mesmo argumento dá o prêmio **proporcional** $g(k)\simeq r_R(x,u)\,E[\tilde\varepsilon^2]k^2/2$ — com a aversão *relativa* no lugar da absoluta.
+
+::: {.callout-note title="Ferramenta matemática — Expansão de Taylor"}
+Aproximamos os dois lados de $E[u(x+k\tilde\varepsilon)]=u(x-g(k))$ até segunda ordem em $k$: à esquerda, $E[u]\simeq u(x)+u'(x)kE[\tilde\varepsilon]+\tfrac12u''(x)k^2E[\tilde\varepsilon^2]$ (o termo linear morre porque $E[\tilde\varepsilon]=0$); à direita, $u(x)-u'(x)g(k)$. Igualando, sai a fórmula. É o uso canônico do **polinômio de Taylor**: transformar uma comparação global em contas com derivadas locais. *(Derivadas de ordem superior e aproximações: capítulo* Derivadas *das Notas de Matemática.)*
+:::
+
+### Renda e aversão ao risco
+
+Considere dois indivíduos iguais em tudo, exceto na riqueza inicial, $x_1>x_2$. Pela aproximação de Arrow–Pratt, o prêmio de risco será menor para o mais rico se e só se $r_A(x_1,u)<r_A(x_2,u)$. Preferências com essa propriedade para todo $x_1>x_2$ são ditas **DARA** (*decreasing absolute risk aversion*) — e o resultado vale para o prêmio de risco exato, não só para a aproximação. As caracterizações são as esperadas: $u$ é DARA se e só se, sempre que $x_2<x_1$, $u_2(z)\equiv u(x_2+z)$ é uma transformação côncava de $u_1(z)\equiv u(x_1+z)$; se e só se $x-c(F,x)$ é decrescente em $x$; se e só se $\pi(x,\varepsilon,u)$ é decrescente em $x$. Quando $u$ é três vezes diferenciável,
+$$
+\partial_xr_A(x,u)\le0\iff-\frac{u'''(x)}{u''(x)}\ge-\frac{u''(x)}{u'(x)}\iff\wp(x,u)\ge r_A(x,u),
+$$
+onde $\wp(x,u)\equiv-u'''/u''$ é o coeficiente de **prudência**: DARA exige $u'''>0$ suficientemente forte. (Um paralelo para a aversão *relativa* decrescente vale trocando riscos aditivos por multiplicativos.)
+
+### As famílias CARA, CRRA e HARA
+
+::: {.callout-tip title="As utilidades de trabalho"}
+**CARA** (aversão absoluta constante $\alpha$):
+$$
+u(x)=-\frac{e^{-\alpha x}}{\alpha}.
+$$
+**CRRA** (aversão relativa constante $\gamma$):
+$$
+u(x)=\frac{x^{1-\gamma}-1}{1-\gamma}\ \ (\gamma\ne1),\qquad u(x)=\log x\ \ (\gamma=1).
+$$
+**HARA** (aversão absoluta *harmônica* — tolerância ao risco **linear na renda**):
+$$
+u(x)=\zeta\left(\eta+\frac{x}{\gamma}\right)^{1-\gamma}
+\ \Longrightarrow\
+r_A(x,u)=\left(\eta+\frac{x}{\gamma}\right)^{-1},\quad \tau(x,u)=\eta+\frac{x}{\gamma}.
+$$
+A classe HARA contém as outras: com $\eta=0$, $r_R(x,u)=\gamma$ (CRRA); com $\gamma\to\infty$, $r_A(x,u)\to1/\eta$ (CARA).
+:::
+
+A tolerância ao risco está associada à **repartição ótima de risco entre agentes** — funções HARA geram regras de repartição relativamente simples (lineares na renda agregada), o que explica sua onipresença em macro e finanças.
+
+### Preferências sobre renda ou sobre cestas?
+
+Trabalhamos o capítulo todo com utilidade sobre a *renda*; a teoria do consumidor era sobre *cestas*. As duas se conciliam: suponha $u$ côncava sobre cestas, fixe $\bp$ e defina $\tilde u(y)\equiv\vfun(\bp,y)=\max_{\bx}\{u(\bx):\bp\cdot\bx\le y\}$. Para $y^\lambda=\lambda y^1+(1-\lambda)y^2$ e as cestas ótimas $\bx^1,\bx^2$, a cesta $\bx^\lambda=\lambda\bx^1+(1-\lambda)\bx^2$ é viável a $(\bp,y^\lambda)$, e
+$$
+\tilde u(y^\lambda)\ge u(\bx^\lambda)\ge\lambda u(\bx^1)+(1-\lambda)u(\bx^2)=\lambda\tilde u(y^1)+(1-\lambda)\tilde u(y^2)
+$$
+— a primeira desigualdade por viabilidade, a segunda pela concavidade de $u$, a igualdade porque $\bx^1,\bx^2$ são maximizadores. A utilidade indireta **herda a concavidade**: aversão ao risco sobre cestas induz aversão ao risco sobre renda, e o atalho deste capítulo é legítimo.
+
+## Dominância estocástica
+
+A intuição sugere duas formas de comparar loterias: (1) se $F$ sempre nos dá retornos maiores do que $G$, qualquer indivíduo que prefere mais a menos irá preferir $F$ a $G$; (2) se $F$ dá o mesmo retorno médio que $G$, mas $G$ é mais arriscada, qualquer indivíduo *avesso ao risco* irá preferir $F$ a $G$. A teoria da dominância estocástica formaliza as duas: procura condições nas distribuições tais que $\int u\,dF\ge\int u\,dG$ **para todo $u$ em um conjunto de interesse $\Upsilon$**.
+
+::: {.callout-important title="Dominância de primeira ordem (FOSD)"}
+$F$ **domina estocasticamente em primeira ordem** $G$ se $\int u(x)\,dF(x)\ge\int u(x)\,dG(x)$ para toda função **não-decrescente** $u:\R\to\R$.
+
+**Teorema.** $F$ domina em primeira ordem $G$ se e somente se
+$$
+F(x)\le G(x)\quad\text{para todo }x.
+$$
+:::
+
+*Suficiência* (supondo diferenciabilidade): integrando por partes,
+$$
+\int u\,dF-\int u\,dG=\int u'(x)\left[G(x)-F(x)\right]dx\ge0,
+$$
+usando $G(\underline x)=F(\underline x)=0$ e $G(\bar x)=F(\bar x)=1$ (os termos de fronteira somem). *Necessidade*: se $G(\hat x)<F(\hat x)$ para algum $\hat x$, tome a função-degrau $u=\mathbbm 1_{(\hat x,\infty)}$ (não-decrescente); então $\int u\,dF-\int u\,dG=G(\hat x)-F(\hat x)<0$. $\blacksquare$
+
+::: {.callout-note title="Ferramenta matemática — Integração por partes"}
+O passo-chave acima é $\int u\,d(F-G)=[u(F-G)]-\int u'(F-G)\,dx$: transferimos a derivada da distribuição (objeto feio) para a utilidade (objeto suave). O mesmo truque, aplicado *duas vezes*, dá a segunda ordem. *(Capítulo* Integração por Partes *das Notas de Matemática.)*
+:::
+
+::: {.callout-important title="Dominância de segunda ordem (SOSD)"}
+$F$ **domina estocasticamente em segunda ordem** $G$ se $\int u\,dF\ge\int u\,dG$ para toda $u$ **não-decrescente e côncava**.
+
+**Teorema.** Para $F$ e $G$ com a **mesma média**, são equivalentes:
+
+(i) $F$ domina estocasticamente em segunda ordem $G$;
+(ii) $G$ é um *mean-preserving spread* de $F$;
+(iii) $\displaystyle\int_0^{x}G(t)\,dt\ge\int_0^{x}F(t)\,dt$ para todo $x$.
+:::
+
+Um **mean-preserving spread** constrói $G$ a partir de $F$ adicionando, a cada realização $x$, um ruído $z_x$ de média zero: a média não muda ($\int y\,dG=\int x\,dF$), mas, se $u$ é côncava, Jensen aplicado ruído a ruído dá
+$$
+U(G)=\int\left[\int u(x+z_x)\,dH_x(z_x)\right]dF(x)\le\int u\!\left(\int(x+z_x)\,dH_x(z_x)\right)dF(x)=U(F)
+$$
+— espalhar massa preservando a média só pode piorar um avesso ao risco. A condição (iii) — as **integrais das cdf's** se ordenam — é o critério verificável; a prova usa integração por partes duas vezes (ou, quando $F$ e $G$ só se cruzam uma vez, um argumento direto de *single crossing*). FOSD implica SOSD (toda côncava crescente é crescente); e enquanto FOSD ordena por "mais retorno", SOSD com mesma média ordena por "menos risco" — no sentido *endógeno* de risco que a teoria produz: aquilo que todo avesso ao risco evita.
+
+## Aplicação — o problema de portfólio
+
+A ponte para finanças. Um investidor com riqueza $w$ aloca $a$ em um ativo arriscado com retorno excedente $\tilde z$ (média $E[\tilde z]$, possivelmente pequena) e o resto no ativo seguro:
+$$
+\max_{a}\ E\left[u\big(w+a\tilde z\big)\right],
+$$
+com CPO $E[u'(w+a^*\tilde z)\,\tilde z]=0$ e CSO garantida por $u''<0$. Dois resultados clássicos saem direto do aparato do capítulo:
+
+1. **Todo avesso ao risco aceita *algum* risco com prêmio positivo**: em $a=0$, a derivada do objetivo é $u'(w)E[\tilde z]>0$ sempre que $E[\tilde z]>0$ — logo $a^*>0$. Aversão ao risco é de *segunda ordem* (Arrow–Pratt: prêmio $\propto k^2$), enquanto o retorno esperado é de *primeira*;
+2. **Sob DARA, o ativo arriscado é um bem normal**: diferenciando a CPO em $w$, o sinal de $da^*/dw$ é o de $E[-u''(w+a^*\tilde z)\tilde z]$, que é positivo quando $r_A$ é decrescente — os mais ricos investem *mais* (em nível) no ativo arriscado. CARA implica $da^*/dw=0$; CRRA implica fração $a^*/w$ constante — as "regras de bolso" de finanças são, no fundo, hipóteses sobre $r_A$.
+
+## Críticas: Rabin e Allais
+
+A teoria é elegante; os dados a desafiam em dois flancos.
+
+### O paradoxo de calibração de Rabin
+
+Considere um agente com utilidade crescente e (fracamente) côncava que **rejeita**, a qualquer nível de renda, uma loteria com 50\% de chance de ganhar 11 e 50\% de perder 10:
+$$
+0{,}5\,u(w+11)+0{,}5\,u(w-10)<u(w).
+$$
+Isto implica, pelas propriedades de uma função côncava,
+$$
+u'(w+11)\le\frac{u(w+11)-u(w)}{11}<\frac{10}{11}\,\frac{u(w)-u(w-10)}{10}\le\frac{10}{11}\,u'(w-10).
+$$
+Repetindo a relação com renda inicial $w+21$, e assim sucessivamente $n$ vezes:
+$$
+u'(w-10+21n)<\left(\frac{10}{11}\right)^{n}u'(w-10)
+$$
+— **a utilidade marginal decresce numa proporção superior à de uma progressão geométrica**. Rabin [@rabin2000] mostrou as consequências: um agente que recusa a loteria acima em todos os níveis de renda recusará loterias com 50\% de chance de perder \$100 contra 50\% de chance de ganhar *qualquer valor* — inclusive infinito. Aversão a riscos pequenos, dentro da utilidade esperada sobre riqueza final, *calibra* uma aversão absurda a riscos grandes. A crítica se aplica à interpretação da teoria como definida sobre **loterias sobre riqueza final**: se as preferências condicionais à renda $w$, $\pref_w$, satisfazem $L_1\pref_wL_2\iff w+L_1\pref w+L_2$ com $\pref$ independente de $w$, o paradoxo morde. Não é isso que a teoria de vNM *necessariamente* diz — ela é silenciosa quanto à definição dos prêmios —, mas abdicar da riqueza final exige definir como o agente resolve suas **inconsistências intertemporais**: se rejeita a loteria quando rico ($w=1000$) mas a aceitaria embutida na riqueza a partir do zero (ver Rubinstein, 2001), o que fará quando a loteria composta for quebrada em dois estágios e lhe oferecerem trocar no meio do caminho?
+
+### O paradoxo de Allais
+
+Defina os prêmios monetários $x_1=0$, $x_2=50$, $x_3=250$ (em milhares) e as loterias
+$$
+L^a=(0,1,0),\quad L^b=(0{,}01,\,0{,}89,\,0{,}1),\qquad
+M^a=(0{,}89,\,0{,}11,\,0),\quad M^b=(0{,}9,\,0,\,0{,}1).
+$$
+Implemente com uma urna de 100 bolas numeradas de 0 a 99:
+
+| loteria | bola 0 | bolas 1–10 | bolas 11–99 |
+|:---:|:---:|:---:|:---:|
+| $L^a$ | 50 | 50 | 50 |
+| $L^b$ | 0 | 250 | 50 |
+| $M^a$ | 50 | 50 | 0 |
+| $M^b$ | 0 | 250 | 0 |
+
+Os pares $(L^a,L^b)$ e $(M^a,M^b)$ diferem entre si **apenas nas bolas 11–99** — um "ramo comum" que o axioma da independência manda ignorar. Logo $L^a\pref L^b\implies M^a\pref M^b$. (Diretamente pela utilidade esperada: de $u_{50}\ge0{,}10\,u_{250}+0{,}89\,u_{50}+0{,}01\,u_0$, somando $0{,}89u_0-0{,}89u_{50}$ dos dois lados, $0{,}11u_{50}+0{,}89u_0\ge0{,}10u_{250}+0{,}90u_0$.) No entanto, experimentos de laboratório mostram escolhas majoritárias $L^a$ e $M^b$ — inconsistentes com a independência (curiosamente, o próprio Savage, participando do experimento de Allais [-@allais1953], escolheu $L^a$ e $M^b$). É o **paradoxo de Allais**: a certeza tem um apelo que a mistura destrói.
+
+Reações comuns ao paradoxo:
+
+1. **Posição normativa** — a teoria mostra como os agentes *devem* agir. É interessante decompor o problema de modo que a independência seja consequência de hipóteses comportamentais fundamentais: consequencialismo (irrelevância de eventos passados e não ocorridos), consistência intertemporal, independência do contexto e redução — a violação da independência implica a violação de ao menos um desses pressupostos;
+2. **Desprezar o problema**, já que está associado a probabilidades extremas — postura que torna questionável o uso da teoria em áreas importantes, como o cálculo de disposição a pagar por tratamentos de doenças de baixa incidência mas grande fatalidade;
+3. **Definir a escolha sobre objetos mais complexos** (e.g., *regret theory*);
+4. **Relaxar o axioma da independência** (teorias de utilidade não-esperada).
+
+## Laboratório computacional em R
+
+Aversão a risco é concavidade de $u$. Com utilidade CRRA $u(w)=\frac{w^{1-\gamma}-1}{1-\gamma}$, computamos o **equivalente-certo**, o **prêmio de risco** exato e a aproximação de **Arrow-Pratt** $\pi\approx\frac12\,\mathrm{Var}(w)\,A(\mathbb E w)$, com coeficiente absoluto $A(w)=\gamma/w$.
+
+```{r}
+#| label: lab-incerteza-num
+g <- 3
+u    <- function(w) (w^(1-g) - 1)/(1-g)
+uinv <- function(U) ((1-g)*U + 1)^(1/(1-g))
+wl <- 80; wh <- 120; pr <- 0.5                     # loteria 50/50
+EW <- pr*wh + (1-pr)*wl
+EU <- pr*u(wh) + (1-pr)*u(wl)
+CE <- uinv(EU); premio <- EW - CE                  # prêmio de risco exato
+varr <- pr*(wh-EW)^2 + (1-pr)*(wl-EW)^2
+premio_ap <- 0.5*varr*(g/EW)                       # aproximação de Arrow-Pratt
+round(c(EW = EW, EC = CE, premio = premio, premio_ArrowPratt = premio_ap), 4)
+```
+
+```{r}
+#| label: fig-lab-incerteza
+#| fig-cap: "Aversão a risco: a corda (vermelha) fica abaixo de $u$ (desigualdade de Jensen). O equivalente-certo EC está à esquerda de $\\mathbb{E}[w]$; a distância é o prêmio de risco."
+#| fig-width: 5
+#| fig-height: 3.4
+w <- seq(60, 140, length.out = 200); df <- data.frame(w, u = u(w))
+ggplot(df, aes(w, u)) + geom_line(color = az) +
+  annotate("segment", x = wl, xend = wh, y = u(wl), yend = u(wh), color = vm) +
+  annotate("point", x = EW, y = EU, size = 2.2) +
+  annotate("point", x = CE, y = u(CE), size = 2.2) +
+  annotate("segment", x = CE, xend = CE, y = -Inf, yend = u(CE), linetype = "dashed", color = cz) +
+  annotate("segment", x = EW, xend = EW, y = -Inf, yend = EU, linetype = "dashed", color = cz) +
+  annotate("text", x = CE, y = min(df$u), label = "EC",   size = 3, vjust = -0.4) +
+  annotate("text", x = EW, y = min(df$u), label = "E[w]", size = 3, vjust = -0.4) +
+  labs(x = "riqueza w", y = "u(w)")
+```
+
+O prêmio exato (5,86) fica próximo da aproximação de Arrow-Pratt (6,00) porque o risco é pequeno; aumente o intervalo `wl`–`wh` e veja a aproximação piorar — ela é **local**, válida à primeira ordem na variância.
+
+## Exercícios
+
+1. **Axiomas.** Mostre que, sob os Axiomas 1–4, vale a *propriedade de troca segura*: se $L\indif L'$, então $\alpha L+(1-\alpha)L''\indif\alpha L'+(1-\alpha)L''$. Em seguida, usando continuidade e independência, mostre que existem uma melhor loteria $\bar L$ e uma pior $\underline L$, e que todo $L$ é indiferente a $\alpha_L\bar L+(1-\alpha_L)\underline L$ para um único $\alpha_L$ — o embrião da prova do teorema de vNM.
+
+2. **Unicidade afim.** Sejam $U$ utilidade esperada e $V=\varphi(U)$ com $\varphi$ estritamente crescente e *não-afim*. Mostre que $V$ representa as mesmas preferências, mas **não** é linear em probabilidades. Conclua: a forma de utilidade esperada não é ordinalmente invariante — qual axioma "compra" a cardinalidade?
+
+3. **Prêmios.** Para $u(x)=\sqrt x$ e a loteria que paga 1 ou 5 com probabilidade $1/2$ cada (Figura \ref{fig:risco}): calcule a utilidade esperada, o equivalente de certeza, o prêmio de risco exato e o aproximado por Arrow–Pratt. Compare e explique a diferença.
+
+4. **CARA e CRRA.** (a) Verifique que $r_A$ é constante na CARA e $r_R$ constante na CRRA. (b) Mostre que, com CARA e ruído normal $\tilde\varepsilon\sim N(0,\sigma^2)$, o equivalente de certeza de $x+\tilde\varepsilon$ é *exatamente* $x-\alpha\sigma^2/2$ (a aproximação de Arrow–Pratt é exata). (c) Mostre que CRRA implica que a fração ótima da riqueza no ativo arriscado independe de $w$ no problema de portfólio.
+
+5. **Dominância.** Sejam $F$ uniforme em $[1,3]$ e $G$ uniforme em $[0,4]$. (a) Verifique que têm a mesma média e que nenhuma domina a outra em primeira ordem. (b) Mostre que $F$ domina $G$ em segunda ordem via critério das integrais das cdf's. (c) Exiba o mean-preserving spread que leva $F$ em $G$.
+
+6. **Rabin.** Reproduza o argumento de calibração: mostre que rejeitar (ganha 11 / perde 10, meio a meio) em toda renda implica $u'(w+21n-10)<(10/11)^nu'(w-10)$, e use a soma da série geométrica para limitar o ganho $G$ tal que o agente aceite (ganha $G$ / perde 100). Discuta: qual hipótese você abandonaria — concavidade global, riqueza final como argumento, ou a própria utilidade esperada?
+
+7. **Allais.** Escreva as quatro loterias de Allais como pontos do simplexo de $\R^3$ e desenhe (num triângulo de Marschak–Machina) as retas de indiferença de um agente vNM. Mostre que os pares $(L^a,L^b)$ e $(M^a,M^b)$ são ligados por *retas paralelas*, e que por isso nenhum feixe de retas paralelas racionaliza $L^a\prefs L^b$ e $M^b\prefs M^a$. Que forma teriam as curvas de indiferença de uma teoria que acomoda o paradoxo?

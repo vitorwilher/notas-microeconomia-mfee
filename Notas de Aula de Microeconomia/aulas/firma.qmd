@@ -1,0 +1,281 @@
+# A Teoria da Firma
+
+Nos capítulos de equilíbrio, as firmas entraram como curvas de oferta prontas; agora abrimos a caixa. Antes, porém, uma distinção honesta entre **teoria da produção** e **teoria da firma**: por que certas atividades são coordenadas *dentro* das firmas, e não via mercado? Por que a coordenação econômica às vezes se dá via autoridade e outras vezes via preços? Coase [@coase1937] ofereceu a resposta clássica: existem **custos de se usar o sistema de preços** (custos de transação — de informação, contratuais etc.) em um mundo de informação imperfeita, e a firma emerge onde a hierarquia é mais barata que o mercado. Essa fronteira é assunto de organização industrial; aqui adotaremos a **firma como caixa preta** — uma tecnologia capaz de transformar insumos em produtos, com um objetivo suposto: **maximizar lucros**. Queremos avançar rápida e parcimoniosamente a uma teoria sobre o *comportamento de mercado* da firma — verificar os efeitos de mudanças de preços em ofertas de produtos e demandas de insumos, no caso de uma economia competitiva — e poder checar se as previsões do modelo aderem aos dados. O prêmio metodológico: quase toda a maquinaria do consumidor (dualidade, envelope, Shephard) será **reciclada**.
+
+## A tecnologia de produto único
+
+Trataremos da **firma de produto único**: a tecnologia pode ser representada por uma *função de produção* $f:\Rnpos\to\Rpos$, que dá o máximo de produto $y$ obtenível de cada vetor de insumos $\bx$.
+
+::: {.callout-important title="Hipóteses sobre a função de produção"}
+$f$ é (i) **contínua**; (ii) **estritamente crescente**; (iii) **estritamente quase-côncava**; e (iv) $f(\mathbf 0)=0$.
+:::
+
+Dois objetos descrevem a geometria da tecnologia:
+
+- a **isoquanta**, o conjunto de combinações de insumos que produzem exatamente $y$:
+$$
+Q(y)\equiv\{\bx\ge\mathbf 0\mid f(\bx)=y\};
+$$
+- a **taxa marginal de substituição técnica** (TMgST) entre os insumos $i$ e $j$,
+$$
+\MRTS_{ij}(\bx)=\frac{\partial_i f(\bx)}{\partial_j f(\bx)},
+$$
+em que $\partial_i f(\bx)$ é a **produtividade marginal** do insumo $i$.
+
+A analogia com o consumidor é evidente — isoquantas são "curvas de indiferença" da tecnologia, a TMgST é a "TMgS" —, com uma diferença conceitual importante: $f$ é **cardinal**. O produto é observável e mensurável; não há liberdade de transformação monotônica como havia com a utilidade.
+
+::: {.callout-note title="Ferramenta matemática — Curvas de nível e quase-concavidade"}
+A isoquanta é a **curva de nível** de $f$; sua inclinação, pela **diferenciação implícita** de $f(x_1,x_2)=y$, é $dx_2/dx_1=-\partial_1f/\partial_2f=-\MRTS_{12}$. A **quase-concavidade estrita** de $f$ diz que os conjuntos $\{\bx: f(\bx)\ge y\}$ são estritamente convexos — isoquantas curvadas para a origem, TMgST decrescente. *(Curvas de nível: capítulo* Funções de Várias Variáveis*; quase-concavidade: capítulo* Otimização *das Notas de Matemática.)*
+:::
+
+## Minimização de custos
+
+A firma é *competitiva no mercado de fatores*: toma o vetor de preços dos insumos $\bw=(w_1,\dots,w_n)$ como dado e quer produzir $y$ da forma mais eficiente possível. O problema da firma define a **função custo**
+$$
+\boxed{\ c(\bw,y)\equiv\min_{\bx\in\Rnpos}\ \bw\cdot\bx\quad\text{sujeito a}\quad f(\bx)\ge y,\ }
+$$
+e a **demanda condicional de insumos**
+$$
+\bx(\bw,y)\equiv\arg\min_{\bx\in\Rnpos}\{\bw\cdot\bx:f(\bx)\ge y\},
+$$
+com, naturalmente, $c(\bw,y)=\bw\cdot\bx(\bw,y)$. ("Condicional" porque toma o nível de produção $y$ como dado — ainda não decidimos *quanto* produzir.) Para solução interior, o Lagrangeano $\mathcal L=\bw\cdot\bx+\lambda(y-f(\bx))$ dá as CPO $w_i=\lambda^*\,\partial_if(\xstar)$, e dividindo duas delas:
+$$
+\boxed{\ \MRTS_{ij}(\xstar)=\frac{w_i}{w_j}\ }
+$$
+— a isoquanta tangencia a reta de **isocusto** mais baixa, o gêmeo exato da tangência do consumidor (agora com a curva "de indiferença" fixa e a reta se movendo). O multiplicador tem leitura direta: pelo envelope, $\lambda^*=\partial_yc(\bw,y)$ — é o **custo marginal**.
+
+### Propriedades da função custo
+
+Se $f(\bx)$ é contínua e estritamente crescente em $\Rnpos$, temos que $c(\bw,y)$ é:
+
+1. **Igual a zero quando $y=0$**;
+2. **Contínua** em $\Rnposs\times\Rpos$;
+3. **Estritamente crescente e sem limite superior em $y$** (para todo $\bw\gg\mathbf 0$);
+4. **Crescente em $\bw$**;
+5. **Homogênea de grau 1 em $\bw$**;
+6. **Côncava em $\bw$**;
+7. **Lema de Shephard**: se $c(\bw,y)$ é diferenciável no ponto $(\bw^0,y^0)$ e $\bw^0\gg\mathbf 0$, então
+$$
+\partial_ic(\bw^0,y^0)=x_i(\bw^0,y^0).
+$$
+
+::: {.callout-tip title="A dualidade reciclada"}
+Compare com a função despesa do Capítulo 2: $c(\bw,y)$ está para $\efun(\bp,u)$ como a demanda condicional $\bx(\bw,y)$ está para a hicksiana $\xh(\bp,u)$ — o problema é *literalmente o mesmo* ($\min$ gasto sujeito a atingir um nível da função-objetivo), trocando $u$ por $f$. Por isso as provas das propriedades 1–7 são as do Capítulo 2 palavra por palavra: concavidade em $\bw$ pelo argumento do "minimizador antigo caro demais aos preços novos", Shephard pelo envelope. A única diferença substantiva: $y$ é observável, $u$ não.
+:::
+
+Das propriedades saem as **previsões testáveis** da minimização de custos:
+
+1. A **matriz de substituição**
+$$
+\sigma^*(\bw,y)\equiv\big[\partial_jx_i(\bw,y)\big]_{i,j}
+$$
+é **simétrica e negativa semidefinida** (é a Hessiana de $c$ em $\bw$, côncava); em particular, $\partial_ix_i\le0$ — a demanda condicional de cada insumo **não sobe** com o próprio preço;
+2. **Homogeneidade de grau zero em $\bw$**: $x_i(t\bw,y)=x_i(\bw,y)$ para todo $t>0$ — só preços relativos de insumos importam.
+
+Como $y$ é observável, essas restrições podem ser confrontadas com dados de firmas — é o conteúdo empírico da hipótese de minimização de custos.
+
+### Custos como função de $y$
+
+Fixe $\bw$ e olhe para $c$ como função do produto. Definem-se o **custo marginal** e o **custo médio**:
+$$
+MC\equiv\partial_yc(y,\bw),\qquad AC\equiv c(y,\bw)/y.
+$$
+Quando alguns insumos são contratados de forma rígida, distinguem-se **custos fixos** $FC$ (independem do nível de produção) e **custos variáveis** $VC$ (dependem); o custo total é $C\equiv FC+VC$, e:
+
+- $MC=\partial_yC=\partial_y(FC+VC)=\partial_yVC$ — o custo marginal **não vê** o custo fixo;
+- $AC=C/y=(FC+VC)/y=AFC+AVC$, soma do custo fixo médio (sempre decrescente) e do custo variável médio (eventualmente crescente) — a combinação gera o **formato em U** do custo médio.
+
+A geometria que usaremos o tempo todo: **a curva $MC$ cruza $AVC$ e $AC$ exatamente em seus mínimos** (enquanto o marginal está abaixo da média, puxa a média para baixo; acima, para cima), e **a área sob o custo marginal é o custo variável**: $vc(y,\bw)=\int_0^{y}\partial_vc(v,\bw)\,dv$.
+
+```{=latex}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+% vc = y^3/12 - y^2/4 + y, FC=1 => MC=.25y^2-.5y+1 ; AVC=y^2/12-y/4+1 ; AC=AVC+1/y
+\draw[->] (0,0) -- (4.8,0) node[below] {$y$};
+\draw[->] (0,0) -- (0,3.6) node[left] {\small $\genfrac{}{}{0pt}{1}{AC,\ AVC,}{MC}$};
+\draw[thick,blue!70!black] plot[domain=0.3:1.5,samples=50] (\x,{0.25*\x*\x-0.5*\x+1});
+\draw[very thick,red!65!black] plot[domain=1.5:4.0,samples=60] (\x,{0.25*\x*\x-0.5*\x+1}) node[above left] {$MC=S$};
+\draw[thick] plot[domain=0.3:4.0,samples=60] (\x,{\x*\x/12-\x/4+1}) node[right] {$AVC$};
+\draw[thick] plot[domain=0.55:4.0,samples=70] (\x,{\x*\x/12-\x/4+1+1/\x}) node[right] {$AC$};
+\draw[dashed] (1.5,0) node[below] {$y_{\min AVC}$} -- (1.5,0.8125);
+\draw[dashed] (2.47,0) node[below] {$y_{\min AC}$} -- (2.47,1.293);
+\fill (1.5,0.8125) circle (1.5pt);
+\fill (2.47,1.293) circle (1.5pt);
+\end{tikzpicture}
+\caption{Curvas de custo: $MC$ cruza $AVC$ e $AC$ em seus mínimos. O trecho destacado de $MC$ — acima do mínimo de $AVC$ — é a curva de oferta da firma competitiva.}
+\label{fig:custos}
+\end{figure}
+```
+
+## Maximização de lucro
+
+**Hipótese:** a firma é competitiva no mercado de produto também, i.e., $p$ é dado. O problema da firma é
+$$
+\max_{(y,\bx)\in\R^{n+1}_{+}}\ p\,y-\bw\cdot\bx\qquad\text{s.a.}\qquad f(\bx)\ge y.
+$$
+
+**Proposição.** *Maximização de lucros implica minimização de custos.*
+
+*Demonstração.* Suponha que $y^*$ é o nível de produção que maximiza lucro e $\xstar$ o vetor de insumos utilizados para produzir $y^*$. Suponha porém que exista outro vetor $\hat{\bx}$ tal que $f(\hat{\bx})\ge y^*$ e $\bw\cdot\hat{\bx}<\bw\cdot\xstar$. Então o lucro associado a utilizar $\hat{\bx}$ é $pf(\hat{\bx})-\bw\cdot\hat{\bx}\ge py^*-\bw\cdot\hat{\bx}>py^*-\bw\cdot\xstar$ — o que contradiz a hipótese de que $\xstar$ maximiza lucro. $\blacksquare$
+
+Podemos então escrever o problema da firma **em dois estágios**: primeiro achamos $c(\bw,y)$; em seguida resolvemos
+$$
+\max_{y\in\Rpos}\ p\,y-c(\bw,y).
+$$
+As condições de primeira e segunda ordens são, respectivamente,
+$$
+\boxed{\ p=\partial_yc(\bw,y)\ }\qquad\text{e}\qquad \partial^2_{yy}c(\bw,y)\ge0
+$$
+— **preço igual a custo marginal**, no trecho em que o custo marginal é *crescente* (a função custo será convexa em $y$ se o conjunto de produção $\mathbb Y$ for convexo). Se $p=MC$ em dois pontos (um no trecho decrescente, outro no crescente), só o segundo é máximo.
+
+### Oferta e a condição de encerramento
+
+Falta comparar com a alternativa de **não produzir**. Se a firma pode se desligar (evitando os custos variáveis, mas não os fixos), produzirá $y^*>0$ apenas se a receita cobrir o custo variável:
+
+::: {.callout-important title="Teorema — condição de encerramento de operação"}
+Uma firma nunca produzirá uma quantidade positiva no curto prazo se o preço for menor do que o custo variável médio,
+$$
+p<avc(y^*)=\frac{vc(y^*)}{y^*}.
+$$
+:::
+
+Juntando as peças: a **curva de oferta da firma competitiva é o trecho crescente do custo marginal acima do custo variável médio** (destacado na Figura \ref{fig:custos}) — exatamente o objeto que alimentou a oferta de mercado do Capítulo 3.
+
+### O excedente do produtor
+
+Definimos o **excedente do produtor** como a diferença entre as receitas e os custos variáveis. Como $vc(y,\bw)\equiv\int_0^{y}\partial_vc(v,\bw)\,dv$,
+$$
+ep(y,\bw)\equiv p\,y-vc(y,\bw)=\int_0^{y}\big(p-\partial_vc(v,\bw)\big)\,dv
+$$
+— **a área entre o preço e a curva de custo marginal**. Difere do lucro exatamente pelo custo fixo ($\pi=ep-FC$); para decisões *de margem* (produzir mais ou menos, entrar num mercado adicional), é o excedente — não o lucro contábil — que importa, e foi ele que somamos ao excedente do consumidor no Capítulo 3.
+
+### Demanda de insumos: condicional × não-condicional
+
+A solução do problema completo também entrega a **demanda (não-condicional) de insumos** $\bx(p,\bw)$ — quanto contratar quando o próprio nível de produção é escolhido. A relação com a condicional é de composição: $x_i(p,\bw)\equiv\hat x_i(\bw,y(p,\bw))$, onde escrevemos $\hat{\bx}$ para a demanda condicional. E vale um resultado tipo *Le Chatelier*: **a demanda de insumos é mais (negativamente) inclinada do que a demanda condicional de insumos**. Diferenciando a identidade em $w_i$:
+$$
+\partial_ix_i=\partial_i\hat x_i+\partial_y\hat x_i\cdot\partial_iy.\tag{$*$}
+$$
+Da maximização de lucros temos $\partial_yc(\bw,y)=p$ e $\partial^2_{yy}c\ge0$; para $p$ fixo, diferenciando a CPO em $w_i$ (e usando Shephard, $\partial^2_{yw_i}c=\partial_y\hat x_i$):
+$$
+\frac{dy}{dw_i}=-\frac{\partial^2_{yi}c(\bw,y)}{\partial^2_{yy}c(\bw,y)}=-\frac{\partial_y\hat x_i(\bw,y)}{\partial^2_{yy}c(\bw,y)}.\tag{$**$}
+$$
+De $(*)$ e $(**)$,
+$$
+\partial_ix_i=\partial_i\hat x_i-\frac{\big(\partial_y\hat x_i\big)^2}{\partial^2_{yy}c(\bw,y)}\le\partial_i\hat x_i\le0.
+$$
+A intuição: quando $w_i$ sobe, a firma não só substitui o insumo $i$ *ao longo da isoquanta* (efeito capturado pela condicional), como também **reduz a escala** de produção (o custo marginal subiu) — e os dois efeitos vão na mesma direção. É o análogo produtivo da decomposição de Slutsky, sem o risco de "bens de Giffen": aqui não há efeito-renda para atrapalhar.
+
+### Existência: retornos crescentes
+
+O lucro máximo nem sempre existe. **Exemplo:** suponha $f$ homogênea de grau $k>1$ — i.e., $f(t\bx)>tf(\bx)$ para todo $t>1$ — e admita a possibilidade de inação. Seja $\bx'$ candidato a solução com lucro não-negativo. Como $f(t\bx')>tf(\bx')$,
+$$
+pf(t\bx')-\bw\cdot t\bx'>p\,tf(\bx')-\bw\cdot t\bx'=t\big[pf(\bx')-\bw\cdot\bx'\big]\ge pf(\bx')-\bw\cdot\bx',
+$$
+donde $\bx'$ não maximiza lucro (contradição): escalar a operação *sempre* melhora, e o problema não tem solução (ou a solução é $y=0$, se o lucro for negativo em toda escala). Retornos crescentes são incompatíveis com concorrência perfeita — a firma "explodiria"; é por isso que a convexidade de $\mathbb Y$ apareceu como hipótese nos teoremas do capítulo anterior, e por que retornos crescentes fortes empurram indústrias para o monopólio (natural).
+
+## Curto e longo prazos
+
+Seja $(\bx,\bar{\bx})$ um vetor de insumos tal que $\bx$ são insumos **variáveis** e $\bar{\bx}$ insumos **fixos**; sejam $\bw$ e $\bar{\bw}$ os respectivos vetores de preços. A **função custo de curto prazo** é
+$$
+c^{sr}(\bw,\bar{\bw},y;\bar{\bx})\equiv\min_{\bx\in\Rnpos}\ \bw\cdot\bx+\bar{\bw}\cdot\bar{\bx}\quad\text{s.a.}\quad f(\bx,\bar{\bx})\ge y,
+$$
+em que só os insumos variáveis são escolhidos. Três resultados amarram curto e longo prazos:
+
+1. **O custo de longo prazo nunca é maior que o custo de curto prazo** — no longo prazo a firma resolve o mesmo problema com *mais* liberdade. Formalmente, $c(\bw,\bar{\bw},y)=\min_{\bar{\bx}}c^{sr}(\bw,\bar{\bw},y;\bar{\bx})$, e definimos $\bar{\bx}(y)$ como a escolha ótima dos insumos fixos.
+2. **Para todo $(\bw,\bar{\bw},y)$**, $c(\bw,\bar{\bw},y)=c^{sr}(\bw,\bar{\bw},y;\bar{\bx}(y))$: o custo de longo prazo coincide com o de curto prazo *avaliado no tamanho de planta certo* — as curvas se tocam.
+3. **(Teorema do envelope)** $\partial_yc(\bw,\bar{\bw},y)=\partial_yc^{sr}(\bw,\bar{\bw},y;\bar{\bx}(y))$: no ponto de tangência, também os **custos marginais** coincidem — a variação de $\bar{\bx}$ induzida por $y$ tem efeito de primeira ordem nulo, pois $\bar{\bx}(y)$ já era ótimo.
+
+A tradução gráfica: **a curva de custo médio de longo prazo ($LAC$) é a envoltória inferior das curvas de custo médio de curto prazo ($SAC$)** — cada $SAC$ tangencia a $LAC$ no nível de produto para o qual aquele tamanho de planta é o ótimo (e o mesmo vale, com plantas discretas, tomando o mínimo ponto a ponto).
+
+```{=latex}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+% LAC = 1+(y-3)^2/6 ; SACs tangentes em 1.8, 3, 4.2 com curvatura 0.5
+\draw[->] (0,0) -- (6.2,0) node[below] {$y$};
+\draw[->] (0,0) -- (0,3.2) node[left] {$AC$};
+\draw[very thick,blue!70!black] plot[domain=0.6:5.4,samples=80] (\x,{1+(\x-3)*(\x-3)/6});
+\node[blue!70!black] at (0.55,2.55) {$LAC$};
+\draw[thick,gray] plot[domain=0.85:2.75,samples=50] (\x,{1.24-0.4*(\x-1.8)+0.5*(\x-1.8)*(\x-1.8)});
+\node[gray] at (0.85,2.1) {\small $SAC_1$};
+\draw[thick,gray] plot[domain=2.1:3.9,samples=50] (\x,{1+0.5*(\x-3)*(\x-3)});
+\node[gray] at (3.0,1.75) {\small $SAC_2$};
+\draw[thick,gray] plot[domain=3.25:5.15,samples=50] (\x,{1.24+0.4*(\x-4.2)+0.5*(\x-4.2)*(\x-4.2)});
+\node[gray] at (5.3,2.1) {\small $SAC_3$};
+\draw[dashed] (1.8,0) node[below] {$y^{*}$} -- (1.8,1.24);
+\fill (1.8,1.24) circle (1.5pt);
+\end{tikzpicture}
+\caption{Curto e longo prazos: a curva de custo médio de longo prazo é a envoltória inferior das curvas de curto prazo; cada $SAC$ tangencia a $LAC$ no produto para o qual sua planta é ótima (teorema do envelope).}
+\label{fig:envelope-lac}
+\end{figure}
+```
+
+::: {.callout-note title="Ferramenta matemática — O teorema do envelope, de novo"}
+$c(\by)=\min_{\bar{\bx}}c^{sr}(y;\bar{\bx})$ é uma **função-valor**, e a derivada de uma função-valor em relação a um parâmetro ignora o ajuste do argumento ótimo: $\partial_yc=\partial_yc^{sr}|_{\bar{\bx}(y)}$. É o mesmo teorema que deu $\partial_y\vfun=\lambda$, Roy e Shephard — e aqui ganha sua imagem mais famosa: a *envoltória* das curvas de curto prazo. *(Envelope: capítulo* Otimização *das Notas de Matemática.)*
+:::
+
+## Sobre os objetivos da firma
+
+Fechamos justificando a hipótese mantida — por que "a firma" maximiza lucro? Toda firma $j$, caracterizada por seu conjunto de possibilidades de produção $\mathbb Y^j$, é **de propriedade de indivíduos**: a participação acionária do indivíduo $i$ na firma $j$ é $\theta^i_j$ (com $\sum_i\theta^i_j=1$ para todo $j$), que é também a porcentagem do lucro da firma $j$ que cabe a $i$. A restrição orçamentária do indivíduo $i$ é
+$$
+\bp\cdot\bx^{i}\le\bp\cdot\bar{\bx}^{i}+\sum_j\theta^i_j\,\bp\cdot\by^{j}.\tag{$*$}
+$$
+Para qualquer firma $j$ *tomadora de preços*, a escolha $\by^j$ somente afeta o indivíduo aumentando ou diminuindo o lado direito de $(*)$. Como $\bp\cdot\by^j\le\pi^j(\bp)$ para todo $\by^j\in\mathbb Y^j$, a estratégia que mais beneficia os seus acionistas — **todos eles, por unanimidade**, quaisquer que sejam suas preferências — é escolher
+$$
+\by^{j}\in\arg\max_{\by\in\mathbb Y^{j}}\ \bp\cdot\by.
+$$
+Ninguém discorda: mais lucro é só mais orçamento. Vale registrar as **hipóteses implícitas** nesse argumento:
+
+1. **preços são fixos** e não dependem da ação da firma;
+2. **lucros são determinísticos**; e
+3. **acionistas administram a firma**.
+
+Relaxe qualquer uma e a unanimidade desaba: com poder de mercado, a escolha da firma afeta os preços que os acionistas pagam como consumidores; com incerteza, acionistas com atitudes diferentes frente ao risco (Capítulo 6) discordam sobre *qual* plano arriscado seguir; com separação entre propriedade e controle, entram os conflitos de agência. Cada relaxamento abre um campo da microeconomia moderna.
+
+## Laboratório computacional em R
+
+De uma função de custo $C(q)$ saem as curvas de **custo médio, médio variável e marginal** e os dois pontos que organizam a oferta: o mínimo do $CVMe$ (preço de fechamento) e o mínimo do $CMe$ (escala eficiente).
+
+```{r}
+#| label: fig-lab-firma
+#| fig-cap: "Curvas de custo de uma firma com $C(q)=0{,}1q^3-2q^2+20q+50$: o $CMg$ (vermelho) corta $CVMe$ e $CMe$ em seus mínimos."
+#| fig-width: 5
+#| fig-height: 3.4
+C  <- function(q) 0.1*q^3 - 2*q^2 + 20*q + 50
+VC <- function(q) 0.1*q^3 - 2*q^2 + 20*q
+MC <- function(q) 0.3*q^2 - 4*q + 20
+q_shut <- optimize(function(q) VC(q)/q, c(0.5, 20))$minimum   # min CVMe
+q_mes  <- optimize(function(q) C(q)/q,  c(0.5, 20))$minimum   # min CMe
+q <- seq(0.5, 20, length.out = 300)
+df <- rbind(data.frame(q, val = C(q)/q,  curva = "CMe"),
+            data.frame(q, val = VC(q)/q, curva = "CVMe"),
+            data.frame(q, val = MC(q),   curva = "CMg"))
+ggplot(df, aes(q, val, color = curva)) + geom_line() +
+  scale_color_manual(values = c(CMe = az, CVMe = lr, CMg = vm)) +
+  coord_cartesian(ylim = c(0, 40)) + labs(x = "q", y = "custo")
+```
+
+```{r}
+#| label: lab-firma-pontos
+round(c(min_CVMe_q = q_shut, preco_fechamento = VC(q_shut)/q_shut,
+        min_CMe_q  = q_mes,  escala_eficiente = C(q_mes)/q_mes), 3)
+```
+
+O preço de fechamento (mínimo do $CVMe$) é o piso abaixo do qual a firma prefere não produzir no curto prazo; a curva de oferta competitiva é o ramo do $CMg$ acima desse ponto.
+
+## Exercícios
+
+1. **Cobb-Douglas completa.** Para $f(x_1,x_2)=x_1^{\alpha}x_2^{\beta}$ com $\alpha+\beta<1$: (a) derive a demanda condicional de insumos e mostre que $c(\bw,y)=Ky^{\frac{1}{\alpha+\beta}}w_1^{\frac{\alpha}{\alpha+\beta}}w_2^{\frac{\beta}{\alpha+\beta}}$ para uma constante $K$; (b) verifique o lema de Shephard e a homogeneidade de grau 1 em $\bw$; (c) obtenha a oferta $y(p,\bw)$ e o lucro $\pi(p,\bw)$. O que acontece quando $\alpha+\beta\to1$?
+
+2. **Propriedades.** Prove que $c(\bw,y)$ é côncava em $\bw$ e conclua que a matriz de substituição $\sigma^*$ é negativa semidefinida. Explique em uma frase por que a firma "ganha" com a volatilidade dos preços de insumos que essa concavidade expressa.
+
+3. **Geometria dos custos.** Com $vc(y)=y^3/12-y^2/4+y$ e $FC=1$ (a tecnologia da Figura \ref{fig:custos}): (a) obtenha $MC$, $AVC$, $AC$ e verifique que $MC$ cruza $AVC$ e $AC$ em seus mínimos; (b) determine o preço de encerramento; (c) escreva a curva de oferta da firma e calcule o excedente do produtor a $p=2$.
+
+4. **Le Chatelier.** Interprete economicamente os dois termos de $\partial_ix_i=\partial_i\hat x_i-(\partial_y\hat x_i)^2/\partial^2_{yy}c$. Em que caso os dois coincidem? (Dica: pense em custo marginal *muito* íngreme.)
+
+5. **Retornos crescentes.** Mostre que, com $f$ homogênea de grau $k$, $c(\bw,y)=y^{1/k}c(\bw,1)$. Conclua que o custo médio é decrescente quando $k>1$ e explique, via CPO do segundo estágio, por que não existe oferta competitiva nesse caso.
+
+6. **Envelope.** Para $f(x,\bar x)=x^{1/2}\bar x^{1/2}$ ($x$ variável, $\bar x$ fixo, preços $w$ e $\bar w$): (a) derive $c^{sr}(y;\bar x)$; (b) minimize em $\bar x$ para obter $c(y)$ e $\bar x(y)$; (c) verifique que custo e custo marginal de curto e longo prazos coincidem em $\bar x=\bar x(y)$, e desenhe as duas curvas de custo médio.
+
+7. **Objetivos da firma.** Explique por que a unanimidade dos acionistas quebra quando: (a) a firma tem poder de monopólio num bem que os acionistas consomem; (b) o lucro é aleatório e os acionistas têm graus distintos de aversão ao risco. Em cada caso, qual das três hipóteses implícitas falhou?

@@ -1,0 +1,396 @@
+# Equilíbrio Parcial
+
+Nos dois capítulos anteriores completamos o primeiro movimento do curso — **otimizar**: o consumidor escolhe a melhor cesta dentro do orçamento e disso saem demandas com propriedades bem definidas. Agora começa o segundo movimento — **equilibrar**: juntar os planos individuais de muitos consumidores e muitas firmas e perguntar **a que preço esses planos se tornam mutuamente consistentes**. A tradição que faz isso *um mercado de cada vez* remonta a Marshall [@marshall1920] e se chama **equilíbrio parcial**: alteramos as condições de mercado de **alguns** bens, mantendo constantes os preços dos demais bens e as rendas individuais. É uma boa aproximação sempre que os efeitos de *feedback* do mercado estudado sobre o resto da economia são desprezíveis; quando não são, é preciso levar em conta os ajustes em **todos** os mercados simultaneamente — o **equilíbrio geral**, assunto do próximo capítulo.
+
+::: {.callout-important title="Hipóteses do equilíbrio parcial"}
+1. **Competição**: todos os agentes tomam preços como dados.
+2. **Mercado pequeno**: o mercado é uma fração pequena da economia — desprezamos o impacto deste mercado sobre os *outros preços* e desprezamos o *efeito-renda* (a fração da renda gasta no bem é pequena).
+3. **Firma de produto único**: cada firma produz um único produto.
+4. **Produto homogêneo**: as pessoas não distinguem o produto de uma firma relativamente ao de outra — há *um* preço para *o* bem.
+:::
+
+O capítulo termina relaxando a primeira hipótese no caso extremo oposto: uma única firma que sabe que afeta o preço — o **monopólio**.
+
+## Da demanda individual à demanda de mercado
+
+Consumidores tomam preços como dados. Seja $x_j^h\!\left(p_j,\bp_{-j},y^h\right)$ a demanda marshalliana do indivíduo $h$ pelo bem $j$, onde $p_j$ é o preço do bem $j$, $\bp_{-j}\in\Rpos^{\,n-1}$ é o vetor com os preços de todos os outros bens e $y^h$ é a renda do consumidor $h$. A **demanda de mercado** do bem $j$ é a soma horizontal das demandas individuais:
+$$
+x_j^{d}\!\left(p_j,\bp_{-j},\by\right)\equiv\sum_{h\in\mathcal I}x_j^{h}\!\left(p_j,\bp_{-j},y^h\right),
+$$
+em que $\by=(y^1,\dots,y^I)$ é a distribuição de rendas e $\mathcal I$ o conjunto de consumidores.
+
+### O problema da agregação
+
+As demandas *individuais* herdam da otimização as propriedades do capítulo anterior: homogeneidade de grau zero, equilíbrio orçamentário (*adding up*), simetria e negatividade semidefinida da matriz de Slutsky. Quais dessas propriedades sobrevivem na demanda *de mercado*? Infelizmente, quase nenhuma: o resultado de **Sonnenschein–Mantel–Debreu** [@sonnenschein1973; @mantel1974; @debreu1974] mostra que a agregação **destrói toda a estrutura da demanda** — qualquer função contínua, homogênea de grau zero e que satisfaça a lei de Walras pode ser gerada como demanda agregada de uma economia bem-comportada.
+
+Em particular, **genericamente não existe uma função demanda agregada**
+$$
+\tilde{\bx}(\bp,\bar y)=\bx(\bp,\by)
+$$
+em que a distribuição de renda $\by$ possa ser substituída pela renda média $\bar y=\mathbf 1\cdot\by=\sum_h y^h$. Para que isso fosse possível, $\bx(\bp,\by)\equiv\sum_h \bx^h(\bp,y^h)$ teria de ser **invariante a redistribuições de renda** — transferir R\$ 1 de um consumidor a outro não poderia mudar a demanda total, o que exige efeitos-renda idênticos entre os agentes.
+
+### Preferências quase-lineares
+
+A saída, coerente com a hipótese de "mercado pequeno" (efeito-renda desprezível), é impor estrutura. Suporemos que todos os agentes têm preferências sobre $n+1$ bens **separáveis e quase-lineares**:
+
+::: {.callout-important title="Hipótese: quase-linearidade"}
+$$
+u_h(\bx)=x_0+\sum_{j=1}^{n}\phi_j^{h}(x_j),
+$$
+com cada $\phi_j^h$ estritamente côncava e crescente, e o preço do bem $0$ (o *numerário*, "todo o resto da economia") normalizado em $1$.
+:::
+
+Substituindo $x_0=y^h-\sum_j p_jx_j$ na utilidade, o problema do agente $h$ vira
+$$
+\max_{(x_j)_{j=1}^n}\ \sum_{j=1}^{n}\phi_j^{h}(x_j)+y^h-\sum_{j=1}^{n}p_jx_j,
+$$
+que é **separável bem a bem**: a CPO do bem $j$ é simplesmente
+$$
+\phi_j^{h\prime}(x_j)=p_j,
+$$
+e a demanda do agente $h$ pelo bem $j$ é uma função **apenas do próprio preço**, $x_j^h(p_j)$ — a renda e os demais preços saíram de cena. A demanda de mercado é então
+$$
+x_j^{d}(p_j)=\sum_h x_j^{h}(p_j),
+$$
+e, como não há efeito-renda, $x_j^{h\prime}(p_j)=1/\phi_j^{h\prime\prime}\le 0$ para todo $h$, o que implica
+$$
+\boxed{\ x_j^{d\prime}(p_j)\le 0:\ \text{a demanda de mercado é negativamente inclinada.}\ }
+$$
+Note o que compramos com a quase-linearidade: sem efeito-renda não há bens de Giffen, a lei da demanda vale no agregado e — veremos adiante — o excedente do consumidor passa a ser uma medida *exata* de bem-estar.
+
+::: {.callout-note title="Ferramenta matemática — Função inversa e monotonicidade"}
+A demanda $x_j^h(p_j)$ é a **inversa** da utilidade marginal: $x_j^h=(\phi_j^{h\prime})^{-1}(p_j)$. Uma função contínua e **estritamente decrescente** (aqui $\phi_j^{h\prime}$, pois $\phi_j^{h\prime\prime}<0$) é inversível, e a derivada da inversa é o recíproco da derivada: $x_j^{h\prime}=1/\phi_j^{h\prime\prime}<0$. *(Inversibilidade e derivada da inversa: capítulo* Função Inversa*; concavidade e segunda derivada: capítulo* Derivadas *das Notas de Matemática.)*
+:::
+
+Daqui em diante fixamos um mercado e escrevemos simplesmente $x^{d}(p)$, omitindo o índice do bem.
+
+## A oferta de mercado
+
+Do lado da produção, a teoria da firma será desenvolvida em detalhe no Capítulo 5; aqui usamos apenas o essencial. Cada firma $j\in\mathcal J\equiv\{1,\dots,J\}$ é tomadora de preços e tem uma função custo $c_j(x)$ (dado o vetor $\bw$ de preços dos insumos). Escolhe a produção resolvendo
+$$
+\max_{x\ge 0}\ p\,x-c_j(x)\qquad\Longrightarrow\qquad p=c_j'(x^{j}),
+$$
+e a CPO define a **curva de oferta da firma** $x^{j}(p,\bw)$: a função que associa a cada preço do produto a quantidade ótima ofertada. Se $c_j$ é estritamente convexa ($c_j''>0$), a oferta é **crescente** no preço. (Com custos fixos evitáveis, a firma só opera se o preço cobre o custo variável médio — a oferta é o trecho ascendente do custo marginal acima do custo variável médio; cf. @varian2015, cap. 23.)
+
+A **oferta de mercado** é, como na demanda, a soma horizontal:
+$$
+x^{s}(p,\bw)\equiv\sum_{j\in\mathcal J}x^{j}(p,\bw).
+$$
+No caso geral, é uma função que mapeia, para cada vetor de preços de insumos e preço do produto, a oferta total do produto por todas as firmas da economia; sob as hipóteses deste capítulo, basta a versão de produto único acima. No **curto prazo**, o número de firmas $J$ é **fixo**; o longo prazo, em que $J$ é endógeno, fica para a seção final.
+
+## Equilíbrio de mercado
+
+Temos os dois lados; falta o preço que os concilia.
+
+::: {.callout-important title="Definição — equilíbrio de mercado (curto prazo)"}
+Um **equilíbrio de mercado (de curto prazo)** da indústria produtora de $x$ é um par $(x^*,p^*)$ tal que
+$$
+x^*=x^{d}(p^*)=x^{s}(p^*).
+$$
+:::
+
+A noção de equilíbrio tem essencialmente **duas partes**:
+
+1. **Otimização**: firmas e consumidores estão otimizando — isso é capturado pelo uso das funções oferta e demanda, respectivamente;
+2. **Consistência**: os planos individuais são compatíveis entre si — oferta igual a demanda.
+
+A preços fora do equilíbrio, os planos são incompatíveis: a $p>p^*$ há vendedores dispostos a vender sem compradores (excesso de oferta); a $p<p^*$, o contrário. O preço é o *mecanismo de coordenação* que torna consistentes decisões tomadas de forma descentralizada — nenhum agente conhece os planos dos demais, só o preço.
+
+```{=latex}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+% demanda: p = 4.5 - 0.6x ; oferta: p = 0.5 + 0.4x ; eq: x*=4, p*=2.1
+\fill[blue!12]  (0,2.1) -- (0,4.5) -- (4,2.1) -- cycle;
+\fill[green!14] (0,0.5) -- (0,2.1) -- (4,2.1) -- cycle;
+\draw[->] (0,0) -- (7.2,0) node[below] {$x$};
+\draw[->] (0,0) -- (0,5.0) node[left] {$p$};
+\draw[thick] (0,4.5) -- (6.4,0.66) node[right] {$x^{d}(p)$};
+\draw[thick] (0,0.5) -- (6.4,3.06) node[right] {$x^{s}(p)$};
+\draw[dashed] (0,2.1) node[left] {$p^{*}$} -- (4,2.1) -- (4,0) node[below] {$x^{*}$};
+\fill (4,2.1) circle (1.6pt);
+\node[blue!60!black]  at (1.15,2.75) {$CS$};
+\node[green!45!black] at (1.15,1.55) {$PS$};
+\end{tikzpicture}
+\caption{Equilíbrio de mercado: no par $(x^{*},p^{*})$ os planos de compra e venda são consistentes. As áreas destacadas são o excedente do consumidor ($CS$) e o excedente do produtor ($PS$).}
+\label{fig:eq-parcial}
+\end{figure}
+```
+
+**Existência.** Sob quase-linearidade, a existência é elementar. Como cada $\phi_h$ é côncava, $x^h(p)$ é decrescente em $p$ (de $\phi_h''(x)\,dx=dp$), donde $x^{d}(p)=\sum_h x^h(p)$ é contínua e decrescente; de forma similar, como cada $c_f$ é convexa, $x^{f}(p)$ é crescente em $p$ (de $c_f''(x)\,dx=dp$), donde $x^{s}(p)$ é contínua e crescente. Uma curva contínua que desce cruza uma curva contínua que sobe em (no máximo) um ponto — e cruza de fato sempre que a demanda começa acima da oferta ($x^d>x^s$ para $p$ baixo) e termina abaixo ($x^d<x^s$ para $p$ alto).
+
+::: {.callout-note title="Ferramenta matemática — Teorema do valor intermediário"}
+A função excesso de demanda $z(p)\equiv x^{d}(p)-x^{s}(p)$ é **contínua**, com $z(p)>0$ para $p$ pequeno e $z(p)<0$ para $p$ grande. Pelo **teorema do valor intermediário**, existe $p^*$ com $z(p^*)=0$; a monotonicidade estrita de $z$ dá a **unicidade**. No equilíbrio geral, com $n$ mercados simultâneos, esse argumento unidimensional não basta — será preciso um teorema de ponto fixo. *(Continuidade e TVI: capítulo* Limites e Continuidade *das Notas de Matemática.)*
+:::
+
+## Bem-estar: excedentes e eficiência
+
+Equilibrado o mercado, entra o terceiro movimento do curso — **avaliar**: o equilíbrio é *bom* em algum sentido preciso?
+
+### Excedentes como estatísticas suficientes
+
+Com preferências quase-lineares (mais ainda, **utilidade transferível** via numerário), podemos usar "estatísticas suficientes" de bem-estar sem explicitar os indivíduos: o **excedente do consumidor** e o **excedente do produtor**. Vimos no capítulo anterior que, em geral, a área sob a demanda marshalliana é só uma aproximação das medidas corretas ($\mathrm{CV}$ e $\mathrm{EV}$); com quase-linearidade as três coincidem, e as variações do excedente do consumidor representam variações **efetivas** do bem-estar do consumidor.
+
+Seja $p(x)$ a **demanda inversa** de mercado (o preço ao qual a quantidade $x$ é demandada). Para uma produção $\bar x$ vendida ao preço $p(\bar x)$:
+
+- **Excedente do consumidor**: $CS(\bar x)=\int_0^{\bar x}p(s)\,ds-p(\bar x)\,\bar x$ — o que os consumidores estariam dispostos a pagar além do que efetivamente pagam;
+- **Excedente do produtor**: a receita da firma acima do seu **custo variável**, $PS(\bar x)=p(\bar x)\,\bar x-cv(\bar x)$.
+
+O **excedente total** é a soma dos dois. Escrevendo $c(\bar x)=cf+cv(\bar x)$, com $cv(\bar x)=\int_0^{\bar x}c'(s)\,ds$,
+$$
+CS+PS=\left\{\int_0^{\bar x}p(s)\,ds-p(\bar x)\,\bar x\right\}+\left\{p(\bar x)\,\bar x-cv(\bar x)\right\}
+=\int_0^{\bar x}\left[p(s)-c'(s)\right]ds.
+$$
+O nível de produção que maximiza $CS+PS$ é dado pela CPO
+$$
+\frac{d}{dx}\left(\int_0^{x}\left[p(s)-c'(s)\right]ds\right)\bigg|_{\bar x}=p(\bar x)-c'(\bar x)=0,
+$$
+ou seja: **produzir até que a disposição a pagar marginal iguale o custo marginal** — que é exatamente a condição do equilíbrio competitivo, em que consumidores igualam $\phi'$ ao preço e firmas igualam $c'$ ao preço. Se a soma dos excedentes não for o máximo factível, há espaço para melhoras de Pareto, desde que haja uma eventual compensação entre ganhadores e perdedores da variação nos preços.
+
+::: {.callout-note title="Ferramenta matemática — Teorema Fundamental do Cálculo"}
+Duas aplicações acima: (i) o custo variável é a **integral do custo marginal**, $cv(\bar x)=\int_0^{\bar x}c'(s)\,ds$; (ii) derivar $\int_0^{x}[p(s)-c'(s)]\,ds$ em relação ao limite superior devolve o **integrando avaliado no limite**, $p(x)-c'(x)$. Ambas são o **Teorema Fundamental do Cálculo**. *(Capítulos* Integral Definida *e* Antiderivadas *das Notas de Matemática.)*
+:::
+
+### O Primeiro Teorema do Bem-Estar (versão parcial)
+
+O argumento gráfico tem uma versão formal. Uma alocação **eficiente** (de Pareto, com utilidade transferível) resolve
+$$
+\max_{(x^h),(x^f)}\ \sum_h\phi_h\!\left(x^h\right)-\sum_f c_f\!\left(x^f\right)\qquad\text{s.a.}\qquad \sum_h x^h\le\sum_f x^f,
+$$
+cujas condições de primeira ordem, com multiplicador $\lambda$ na restrição de recursos, são
+$$
+\phi_h'\!\left(x^h\right)=\lambda\ \ \forall h,\qquad c_f'\!\left(x^f\right)=\lambda\ \ \forall f,\qquad \sum_h x^h=\sum_f x^f.
+$$
+Já o **equilíbrio** ocorre em um ponto onde os indivíduos maximizam utilidade, $\phi_h'(x^h)=p$ para todo $h$; as firmas maximizam lucro, $c_f'(x^f)=p$ para todo $f$; e oferta iguala demanda, $\sum_h x^h(p)=\sum_f x^f(p)$.
+
+::: {.callout-important title="Primeiro Teorema do Bem-Estar — versão de equilíbrio parcial"}
+As condições de equilíbrio competitivo são **idênticas** às condições de eficiência fazendo $\lambda=p$: o equilíbrio de mercado maximiza o excedente total. O preço de equilíbrio *é* o preço-sombra dos recursos.
+:::
+
+A interpretação é a mais importante do curso até aqui: o preço faz, de forma descentralizada, o trabalho que um planejador onisciente faria — iguala a utilidade marginal de **todos** os consumidores ao custo marginal de **todas** as firmas, sem que ninguém precise conhecer as preferências ou tecnologias alheias. A versão geral desse teorema, sem quase-linearidade, é o coração do próximo capítulo.
+
+## Estática comparativa
+
+Um equilíbrio raramente interessa por si só; interessa **como ele se move** quando o ambiente muda. Vamos indexar a demanda e a oferta com variáveis que **só** as afetam: $x^{d}(p,\alpha)$ e $x^{s}(p,\beta)$. O que seriam $\alpha$ e $\beta$?
+
+| deslocadores de demanda ($\alpha$) | deslocadores de oferta ($\beta$) |
+|:---:|:---:|
+| rendas | tecnologia |
+| preços de substitutos ou complementares | preços de insumos |
+| "preferências" | número de firmas |
+
+Em equilíbrio, $x^{d}(p^*,\alpha)=x^{s}(p^*,\beta)$ — uma identidade em $(\alpha,\beta)$, que podemos diferenciar. Uma variação em $\alpha$ nos dá
+$$
+\frac{\partial x^{d}(p^*,\alpha)}{\partial p}\,dp^*+\frac{\partial x^{d}(p^*,\alpha)}{\partial\alpha}\,d\alpha=\frac{\partial x^{s}(p^*,\beta)}{\partial p}\,dp^*,
+$$
+ou
+$$
+\frac{dp^*}{d\alpha}=-\frac{\dfrac{\partial x^{d}(p^*,\alpha)}{\partial\alpha}}{\dfrac{\partial x^{d}(p^*,\alpha)}{\partial p}-\dfrac{\partial x^{s}(p^*,\beta)}{\partial p}},
+$$
+que em elasticidades (multiplicando por $\alpha/p^*$) é simplesmente
+$$
+\boxed{\ \frac{dp^*/p^*}{d\alpha/\alpha}=-\frac{\varepsilon_\alpha^{d}}{\varepsilon^{d}-\varepsilon^{s}},\ }
+$$
+onde $\varepsilon^{d}\equiv\frac{\partial x^d}{\partial p}\frac{p^*}{x^*}<0$ e $\varepsilon^{s}\equiv\frac{\partial x^s}{\partial p}\frac{p^*}{x^*}>0$ são as elasticidades-preço (com sinal) e $\varepsilon_\alpha^{d}\equiv\frac{\partial x^d}{\partial\alpha}\frac{\alpha}{x^*}$. Como o denominador $\varepsilon^{d}-\varepsilon^{s}$ é negativo, um choque que desloca a demanda para fora ($\varepsilon_\alpha^d>0$) **eleva** o preço de equilíbrio — quanto mais, mais inelásticas as duas curvas.
+
+Podemos calcular também o impacto nas **quantidades**, usando a curva que *não* foi afetada pelo choque (a oferta):
+$$
+dx^*=\frac{\partial x^{s}(p^*,\beta)}{\partial p}\,dp^*\qquad\Longrightarrow\qquad \frac{dx^*}{x^*}=\varepsilon^{s}\,\frac{dp^*}{p^*}=-\frac{\varepsilon_\alpha^{d}\,\varepsilon^{s}}{\varepsilon^{d}-\varepsilon^{s}}\,\frac{d\alpha}{\alpha}.
+$$
+Obviamente, um exercício análogo pode ser feito para um choque de oferta ($d\beta$), trocando os papéis das curvas.
+
+::: {.callout-note title="Ferramenta matemática — Diferenciação implícita"}
+A condição de equilíbrio define $p^*(\alpha,\beta)$ **implicitamente**: não temos fórmula fechada, mas a **diferenciação total** da identidade $x^{d}(p^*(\alpha),\alpha)\equiv x^{s}(p^*(\alpha),\beta)$ entrega $dp^*/d\alpha$ — é o teorema da função implícita em uma equação; com $n$ mercados, vira um sistema linear resolvido por Cramer. A **elasticidade** $\varepsilon=\frac{\partial x}{\partial p}\frac{p}{x}$ é a forma sem unidades de medir essas respostas. *(Diferencial total, função implícita e regra de Cramer: capítulo* Funções de Várias Variáveis*; elasticidades: capítulo* Aplicações Econômicas *das Notas de Matemática.)*
+:::
+
+## Impostos
+
+A imposição de um tributo é a aplicação clássica do aparato: como isso muda as escolhas individuais? como os novos planos se tornam mutuamente consistentes? qual o impacto no bem-estar das partes envolvidas?
+
+Um imposto pode ser **ad valorem** — o comprador paga $p(1+t)$ — ou **específico** — paga $p+\tau$ por unidade. Trabalharemos com o específico. O imposto **quebra o preço em dois**:
+$$
+p_d=\text{preço ao consumidor, que governa }x^{d}(p_d),\qquad
+p_s=\text{preço ao produtor, que governa }x^{s}(p_s),
+$$
+ligados pela cunha $p_d=p_s+\tau$. A **incidência legal** diz quem recolhe: se o consumidor recolhe, $p_d=p_s+\tau$ com o mercado cotando $p_s$; se a firma recolhe, $p_s=p_d-\tau$ com o mercado cotando $p_d$.
+
+### Irrelevância da incidência legal
+
+Quem recolhe o imposto **não** afeta o equilíbrio. Se o **consumidor** recolhe, o equilíbrio é $(x^\star,p_s^\star)$ tal que
+$$
+x^\star=x^{d}(p_s^\star+\tau)=x^{s}(p_s^\star);
+$$
+se a **firma** recolhe, é $(x^{\star\star},p_d^{\star\star})$ tal que
+$$
+x^{\star\star}=x^{d}(p_d^{\star\star})=x^{s}(p_d^{\star\star}-\tau).
+$$
+Definindo $p_d^{\star\star}=p_s^\star+\tau$, os dois sistemas são o **mesmo** sistema:
+$$
+\boxed{\ x^\star=x^{\star\star},\qquad p_s^\star+\tau=p_d^{\star\star}.\ }
+$$
+O que importa é a *cunha* $\tau$ entre o que o comprador paga e o que o vendedor recebe — não o nome de quem entrega o dinheiro ao fisco. A incidência **econômica** (quem efetivamente paga) é determinada pelas *elasticidades*, como veremos a seguir.
+
+### Repasse e incidência econômica
+
+Suponha que o consumidor recolhe: $x^{d}(p_s^\star+\tau)=x^{s}(p_s^\star)$. O impacto de uma pequena elevação do tributo, avaliado em $\tau=0$, é
+$$
+x^{d\prime}(p_s^\star)\left[dp_s^\star+d\tau\right]=x^{s\prime}(p_s^\star)\,dp_s^\star.
+$$
+Multiplicando os dois lados por $p^\star/x^\star$ e usando as elasticidades **em valor absoluto** $\hat\varepsilon^{d}\equiv|\varepsilon^{d}|$ e $\varepsilon^{s}$:
+$$
+\frac{dp_s^\star}{d\tau}=\frac{-\hat\varepsilon^{d}}{\hat\varepsilon^{d}+\varepsilon^{s}}\qquad\text{e}\qquad
+\frac{dp_d^\star}{d\tau}=1+\frac{dp_s^\star}{d\tau}=\frac{\varepsilon^{s}}{\hat\varepsilon^{d}+\varepsilon^{s}}.
+$$
+As duas frações somam 1 e são as **parcelas da incidência econômica**:
+$$
+\boxed{\ \text{consumidor arca com }\frac{\varepsilon^{s}}{\hat\varepsilon^{d}+\varepsilon^{s}},\qquad \text{produtor arca com }\frac{\hat\varepsilon^{d}}{\hat\varepsilon^{d}+\varepsilon^{s}}.\ }
+$$
+**Paga mais quem é menos elástico** — quem tem menos capacidade de fugir do mercado. Nos extremos: oferta perfeitamente elástica ($\varepsilon^{s}\to\infty$, curva de oferta horizontal) repassa *todo* o imposto ao consumidor; oferta perfeitamente inelástica (vertical) absorve tudo.
+
+### Peso morto
+
+O imposto arrecada, mas *destrói* excedente ao afastar a quantidade do nível eficiente. No novo equilíbrio $x^\tau<x^*$, os excedentes privados perdem as áreas $A+B$ (consumidor) e $C+D$ (produtor); o governo arrecada $\tau\,x^\tau=A+C$. A conta líquida,
+$$
+\Delta(CS+PS)+\text{arrecadação}=-(B+D)<0,
+$$
+é o **peso morto** (*deadweight loss*) do imposto: o excedente das transações que *deixaram de acontecer* — unidades entre $x^\tau$ e $x^*$ para as quais a disposição a pagar excede o custo marginal, mas que a cunha inviabiliza.
+
+```{=latex}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+% demanda: p = 4.5 - 0.6x ; oferta: p = 0.5 + 0.4x ; tau = 1
+% com imposto: 4.5-0.6x = 1.5+0.4x -> x=3, pd=2.7, ps=1.7 ; sem imposto: x*=4, p*=2.1
+\fill[gray!25] (0,1.7) rectangle (3,2.7);
+\fill[red!18] (3,2.7) -- (4,2.1) -- (3,1.7) -- cycle;
+\draw[->] (0,0) -- (7.2,0) node[below] {$x$};
+\draw[->] (0,0) -- (0,5.0) node[left] {$p$};
+\draw[thick] (0,4.5) -- (6.4,0.66) node[right] {$x^{d}(p_d)$};
+\draw[thick] (0,0.5) -- (6.4,3.06) node[right] {$x^{s}(p_s)$};
+\draw[dashed] (0,2.7) node[left] {$p_d$} -- (3,2.7) -- (3,0) node[below] {$x^{\tau}$};
+\draw[dashed] (0,1.7) node[left] {$p_s$} -- (3,1.7);
+\draw[dashed] (0,2.1) node[left] {$p^{*}$} -- (4,2.1) -- (4,0) node[below] {$x^{*}$};
+\fill (4,2.1) circle (1.6pt);
+\draw[<->,thick] (0.55,1.7) -- node[right] {$\tau$} (0.55,2.7);
+\node at (1.7,2.4) {\small arrecadação};
+\node[red!60!black] at (4.6,2.62) {\small peso morto};
+\draw[red!60!black,->] (4.15,2.55) -- (3.5,2.25);
+\end{tikzpicture}
+\caption{Um imposto específico $\tau$ abre uma cunha entre $p_d$ e $p_s$ e reduz a quantidade para $x^{\tau}$. O retângulo é a arrecadação; o triângulo, o peso morto — o excedente das transações que deixaram de ocorrer.}
+\label{fig:imposto-dwl}
+\end{figure}
+```
+
+Para um imposto pequeno, o triângulo tem base $\tau$ e altura $|dx|\propto\tau$: o peso morto cresce com o **quadrado** da alíquota (triângulo de Harberger) — impostos pequenos em bases largas distorcem menos que impostos grandes em bases estreitas. E quanto mais *inelásticas* as curvas, menor a queda de quantidade e menor o peso morto: eficiência recomenda tributar o que não foge.
+
+## O longo prazo: entrada e saída
+
+No **curto prazo**, o número de firmas numa determinada indústria é fixo, e a oferta de mercado é $x^{s}(p,\bw)=\sum_{j\in\mathcal J}x^{j}(p,\bw)$ com $\mathcal J$ dado. No **longo prazo**, não há fatores fixos e o número de firmas que operam é variável:
+
+- **Saída**: se preço $<$ custo médio, não compensa permanecer no mercado — saem todas as firmas para as quais o preço seja inferior ao custo médio;
+- **Entrada**: se preço $>$ custo médio, novas firmas têm incentivo para entrar.
+
+Portanto, o número de firmas em uma indústria é determinado **endogenamente** pelas condições de equilíbrio (em algumas indústrias há barreiras legais, tecnológicas ou estratégicas à entrada — caso da próxima seção).
+
+::: {.callout-important title="Definição — equilíbrio de longo prazo"}
+Um **equilíbrio de mercado da indústria produtora de $x$ no longo prazo** é um trio $\{\widehat p,\widehat x,\widehat F\}$ tal que
+$$
+x^{d}(\widehat p)=\sum_{f=1}^{\widehat F}x^{f}(\widehat p)=\widehat x
+\qquad\text{e}\qquad
+\pi^{f}(\widehat p)=0,\ \forall f=1,\dots,\widehat F.
+$$
+:::
+
+À condição usual (otimização + consistência) soma-se a condição de **lucro zero**: enquanto houver lucro, a entrada desloca a oferta para a direita e derruba o preço; enquanto houver prejuízo, a saída faz o oposto. Com firmas idênticas e custo médio em U, o processo empurra o preço para o **mínimo do custo médio**: a rigor, $\widehat F$ é um inteiro e o preço fica no menor valor $\ge\min AC$ compatível com $\widehat F$ firmas sem lucro de entrada; para $\widehat F$ grande, a **curva de oferta de longo prazo é aproximadamente horizontal** em $p=\min AC$. No longo prazo, portanto, a margem relevante de ajuste não é cada firma produzir mais, e sim *haver mais firmas* — e todo o excedente vai para os consumidores (e para os fatores fixos que geram as diferenças de custo, quando as firmas não são idênticas).
+
+## Monopólio
+
+O que acontece com uma indústria em que somente uma firma opera e a entrada de outras firmas é proibida? Neste caso, a hipótese de que a firma é tomadora de preços **carece de sentido**: a firma está consciente de que, ao expandir a quantidade ofertada do bem, o preço vai variar.
+
+A primeira coisa importante a perceber é que, neste caso, **a curva de oferta não está definida**. Curva de oferta é uma função que associa a cada preço a oferta ótima da firma; o pressuposto na definição é que a firma, ao fazer sua escolha, **não afeta o preço** — o preço é a variável exógena do problema. No monopólio isso não é mais verdade: a escolha da firma afeta o preço.
+
+Ao analisar a escolha ótima da firma, podemos proceder de duas maneiras alternativas: (i) supor que a firma **escolhe o preço**, ciente de que isto afeta a quantidade demandada em equilíbrio; ou (ii) supor que a firma **escolhe a quantidade**, sabendo que isto determina o preço de equilíbrio, dada a curva de demanda pelo produto. O equilíbrio de mercado é o **mesmo**, independentemente de qual hipótese façamos. (Note que isso **não** é verdade para um oligopólio: se as firmas escolhem quantidades — Cournot — ou preços — Bertrand — faz toda a diferença.)
+
+### Receita marginal e elasticidade
+
+Assim como no caso da demanda individual, podemos considerar a **elasticidade-preço** da demanda do bem, agora em valor absoluto:
+$$
+\varepsilon\equiv\left|\frac{\partial x^{d}(p)}{\partial p}\,\frac{p}{x^{d}(p)}\right|,
+$$
+com a taxonomia usual: $\varepsilon>1$ demanda **elástica**, $\varepsilon=1$ **unitária**, $\varepsilon<1$ **inelástica**. A receita como função do preço, $R(p)\equiv x^{d}(p)\,p$, responde a preço como
+$$
+\frac{\partial R(p)}{\partial p}=\frac{\partial x^{d}(p)}{\partial p}\,p+x^{d}(p)=x^{d}(p)\left[1-\varepsilon\right],
+$$
+negativa se e somente se $\varepsilon>1$. Pela demanda inversa $p=p^{d}(x)$, a receita é $R^*(x)\equiv p^{d}(x)\,x$ e a **receita marginal** é
+$$
+\frac{\partial R^{*}(x)}{\partial x}=\frac{\partial p^{d}(x)}{\partial x}\,x+p^{d}(x)
+=p^{d}(x)\left[\frac{\partial p^{d}(x)}{\partial x}\frac{x}{p^{d}(x)}+1\right]
+=p^{d}(x)\left[1-\frac{1}{\varepsilon}\right],
+$$
+positiva se e somente se $\varepsilon>1$. Vender uma unidade a mais tem dois efeitos: ganha-se $p$ na unidade marginal, mas *derruba-se o preço de todas as unidades inframarginais*. Segue de imediato que o monopolista **nunca opera no trecho inelástico** da demanda: ali, reduzir quantidade aumenta a receita *e* reduz o custo.
+
+### O problema do monopolista
+
+Escolhendo quantidade, o monopolista resolve
+$$
+\max_{x\ge 0}\ p^{d}(x)\,x-C(x,\bw),
+$$
+com CPO $R^{*\prime}(x^m)=\partial_x C(x^m,\bw)$, isto é, **receita marginal = custo marginal**. Usando a expressão da receita marginal:
+$$
+\boxed{\ p^{d}(x^m)=\frac{\partial_x C(x^m,\bw)}{1-\dfrac{1}{\varepsilon}}>\partial_x C(x^m,\bw).\ }
+$$
+É a **regra da elasticidade inversa**: o preço é um *markup* sobre o custo marginal, tanto maior quanto menos elástica a demanda. Duas medidas equivalentes:
+$$
+\underbrace{\frac{p-\partial_xC}{p}=\frac{1}{\varepsilon}}_{\text{índice de Lerner}}
+\qquad\Longleftrightarrow\qquad
+\underbrace{\frac{p-\partial_xC}{\partial_xC}=\frac{1}{\varepsilon-1}}_{\text{markup sobre o custo}}.
+$$
+Como $p(x^m)>c'(x^m)$, **o nível de produção é subótimo**: há consumidores dispostos a pagar mais que o custo marginal das unidades entre $x^m$ e $x^*$, e essas transações não acontecem — um peso morto análogo ao do imposto, mas agora a "arrecadação" (a área de markup) é transferida aos lucros do monopolista em vez de ao fisco. O monopólio viola a condição $p=c'$ do Primeiro Teorema: é a primeira *falha de mercado* do curso.
+
+## Laboratório computacional em R
+
+Com demanda e oferta lineares, o equilíbrio, os excedentes e o **peso morto** de um imposto são aritmética direta. Sejam a demanda inversa $p=a-bQ$ e a oferta inversa $p=c+dQ$; um imposto específico $t$ desloca a oferta para $p=c+t+dQ$.
+
+```{r}
+#| label: lab-eqparcial-num
+a <- 10; b <- 0.5; cc <- 1; d <- 0.3; t <- 1.5
+Qe <- (a-cc)/(b+d); Pe <- a - b*Qe                    # equilíbrio sem imposto
+CS <- 0.5*(a-Pe)*Qe; PS <- 0.5*(Pe-cc)*Qe
+Qt <- (a-cc-t)/(b+d); Pd <- a - b*Qt; Ps <- Pd - t    # com imposto
+DWL <- 0.5*t*(Qe-Qt)                                  # peso morto (deadweight loss)
+round(c(Qe=Qe, Pe=Pe, CS=CS, PS=PS, Qt=Qt, Pd=Pd, Ps=Ps, DWL=DWL), 3)
+```
+
+```{r}
+#| label: fig-lab-eqparcial
+#| fig-cap: "Equilíbrio de mercado e a cunha de um imposto específico: a queda de $Q^{*}$ para $Q_t$ (linha tracejada) é a fonte do peso morto."
+#| fig-width: 5
+#| fig-height: 3.4
+Q <- seq(0, 18, length.out = 200)
+df <- data.frame(Q, Demanda = a - b*Q, Oferta = cc + d*Q)
+ggplot(df) +
+  geom_line(aes(Q, Demanda, color = "Demanda")) +
+  geom_line(aes(Q, Oferta,  color = "Oferta")) +
+  annotate("point", x = Qe, y = Pe, size = 2.4) +
+  annotate("segment", x = Qt, xend = Qt, y = 0, yend = Pd, linetype = "dashed", color = cz) +
+  scale_color_manual(values = c(Demanda = az, Oferta = vd)) +
+  coord_cartesian(ylim = c(0, 10)) + labs(x = "Q", y = "p")
+```
+
+O peso morto fechado é $\frac12\frac{bd}{b+d}t^2$ — confira que bate com `DWL` acima; é exatamente o Exercício 1(d).
+
+## Exercícios
+
+1. **Equilíbrio linear completo.** Sejam $x^{d}(p)=a-bp$ e $x^{s}(p)=c+dp$, com $a,b,d>0$ e $a>c\ge0$. (a) Encontre $(x^*,p^*)$. (b) Introduza um imposto específico $\tau$ recolhido pela firma e depois pelo consumidor; verifique a irrelevância da incidência legal. (c) Calcule $dp_s/d\tau$ e confirme a fórmula das elasticidades. (d) Mostre que o peso morto é $\frac{1}{2}\frac{bd}{b+d}\tau^2$ — quadrático em $\tau$.
+
+2. **Agregação quase-linear.** Dois consumidores têm $u_h=x_0+\theta_h\ln x_1$, $h=1,2$. (a) Derive as demandas individuais e a demanda de mercado por $x_1$. (b) Mostre que a demanda de mercado depende de $\theta_1+\theta_2$, mas não da distribuição de renda. (c) Agora troque as preferências por $u_h=x_0^{1/2}x_1^{1/2}$ e mostre que a demanda de mercado passa a depender da distribuição de renda — qual hipótese falhou?
+
+3. **Sonnenschein–Mantel–Debreu.** Explique em que sentido "a agregação destrói a estrutura da demanda". Quais propriedades da demanda individual sobrevivem à agregação (dica: pense em continuidade, homogeneidade e lei de Walras) e quais não?
+
+4. **Estática comparativa.** Numa cidade, a demanda por aluguéis tem $\hat\varepsilon^{d}=0{,}5$ e a oferta de curto prazo é quase fixa, $\varepsilon^{s}=0{,}1$. (a) Um influxo migratório desloca a demanda em $10\%$ ($\varepsilon_\alpha^d\,d\alpha/\alpha=0{,}10$); quanto sobem aluguéis e quantidades? (b) Refaça com $\varepsilon^{s}=2$ (longo prazo, construção responde) e interprete.
+
+5. **Incidência.** "Impostos sobre a folha de pagamento recolhidos pelo empregador protegem o trabalhador." Avalie a afirmação usando a irrelevância da incidência legal e a evidência de que a oferta de trabalho é bem menos elástica que a demanda.
+
+6. **Longo prazo.** Todas as firmas (potenciais e ativas) têm $c(x)=F+\frac{1}{2}x^2$. (a) Encontre a oferta individual e o mínimo do custo médio. (b) Com demanda $x^{d}(p)=A-p$, caracterize $\{\widehat p,\widehat x,\widehat F\}$ ignorando o problema do inteiro. (c) O que acontece com $\widehat F$ e com $\widehat p$ quando $A$ cresce? Interprete a oferta de longo prazo horizontal.
+
+7. **Monopólio.** Um monopolista tem custo marginal constante $c$ e demanda isoelástica $x^{d}(p)=p^{-\varepsilon}$, $\varepsilon>1$. (a) Encontre preço e markup. (b) Mostre que o peso morto relativo ao competitivo cresce quando $\varepsilon\downarrow 1$. (c) Por que o problema do monopolista não tem solução se $\varepsilon\le 1$? Relacione com a receita marginal.

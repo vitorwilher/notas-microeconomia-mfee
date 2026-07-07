@@ -1,0 +1,261 @@
+# A Escolha Individual
+
+Toda a microeconomia parte de uma pergunta simples de enunciar e difícil de modelar: **como descrever a escolha de um indivíduo?** A teoria oferece uma descrição *abstrata* — não pretendemos abrir a cabeça do agente, mas sim supor que existe uma **regra de escolha** $C(\cdot)$ que, a cada conjunto de alternativas $A$, associa o que a pessoa escolhe, $C(A)\in A$. O programa deste capítulo é dar conteúdo a essa regra a partir de **hipóteses sobre o comportamento** e, ao final, mostrar que ela pode ser resumida por uma **função utilidade**.
+
+Há duas portas de entrada, e elas são **equivalentes**:
+
+- **Abordagem das preferências.** Toma os *gostos* — uma relação de preferências $\pref$ — como característica primitiva e estável do indivíduo, impõe **axiomas** sobre $\pref$ e *deriva* a regra de escolha.
+- **Teoria das preferências reveladas.** Toma a própria regra de escolha $C(\cdot)$ como primitiva e impõe sobre ela **restrições de consistência** (o axioma fraco das preferências reveladas), recuperando as preferências a partir do que se observa escolher.
+
+Seguimos a primeira porta neste capítulo e voltaremos à segunda no Capítulo de Tópicos. O destino é o mesmo.
+
+::: {.callout-tip title="Por que axiomatizar?"}
+Axiomatizar a escolha tem dois ganhos. Primeiro, **disciplina**: deixa explícito *exatamente* o que estamos supondo sobre o agente — nada entra "por intuição". Segundo, **poder de teste**: cada axioma gera **restrições observáveis** sobre as demandas (homogeneidade, simetria de Slutsky, negatividade), que podem ser confrontadas com dados. A função utilidade, no fim, é uma **conveniência de cálculo** — o conteúdo econômico está nos axiomas.
+:::
+
+## Os quatro elementos da abordagem das preferências
+
+A abordagem das preferências é montada com quatro peças:
+
+1. **Conjunto de consumo** $X$ — todas as cestas que o agente pode *conceber*;
+2. **Conjunto orçamentário** $\Bset\subset X$ — as cestas que ele pode *pagar*;
+3. **Relação de preferências** $\pref$ — como ele *ordena* as cestas;
+4. **Hipótese comportamental** — a regra de que ele escolhe a *melhor* cesta factível.
+
+Os dois primeiros descrevem o **ambiente**; os dois últimos, o **agente**. Vejamos cada um.
+
+### O conjunto de consumo
+
+O **conjunto de consumo** $X$ representa a totalidade das possibilidades de consumo que o agente pode conceber — restrições físicas e institucionais o definem. Seu elemento típico é a cesta $\bx$. Salvo menção em contrário, supomos:
+
+$$
+\text{(i)}\ \emptyset\neq X\subseteq\Rnpos;\qquad \text{(ii)}\ X\ \text{é fechado e convexo};\qquad \text{(iii)}\ \mathbf{0}\in X.
+$$
+
+No caso usual, $X=\Rnpos$ e $\bx=(x_1,\dots,x_n)$ é um **plano de consumo**, com $x_i\ge 0$ a quantidade do bem $i$. A convexidade e a presença da origem serão importantes para garantir que os problemas de escolha tenham solução bem-comportada.
+
+### O conjunto orçamentário
+
+O **conjunto orçamentário** $\Bset\subset X$ corresponde às alternativas *factíveis* para o agente. O caso central do curso é o **conjunto orçamentário competitivo (walrasiano)**:
+$$
+\Bset\equiv\{\bx\in X\mid \bp\cdot\bx\le y\}=\Big\{\bx\in X\ \Big|\ \textstyle\sum_{i=1}^{n}p_i x_i\le y\Big\},
+$$
+onde $\bp$ é o vetor de **preços**, $\bx$ o de **quantidades** e $y$ a **renda**. Chama-se *competitivo* porque os preços **não dependem** da quantidade que o agente demanda — ele é tomador de preços. Geometricamente, $\Bset$ é o triângulo abaixo da **reta orçamentária** $\bp\cdot\bx=y$, cuja inclinação (no caso de dois bens) é $-p_1/p_2$ e cujos interceptos são $y/p_1$ e $y/p_2$.
+
+::: {.callout-note title="Restrições não-lineares existem — mas fogem do escopo competitivo"}
+Vários problemas econômicos têm conjuntos orçamentários **não-lineares**: economia de escambo (preços de compra $\neq$ de venda, por custos de transação), tarifas em duas partes, racionamento, escolha intertemporal com mercado de capitais imperfeito, *food stamps*. Em todos eles, ou os mercados não são competitivos, ou há custos de transação. Como o curso se restringe a ambientes aproximáveis por um **modelo competitivo**, trabalharemos quase sempre com o $\Bset$ linear acima.
+:::
+
+### Implicações da restrição linear: a demanda marshalliana
+
+Suponha que exista uma regra fixa que associa, a cada conjunto orçamentário $\Bset$, uma cesta escolhida $\bx=C(\Bset)$. Como o $\Bset$ competitivo é **totalmente parametrizado** por $(y,\bp)$, podemos escrever a escolha como função desses parâmetros:
+$$
+x_i=x_i(\bp,y),\qquad i=1,\dots,n,
+$$
+a **função de demanda marshalliana**. A hipótese crucial que usamos aqui é a **não-saciedade local**: o agente nunca escolhe um ponto interior a $\Bset$ — ele sempre gasta toda a renda, ficando *sobre* a reta orçamentária. Disso decorrem três famílias de restrições observáveis, que valem **só por causa da restrição orçamentária**, independentemente de gostos:
+
+**1. Exaustão da renda (*adding-up*).** Como o agente gasta tudo,
+$$
+\sum_k p_k\,x_k(\bp,y)=y.
+$$
+Diferenciando em relação à renda e em relação a um preço $p_i$ (supondo demandas diferenciáveis), obtêm-se a **agregação de Engel** e a **agregação de Cournot**:
+$$
+\sum_k \partial_y x_k(\bp,y)\,p_k = 1,
+\qquad
+\sum_k \partial_i x_k(\bp,y)\,p_k = -x_i.
+$$
+
+**2. Homogeneidade de grau zero.** Para todo escalar $\lambda>0$,
+$$
+x_i(\lambda\bp,\lambda y)=x_i(\bp,y),
+$$
+porque $(\lambda\bp,\lambda y)$ e $(\bp,y)$ definem **o mesmo** conjunto $\Bset$ — só a ilusão monetária distinguiria um do outro. Para demandas diferenciáveis, o teorema de Euler dá
+$$
+\partial_y x_i(\bp,y)\,y+\sum_k \partial_k x_i(\bp,y)\,p_k=0.
+$$
+
+**3. As mesmas, em elasticidades.** Definindo a **elasticidade-renda** $\eta_i\equiv\partial_y x_i\,\tfrac{y}{x_i}$, a **elasticidade-preço** $\varepsilon_{ij}\equiv\partial_j x_i\,\tfrac{p_j}{x_i}$ (própria se $i=j$, cruzada se $i\neq j$) e as **frações de gasto** $w_k\equiv p_k x_k/y$, as três condições viram, respectivamente:
+$$
+\underbrace{\sum_k w_k\,\eta_k = 1}_{\text{Engel}},\qquad
+\underbrace{\sum_k w_k\,\varepsilon^{k}_{i}+w_i = 0}_{\text{Cournot}},\qquad
+\underbrace{\eta_i+\sum_k \varepsilon^{k}_{i}=0}_{\text{homogeneidade}}.
+$$
+Estas são as **únicas** consequências da restrição orçamentária — nada ainda foi suposto sobre os gostos. Tudo o mais virá dos axiomas sobre $\pref$.
+
+## A relação de preferências e seus axiomas
+
+As **preferências** são representadas por uma relação binária $\pref$ definida em $X$: $\bx^1\pref\bx^2$ lê-se "$\bx^1$ é **pelo menos tão boa quanto** $\bx^2$". A partir de $\pref$ definimos a preferência **estrita** e a **indiferença**:
+$$
+\bx^1\prefs\bx^2\iff \big(\bx^1\pref\bx^2\ \text{e}\ \bx^2\not\pref\bx^1\big),
+\qquad
+\bx^1\indif\bx^2\iff \big(\bx^1\pref\bx^2\ \text{e}\ \bx^2\pref\bx^1\big).
+$$
+
+### Os dois axiomas de racionalidade
+
+::: {.callout-important title="Axiomas 1 e 2 — Racionalidade"}
+**Axioma 1 (Completeza).** Para todo par $\bx^1,\bx^2\in X$, vale $\bx^1\pref\bx^2$ ou $\bx^2\pref\bx^1$ (ou ambos). *O agente sempre consegue comparar.*
+
+**Axioma 2 (Transitividade).** Para todo $\bx^1,\bx^2,\bx^3$, se $\bx^1\pref\bx^2$ e $\bx^2\pref\bx^3$, então $\bx^1\pref\bx^3$. *As comparações são coerentes entre si.*
+:::
+
+**Definição.** Uma relação $\pref$ definida em $X$ que satisfaz os Axiomas 1 e 2 é chamada uma **relação de preferência racional**. Completeza e transitividade são o coração da racionalidade: sem completeza não há o que otimizar; sem transitividade, "a melhor cesta" pode nem existir (ciclos $\bx^1\prefs\bx^2\prefs\bx^3\prefs\bx^1$).
+
+Dado qualquer $\bx^0\in X$, os axiomas nos deixam recortar $X$ em conjuntos úteis:
+$$
+\pref(\bx^0)\equiv\{\bx\mid \bx\pref\bx^0\}\ (\text{"tão boas quanto"}),\quad
+\prefs(\bx^0)\ (\text{"melhores"}),\quad
+\indif(\bx^0)\ (\text{a curva de indiferença}),
+$$
+e analogamente $\preceq(\bx^0)$ e $\prec(\bx^0)$. O conjunto $\pref(\bx^0)$ é o **conjunto contorno superior** ("pelo menos tão bom"); sua fronteira é a curva de indiferença que passa por $\bx^0$.
+
+### Os axiomas de regularidade
+
+Os dois primeiros axiomas garantem uma *ordenação*, mas não que ela seja "bem-comportada" o bastante para o cálculo. Acrescentamos:
+
+::: {.callout-important title="Axiomas 3–5 — Regularidade das preferências"}
+**Axioma 3 (Continuidade).** Para todo $\bx\in\Rnpos$, os conjuntos $\pref(\bx)$ e $\preceq(\bx)$ são **fechados** em $\Rnpos$. *Não há "saltos" nos gostos: pequenas mudanças na cesta não invertem abruptamente a preferência.*
+
+**Axioma 4 (Não-saciedade local).** Para todo $\bx^0$ e todo $\varepsilon>0$, existe ao menos um $\bx\in B_\varepsilon(\bx^0)\cap\Rnpos$ com $\bx\prefs\bx^0$. *Sempre dá para melhorar um pouquinho, em qualquer vizinhança.*
+
+**Axioma 4$'$ (Monotonicidade estrita).** Se $\bx^0\ge\bx^1$ então $\bx^0\pref\bx^1$; e se $\bx^0\gg\bx^1$ então $\bx^0\prefs\bx^1$. *Mais de tudo é estritamente melhor (versão forte do Axioma 4).*
+
+**Axioma 5 (Convexidade).** Se $\bx^1\pref\bx^0$, então $t\bx^1+(1-t)\bx^0\pref\bx^0$ para todo $t\in[0,1]$. **Convexidade estrita:** se ainda $\bx^1\neq\bx^0$, a combinação é *estritamente* preferível, $t\bx^1+(1-t)\bx^0\prefs\bx^0$ para $t\in(0,1)$.
+:::
+
+Cada axioma tem um papel econômico preciso, e vale fixá-los:
+
+- **Continuidade** é a hipótese técnica que torna possível a representação por função *contínua* (próxima seção). Geometricamente, garante que as curvas de indiferença sejam "linhas sem buracos".
+- **Não-saciedade local** é o que faz o agente **gastar toda a renda** — é a hipótese que usamos acima para escrever a demanda marshalliana sobre a reta orçamentária. É mais fraca que a monotonicidade (admite "males" locais), mas suficiente para a dualidade.
+- **Monotonicidade** dá às curvas de indiferença **inclinação negativa** e orienta a direção de melhora (nordeste).
+- **Convexidade** é a tradução de "**gosto por variedade / diversificação**": médias são preferíveis a extremos. É ela que garante **conjuntos contorno superior convexos** e, com isso, demandas bem-definidas e a curva de indiferença *encurvada para a origem*. A versão estrita garante **unicidade** da escolha ótima.
+
+::: {.callout-note title="Ferramenta matemática — Conjuntos convexos e quase-concavidade"}
+A convexidade das preferências (Axioma 5) é exatamente a afirmação de que cada conjunto contorno superior $\pref(\bx^0)$ é um **conjunto convexo**. Quando $\pref$ é representada por uma utilidade $u$, isso equivale a $u$ ser uma função **quase-côncava**: $u(t\bx^1+(1-t)\bx^0)\ge\min\{u(\bx^1),u(\bx^0)\}$. Convexidade *estrita* das preferências $\leftrightarrow$ quase-concavidade *estrita* $\leftrightarrow$ escolha ótima *única*. *(Conjuntos convexos, funções côncavas e quase-côncavas estão nos capítulos* Funções de Várias Variáveis *e* Otimização *das Notas de Matemática.)*
+:::
+
+## A hipótese comportamental e a existência de solução
+
+::: {.callout-important title="Hipótese comportamental"}
+O consumidor **racional** escolhe a melhor cesta factível: $\xstar\in\Bset$ tal que $\xstar\pref\bx$ para todo $\bx\in\Bset$.
+:::
+
+Resta uma pergunta de existência: *o problema do consumidor tem solução* quando $\Bset=\{\bx\in\Rnpos:\bp\cdot\bx\le y\}$? **Sim** — e a razão é puramente topológica.
+
+**Existência de solução.** Com $\bp\gg\mathbf 0$ e $y$ finito, $\Bset$ é **compacto** (fechado e limitado). Pela **continuidade** das preferências, o conjunto das cestas piores que uma dada, $\prec(\bx^0)$, é aberto. Suponha, por absurdo, que não exista cesta ótima: então todo $\bx\in\Bset$ está em algum $\prec(\bx')$, isto é, a família $\{\prec(\bx')\}$ **cobre** $\Bset$. Por compacidade, há subcobertura finita $\prec(\bx^1),\dots,\prec(\bx^m)$. Tomando a melhor cesta $\bx^*$ entre as $m$ "âncoras" $\{\bx^i\}$, todos os demais elementos de $\Bset$ seriam piores que $\bx^*\in\Bset$ — contradição com a hipótese de não haver ótimo. Logo, o ótimo existe.
+
+::: {.callout-note title="Ferramenta matemática — Weierstrass e compacidade"}
+O argumento acima é a versão "via cobertura" do **Teorema de Weierstrass**: uma função contínua sobre um conjunto **compacto** atinge máximo. A compacidade de $\Bset$ vem de o conjunto ser fechado (preços e renda fixos) e limitado (preços estritamente positivos). É a mesma garantia de existência usada para a firma e para o equilíbrio. *(Conjuntos compactos e o Teorema de Weierstrass estão no capítulo* Funções de Várias Variáveis *das Notas de Matemática.)*
+:::
+
+## A representação por uma função utilidade
+
+Trabalhar diretamente com a relação $\pref$ é incômodo. O resultado central deste capítulo é que, sob os axiomas, podemos substituí-la por um **número** atribuído a cada cesta.
+
+**Definição.** Uma função $u:\Rnpos\to\R$ **representa** a relação $\pref$ se
+$$
+u(\bx^0)\ge u(\bx^1)\iff \bx^0\pref\bx^1\qquad \forall\,\bx^0,\bx^1\in\Rnpos.
+$$
+
+A representação anda nos **dois sentidos**, e cada direção tem uma força diferente.
+
+### De $u$ para a racionalidade (fácil)
+
+::: {.callout-tip title="Teorema (necessidade)"}
+Se $\pref$ pode ser representada por uma função $u:X\to\R$, então $\pref$ é **racional** (completa e transitiva).
+:::
+
+*Demonstração.* (i) **Completeza.** Para quaisquer $\bx^0,\bx^1$, como $u$ assume valores reais, vale $u(\bx^0)\ge u(\bx^1)$ ou $u(\bx^1)\ge u(\bx^0)$; como $u$ representa $\pref$, isso dá $\bx^0\pref\bx^1$ ou $\bx^1\pref\bx^0$. (ii) **Transitividade.** Se $\bx^0\pref\bx^1$ e $\bx^1\pref\bx^2$, então $u(\bx^0)\ge u(\bx^1)$ e $u(\bx^1)\ge u(\bx^2)$, logo $u(\bx^0)\ge u(\bx^2)$, ou seja $\bx^0\pref\bx^2$. $\qquad\blacksquare$
+
+A completeza e a transitividade das preferências **herdam**, assim, a completeza e a transitividade da ordem $\ge$ dos números reais.
+
+### Da racionalidade para $u$ (o teorema de existência)
+
+A direção difícil — *construir* a função — exige os axiomas de regularidade.
+
+::: {.callout-tip title="Teorema (existência da representação)"}
+Se $\pref$ é **completa, transitiva, contínua e estritamente monotônica**, então existe uma função **contínua** $u:\Rnpos\to\R$ que representa $\pref$.
+:::
+
+*Ideia da demonstração (construção de Debreu).* Defina o vetor diagonal $\boldsymbol\iota\equiv(1,\dots,1)\in\Rnpos$. Para cada cesta $\bx$, atribua o número $u(\bx)$ tal que a cesta $u(\bx)\,\boldsymbol\iota$ — um ponto sobre a diagonal — seja **indiferente** a $\bx$:
+$$
+u(\bx)\,\boldsymbol\iota\ \indif\ \bx.
+$$
+Em palavras: caminhamos sobre a diagonal até encontrar o ponto que o agente acha *tão bom quanto* $\bx$, e usamos a *distância à origem* como utilidade. Há três coisas a verificar:
+
+1. **Existência do número.** Fixe $\bx$ e tome $A\equiv\{\alpha\ge 0:\alpha\boldsymbol\iota\pref\bx\}$ e $B\equiv\{\alpha\ge 0:\alpha\boldsymbol\iota\preceq\bx\}$. A **continuidade** garante que $A$ e $B$ são fechados; a **monotonicidade estrita** garante que são intervalos do tipo $[\underline\alpha,\infty)$ e $[0,\overline\alpha]$; a **completeza** garante que $A\cup B=\Rpos$. Dois fechados que cobrem a reta e são "encaixados" precisam se **interceptar**: existe $\alpha^*$ com $\alpha^*\boldsymbol\iota\indif\bx$.
+
+2. **Unicidade do número.** Se $\alpha^*\boldsymbol\iota\indif\bx$ e $\alpha^{**}\boldsymbol\iota\indif\bx$, a transitividade de $\indif$ dá $\alpha^*\boldsymbol\iota\indif\alpha^{**}\boldsymbol\iota$; pela monotonicidade estrita, $\alpha^*=\alpha^{**}$. A função está **bem-definida**.
+
+3. **Representa as preferências.** Para duas cestas, encadeando definição, transitividade e monotonicidade:
+$$
+\bx^1\pref\bx^2
+\ \underset{\text{def.}}{\iff}\ u(\bx^1)\boldsymbol\iota\indif\bx^1\pref\bx^2\indif u(\bx^2)\boldsymbol\iota
+\ \underset{\text{monot.}}{\iff}\ u(\bx^1)\ge u(\bx^2).
+$$
+
+4. **Continuidade.** Basta mostrar que a pré-imagem de qualquer intervalo aberto $(a,b)$ é aberta. Mas
+$$
+u^{-1}\big((a,b)\big)=\{\bx:a\boldsymbol\iota\prec\bx\}\cap\{\bx:\bx\prec b\boldsymbol\iota\},
+$$
+interseção de dois conjuntos abertos (complementares de fechados, pela continuidade de $\pref$) — logo, aberta. $\qquad\blacksquare$
+
+::: {.callout-note title="Três observações importantes"}
+**(1) Quais axiomas são realmente necessários?** A rigor, só **completeza, transitividade e continuidade** (Axiomas 1–3) são indispensáveis para a *existência* de uma representação contínua (Debreu, 1959, cap. 4); a monotonicidade apenas simplifica a construção acima.
+
+**(2) A utilidade é ordinal.** Se $u$ representa $\pref$, então qualquer **transformação monótona crescente** $f\circ u$ também representa: se $f$ é estritamente crescente,
+$$
+f\big(u(\bx^0)\big)\ge f\big(u(\bx^1)\big)\iff u(\bx^0)\ge u(\bx^1)\iff \bx^0\pref\bx^1.
+$$
+Logo, **existem infinitas** funções utilidade para as mesmas preferências — os *níveis* não têm significado, só a *ordem* importa. (Isto muda no Capítulo de Incerteza, onde a utilidade esperada é **cardinal**.)
+
+**(3) Nem toda representação é contínua.** Provamos que *existe* uma representação contínua, não que *toda* o seja: $v(\cdot)=f(u(\cdot))$ com $f$ monótona porém descontínua ainda representa $\pref$, mas não é contínua.
+:::
+
+## A taxa marginal de substituição
+
+Quando $u$ é diferenciável, a inclinação de uma curva de indiferença tem nome e interpretação. Ao longo de $\{\bx:u(\bx)=\bar u\}$, diferenciando $u(x_1,x_2)=\bar u$:
+$$
+\frac{\partial u}{\partial x_1}\,dx_1+\frac{\partial u}{\partial x_2}\,dx_2=0
+\ \Longrightarrow\
+\boxed{\ \MRS_{12}\equiv-\frac{dx_2}{dx_1}\bigg|_{\bar u}=\frac{\partial u/\partial x_1}{\partial u/\partial x_2}\ }
+$$
+A **taxa marginal de substituição** é quanto do bem 2 o agente está disposto a abrir mão por uma unidade a mais do bem 1, **mantendo-se indiferente**. É a razão das utilidades marginais — e note que, sendo uma *razão*, ela é **invariante** a transformações monótonas de $u$: a $\MRS$ é um objeto **ordinal**, como deve ser. A convexidade das preferências se traduz em $\MRS$ **decrescente** ao longo da curva (curvas convexas para a origem). No próximo capítulo, a condição de otimalidade do consumidor será exatamente $\MRS_{12}=p_1/p_2$ — a tangência entre indiferença e reta orçamentária.
+
+## Laboratório computacional em R
+
+Toda a construção deste capítulo — reta orçamentária, curvas de indiferença e a tangência $\MRS_{12}=p_1/p_2$ — cabe em poucas linhas de R. Fixamos uma Cobb-Douglas $u(x_1,x_2)=x_1^{\alpha}x_2^{1-\alpha}$, desenhamos três curvas de indiferença e a reta orçamentária, e marcamos o ótimo dado pela demanda fechada $x_1^{*}=\alpha y/p_1$, $x_2^{*}=(1-\alpha)y/p_2$.
+
+```{r}
+#| label: fig-lab-escolha
+#| fig-cap: "Mapa de indiferença Cobb-Douglas e reta orçamentária: no ótimo, a curva de indiferença tangencia o orçamento."
+#| fig-width: 5
+#| fig-height: 3.4
+alpha <- 0.5; p1 <- 2; p2 <- 4; y <- 40
+x1s <- alpha*y/p1; x2s <- (1-alpha)*y/p2            # demanda Cobb-Douglas
+ubar <- x1s^alpha * x2s^(1-alpha)
+g <- expand.grid(x1 = seq(0.5, 20, length.out = 400),
+                 u  = c(ubar*0.6, ubar, ubar*1.4))
+g$x2 <- (g$u / g$x1^alpha)^(1/(1-alpha))            # curvas de indiferença
+ggplot(subset(g, x2 <= 12)) +
+  geom_line(aes(x1, x2, group = factor(u)), color = az) +
+  geom_abline(intercept = y/p2, slope = -p1/p2, color = vm, linewidth = 0.9) +
+  annotate("point", x = x1s, y = x2s, size = 2.6) +
+  annotate("text",  x = x1s + 1.4, y = x2s + 0.7, label = "ótimo", size = 3.4) +
+  coord_cartesian(xlim = c(0, 20), ylim = c(0, 12)) +
+  labs(x = expression(x[1]), y = expression(x[2]))
+```
+
+Mudar `p1` reorienta a reta e o ponto de tangência desliza pela mesma família de curvas — é a estática comparativa do próximo capítulo, feita interativamente.
+
+## Exercícios
+
+1. **Restrição orçamentária.** Esboce $\Bset$ para dois bens com $(p_1,p_2,y)=(2,4,40)$. Mostre que dobrar $\bp$ e $y$ não altera $\Bset$ e conclua a homogeneidade de grau zero da demanda.
+
+2. **Agregações.** A partir de $\sum_k p_k x_k(\bp,y)=y$, deduza as agregações de Engel e de Cournot. Mostre que, se todos os bens são normais, nem todos podem ser de luxo ($\eta_k>1$ para todo $k$ é impossível).
+
+3. **Axiomas.** Dê um exemplo de relação **completa mas não transitiva** e explique por que "a melhor cesta" pode não existir. Em seguida, mostre que preferências **lexicográficas** sobre $\R^2$ são completas, transitivas e monotônicas, mas **não contínuas** — e, portanto, não admitem representação por função utilidade contínua.
+
+4. **Quase-concavidade.** Verifique que $u(x_1,x_2)=x_1^{\alpha}x_2^{\beta}$ (Cobb-Douglas, $\alpha,\beta>0$) é quase-côncava e calcule sua $\MRS_{12}$. Confirme que a $\MRS$ não muda se substituirmos $u$ por $\ln u$.
+
+5. **Invariância ordinal.** Sejam $u(\bx)=x_1 x_2$ e $v(\bx)=\ln x_1+\ln x_2$. Mostre que representam as mesmas preferências e que produzem a mesma $\MRS$ e a mesma demanda.

@@ -1,0 +1,292 @@
+# Equilíbrio Geral
+
+No capítulo anterior, estudamos um mercado de cada vez, congelando o resto da economia. Mas os mercados conversam entre si: o preço do etanol afeta o do açúcar (competem pela cana), que afeta a renda dos usineiros, que afeta a demanda por caminhões. Quando levamos em conta os ajustes **em todos os mercados simultaneamente**, estamos estudando o **equilíbrio geral** — o programa de pesquisa iniciado por Walras [@walras1874] e completado por Arrow, Debreu e McKenzie [@arrowDebreu1954; @mckenzie1954; @debreu1959]. A pergunta é a mais ambiciosa do curso: existe um vetor de preços que torna consistentes, *ao mesmo tempo*, os planos de todos os agentes em todos os mercados? E o que esse equilíbrio tem de bom? Para isolar o essencial, começamos com a economia mais enxuta possível: **sem produção**, só troca.
+
+## A economia de trocas
+
+### O ambiente
+
+Dois agentes ($j=1,2$) e dois bens ($i=1,2$). Sem produção, a economia de troca é **completamente caracterizada pelas preferências e pelas dotações iniciais** dos dois agentes: cada agente $j$ possui uma *dotação inicial* de cada bem, $\bar{\bx}^j\equiv(\bar x_1^j,\bar x_2^j)$. Ninguém "ganha renda": a renda de cada um é o **valor de mercado do que ele traz de casa**.
+
+- Uma **alocação** é um vetor $(\bx^1,\bx^2)$, tal que $\bx^j=(x_1^j,x_2^j)$;
+- Os **recursos totais** da economia são a soma das dotações: $\bar{\bx}\equiv\sum_{j=1,2}\bar{\bx}^j$;
+- Como não há produção, uma alocação é **viável** se e só se
+$$
+\sum_{j=1,2}\bx^j\le\sum_{j=1,2}\bar{\bx}^j.
+$$
+
+### A caixa de Edgeworth
+
+Com dois agentes e dois bens, *toda* a economia cabe em uma figura. A **caixa de Edgeworth** tem base $\bar x_1$ e altura $\bar x_2$: cada ponto da caixa é uma alocação viável (com igualdade), lida a partir do canto inferior esquerdo para o agente 1 e do canto superior direito (de cabeça para baixo) para o agente 2. A dotação $\omega$ é um ponto da caixa; as curvas de indiferença dos dois agentes que passam por $\omega$ delimitam a **lente das trocas mutuamente vantajosas**; e o conjunto das alocações em que as curvas de indiferença são *tangentes* — onde os ganhos de troca se esgotam — é a **curva de contrato**.
+
+```{=latex}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+% caixa 6 x 4.5 ; u1 = x y (origem O1), u2 = (6-x)(4.5-y) (origem O2)
+% dotacao w = (4.5,1.5): u1=6.75, u2=4.5 ; lente entre x=2 e x=4.5
+\fill[orange!18] plot[domain=2:4.5,samples=60] (\x,{6.75/\x})
+              -- plot[domain=4.5:2,samples=60] (\x,{4.5-4.5/(6-\x)}) -- cycle;
+\draw[thick] (0,0) rectangle (6,4.5);
+\node[below left] at (0,0) {$O_1$};
+\node[above right] at (6,4.5) {$O_2$};
+\draw[->] (0,-0.45) -- (2.2,-0.45) node[right] {$x_1^{1}$};
+\draw[->] (-0.45,0) -- (-0.45,2.0) node[above] {$x_2^{1}$};
+\draw[->] (6,4.95) -- (3.8,4.95) node[left] {$x_1^{2}$};
+\draw[->] (6.45,4.5) -- (6.45,2.5) node[below] {$x_2^{2}$};
+% curvas de indiferenca por w
+\draw[blue!70!black,thick]  plot[domain=1.6:5.7,samples=80] (\x,{6.75/\x}) node[right] {\small $u_1(\omega)$};
+\draw[green!45!black,thick] plot[domain=0.9:4.85,samples=80] (\x,{4.5-4.5/(6-\x)}) node[below right] {\small $u_2(\omega)$};
+% curva de contrato (diagonal, para CD simetrica)
+\draw[dashed,thick,red!60!black] (0,0) -- (6,4.5) node[pos=0.3,below,sloped] {\small curva de contrato};
+% dotacao e nucleo (trecho da diagonal dentro da lente: x de 3 a 6-sqrt(6))
+\fill (4.5,1.5) circle (1.8pt) node[below right] {$\omega$};
+\draw[line width=2.4pt,red!60!black] (3,2.25) -- (3.551,2.663);
+\node[orange!60!black] at (2.75,2.72) {\small lente};
+\end{tikzpicture}
+\caption{A caixa de Edgeworth. Cada ponto é uma alocação viável; $\omega$ é a dotação. A região sombreada é a lente das trocas que beneficiam os dois agentes; a diagonal tracejada é a curva de contrato (alocações eficientes) e o trecho grosso é o \emph{núcleo}: alocações eficientes que nenhum dos dois rejeitaria em favor de $\omega$.}
+\label{fig:edgeworth}
+\end{figure}
+```
+
+### O problema do agente: renda endógena
+
+Admitamos que o vetor de preços dessa economia é $\bp$. O problema de otimização do agente $j$ é o UMP do Capítulo 2 com uma novidade crucial — a renda é o **valor da dotação**, e portanto depende dos preços:
+$$
+\max_{\bx}\ u^{j}(\bx)\qquad\text{s.a.}\qquad \bp\cdot\bx\le\bp\cdot\bar{\bx}^{j}.
+$$
+Isso define, de um lado, a demanda marshalliana $\bx^{j}\!\left(\bp,\bp\cdot\bar{\bx}^{j}\right)$ e, de outro, a chamada **demanda excedente** (ou demanda líquida)
+$$
+\bz^{j}(\bp)\equiv\bx^{j}\!\left(\bp,\bp\cdot\bar{\bx}^{j}\right)-\bar{\bx}^{j},
+$$
+que registra o que o agente quer *comprar* ($z_i^j>0$) ou *vender* ($z_i^j<0$) de cada bem. Uma mudança de preços agora tem um efeito extra em relação à teoria do consumidor: além dos efeitos substituição e renda usuais, ela **revaloriza a dotação** — quem vende o bem que encareceu fica mais rico.
+
+## O equilíbrio walrasiano
+
+::: {.callout-important title="Definição — equilíbrio de uma economia de trocas"}
+Uma alocação $\{\bx_i^*\}_i$ e um vetor de preços $\bp$ são um **equilíbrio** de uma economia de trocas $\{\pref_i,\bar{\bx}_i\}$ se:
+
+- **Otimização**: para todo $i$, $\bx_i^*$ é máximo para $\pref_i$ dada a restrição $\bp\cdot\bar{\bx}_i\ge\bp\cdot\bx_i$;
+- **Viabilidade**: $\sum_i\bx_i^*\le\sum_i\bar{\bx}_i$.
+:::
+
+É a mesma estrutura de duas partes do capítulo anterior — racionalidade individual + consistência dos planos (*market clearing*) —, mas agora exigida em **todos os mercados de uma vez**. Na caixa de Edgeworth, o equilíbrio é um ponto em que a reta orçamentária passa pela dotação $\omega$ (ambos podem "pagar" sua própria dotação) e **tangencia simultaneamente** as curvas de indiferença dos dois agentes: aos preços de equilíbrio, os planos ótimos dos dois coincidem no mesmo ponto da caixa.
+
+```{=latex}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[scale=1.0,>=Stealth]
+% eq: p=0.75, x* = (3.25, 2.4375); w=(4.5,1.5); reta: y = 4.875 - 0.75x
+\draw[thick] (0,0) rectangle (6,4.5);
+\node[below left] at (0,0) {$O_1$};
+\node[above right] at (6,4.5) {$O_2$};
+\draw[gray!70,thick] (0.5,4.5) -- node[pos=0.1,sloped,above] {\small $-p_1/p_2$} (6,0.375);
+\draw[blue!70!black,thick]  plot[domain=2.35:5.7,samples=80] (\x,{7.921875/\x});
+\node[blue!70!black] at (5.35,1.85) {\small $u_1$};
+\draw[green!45!black,thick] plot[domain=1.35:4.65,samples=80] (\x,{4.5-5.671875/(6-\x)});
+\node[green!45!black] at (4.9,0.6) {\small $u_2$};
+\fill (4.5,1.5) circle (1.8pt) node[below right] {$\omega$};
+\fill (3.25,2.4375) circle (1.8pt) node[above right] {$\bx^{*}$};
+\end{tikzpicture}
+\caption{Equilíbrio walrasiano na caixa de Edgeworth: a reta orçamentária passa pela dotação $\omega$ e as curvas de indiferença dos dois agentes tangenciam-na no mesmo ponto $\bx^{*}$ — os planos individuais são compatíveis.}
+\label{fig:eq-walras}
+\end{figure}
+```
+
+### A demanda excedente agregada
+
+A viabilidade corresponde a $\sum_j(\bx^j-\bar{\bx}^j)\le\mathbf 0$, ou $\sum_j\bz^j(\bp)\le\mathbf 0$. A **demanda excedente agregada** nada mais é do que
+$$
+\bz(\bp)\equiv\sum_{j}\bz^{j}(\bp),
+$$
+e podemos escrever a viabilidade como $\bz(\bp)\le\mathbf 0$: *equilíbrio é um zero (ou melhor, um não-positivo) do sistema de demandas excedentes*. Reduzimos a busca por equilíbrio a estudar as propriedades de uma única função vetorial. Quais são elas?
+
+::: {.callout-important title="Propriedades de $\bz(\bp)$"}
+1. **Continuidade**: $\bz(\bp)$ é contínua em $\bp$;
+2. **Homogeneidade de grau zero**: $\bz(\lambda\bp)=\bz(\bp)$ para todo $\lambda>0$;
+3. **Lei de Walras**: $\bp\cdot\bz(\bp)=0$.
+:::
+
+A continuidade vem do Teorema do Máximo (preferências contínuas e estritamente convexas); a homogeneidade, de os orçamentos individuais não mudarem quando todos os preços escalam — **só os preços relativos importam**, e podemos normalizar (fixar um numerário, ou tomar $\bp$ no simplexo). A terceira propriedade merece derivação.
+
+### A Lei de Walras
+
+A lei de Walras diz que a demanda excedente agregada tem **valor** $0$ para *qualquer* vetor de preços positivos — não apenas no equilíbrio. Note que é o **valor** da demanda agregada (um escalar) que é zero, não a demanda agregada em si (um vetor). Ela decorre de, com preferências estritamente monotônicas, a restrição orçamentária de todos os agentes valer com **igualdade**: para cada $j$,
+$$
+\bp\cdot\bz^{j}(\bp)=\sum_{i=1,2}p_i\left(x_i^{j}\!\left(\bp,\bp\cdot\bar{\bx}^{j}\right)-\bar x_i^{j}\right)=0.
+$$
+Somando em $j$ e trocando a ordem das somas (a ordem é irrelevante),
+$$
+\sum_{i}p_i\underbrace{\left[\sum_{j}\left(x_i^{j}-\bar x_i^{j}\right)\right]}_{z_i(\bp)}=0
+\qquad\Longrightarrow\qquad
+\boxed{\ \bp\cdot\bz(\bp)=0.\ }
+$$
+Com dois mercados, uma consequência importante é que $p_1z_1(\bp)=-p_2z_2(\bp)$: se um mercado está com excesso de demanda ($z_i>0$), o outro está com excesso de oferta ($z_{-i}<0$). Mais geralmente, $p_iz_i(\bp)=-\sum_{j\ne i}p_jz_j(\bp)$; portanto, **se $n-1$ mercados estiverem em equilíbrio, o $n$-ésimo também estará**. Os orçamentos amarram os mercados uns aos outros: não há como "faltar" em um sem "sobrar" em outro. (É por isso que, no equilíbrio parcial, ignorar o mercado do numerário era legítimo.)
+
+## Existência de equilíbrio
+
+Equilíbrio é uma solução do sistema $\bz(\bp^*)\le\mathbf 0$. No capítulo anterior, com um único mercado, o teorema do valor intermediário bastava. Com $n$ mercados interdependentes, não basta seguir uma curva: a prova original [@arrowDebreu1954; @mckenzie1954] faz uso de um **teorema de ponto fixo**. As demonstrações na literatura diferem quanto ao ponto de partida (demandas excedentes, ou preferências, dotações e tecnologias) e quanto ao objeto a que os teoremas de ponto fixo são aplicados (preços somente, pesos individuais, alocações e preços etc.); as dificuldades surgem da necessidade de definir condições, a partir dos **primitivos** da economia, que permitam a aplicação dos teoremas. Seguimos o caminho mais curto, partindo das propriedades de $\bz$.
+
+::: {.callout-important title="Proposição — existência"}
+Suponha que $\bz(\bp)$, definida para todo $\bp\ge\mathbf 0$, $\bp\ne\mathbf 0$, tem as propriedades de (1) continuidade, (2) homogeneidade de grau zero e (3) lei de Walras. Então existe $\bp^*\ge\mathbf 0$, $\bp^*\ne\mathbf 0$, tal que $\bz(\bp^*)\le\mathbf 0$.
+:::
+
+*Demonstração.* Pela homogeneidade, podemos restringir os preços ao **simplexo** $\Delta=\{\bp\ge\mathbf 0:\sum_l p_l=1\}$ — um conjunto convexo e compacto. Para todo $\bp\in\Delta$, definamos
+$$
+\bz^{+}(\bp)=\big(\max\{z_1(\bp),0\},\dots,\max\{z_L(\bp),0\}\big),
+$$
+uma função contínua com imagem em $\Rpos^{L}$ (provar que $\bz(\bp)\le\mathbf 0$ equivale a provar que $\bz^{+}(\bp)\cdot\bz(\bp)=0$). Considere $\alpha:\Delta\to\R$,
+$$
+\alpha(\bp):=\sum_l\big(p_l+z_l^{+}(\bp)\big),
+$$
+contínua e estritamente positiva, e com ela a função
+$$
+f(\bp)=\frac{1}{\alpha(\bp)}\big(\bp+\bz^{+}(\bp)\big),
+$$
+também contínua e com $f(\bp)\in\Delta$ — a leitura econômica: $f$ **encarece os bens em excesso de demanda** e renormaliza. Pelo teorema de Brouwer, existe $\bp^*$ tal que $f(\bp^*)=\bp^*$. Nesse ponto,
+$$
+0=\bp^*\cdot\bz(\bp^*)=\frac{1}{\alpha(\bp^*)}\big(\bp^*\cdot\bz(\bp^*)+\bz^{+}(\bp^*)\cdot\bz(\bp^*)\big)=\frac{1}{\alpha(\bp^*)}\,\bz^{+}(\bp^*)\cdot\bz(\bp^*),
+$$
+em que a primeira igualdade é a lei de Walras, a segunda usa o ponto fixo $f(\bp^*)=\bp^*$ e a última, a lei de Walras novamente. Portanto $\bz^{+}(\bp^*)\cdot\bz(\bp^*)=0$: cada termo dessa soma é $(z_l^+)z_l=\max\{z_l,0\}\,z_l\ge0$, e a soma só é zero se todos forem — logo $\bz(\bp^*)\le\mathbf 0$. $\blacksquare$
+
+::: {.callout-note title="Ferramenta matemática — Teorema do ponto fixo de Brouwer"}
+**Brouwer**: se $X\subset\Rn$ é convexo, compacto e não-vazio e $f:X\to X$ é contínua, então $f$ tem um **ponto fixo**: existe $\bx\in X$ com $f(\bx)=\bx$. Em uma dimensão, Brouwer *é* o teorema do valor intermediário aplicado a $g(x)=f(x)-x$ (contínua, $g(a)\ge0\ge g(b)$) — a versão $n$-dimensional é exatamente a generalização que faltava ao argumento do capítulo anterior. *(Continuidade, compacidade e TVI: capítulo* Limites e Continuidade *das Notas de Matemática; a prova de Brouwer para $n>1$ usa ferramentas de topologia além do escopo do curso.)*
+:::
+
+Duas ressalvas. *Primeira*: como a demonstração começa com hipóteses sobre a demanda excedente, a pergunta primeira é — que hipóteses sobre as **primitivas** (preferências, dotações) geram essa função? Sabemos, por exemplo, que com preferências fortemente monótonas $\bz(\cdot)$ **não está definida** para $\bp\notin\Rnposs$ (a demanda explode quando algum preço vai a zero), e a proposição pede $\bz$ definida em todo o simplexo — tratar esse caso exige argumentos de fronteira mais delicados. *Segunda*: o teorema garante **existência**, não **unicidade** — a função $z_i(\bp)$ pode cruzar o zero várias vezes, e economias perfeitamente regulares podem ter múltiplos equilíbrios (o resultado de Sonnenschein–Mantel–Debreu do capítulo anterior é precisamente a razão: $\bz$ quase não tem estrutura).
+
+## Equilíbrio e eficiência
+
+Existindo o equilíbrio, voltamos ao movimento **avaliar**. Uma alocação $\hat{\bx}$ é dita **eficiente no sentido de Pareto** se não existir uma forma de melhorar uma pessoa sem piorar outra. Formalmente, uma alocação eficiente resolve o **problema de Pareto**:
+$$
+\max\ u^{A}(\bx^{A})\qquad\text{s.a.}\qquad u^{j}(\bx^{j})\ge\bar u^{j},\ \ j=B,C,\dots\qquad\text{e}\qquad \sum_j\bx^{j}\le\bar{\bx},
+$$
+— maximizar a utilidade de um agente mantendo as dos demais em níveis pré-fixados, dentro dos recursos da economia. Variando os níveis $\bar u^j$, traçamos **todas** as alocações eficientes (o número de bens e pessoas não importa). Na caixa de Edgeworth, o conjunto solução é a **curva de contrato** da Figura \ref{fig:edgeworth}.
+
+::: {.callout-note title="Ferramenta matemática — O problema de Pareto como Lagrangeano"}
+Com utilidades diferenciáveis e solução interior, o Lagrangeano do problema de Pareto tem CPO $\partial_iu^A=\lambda_i$ e $\mu^j\,\partial_iu^j=\lambda_i$ (onde $\mu^j$ é o multiplicador da restrição de utilidade e $\lambda_i$ o do recurso $i$). Dividindo a condição do bem 1 pela do bem 2, para cada agente: $\MRS^A_{12}=\MRS^j_{12}=\lambda_1/\lambda_2$ — **as TMgS de todos os agentes se igualam**, e igualam-se à razão dos preços-sombra dos recursos. Eficiência é tangência mútua; o mercado obterá isso fazendo todos tangenciarem a *mesma* reta de preços. *(Multiplicadores e interpretação de preço-sombra: capítulo* Otimização com Restrição *das Notas de Matemática.)*
+:::
+
+### O Primeiro Teorema do Bem-Estar
+
+::: {.callout-important title="Primeiro Teorema do Bem-Estar"}
+Considere uma economia de trocas $\left(u^i,\bar{\bx}^i\right)_{i=1,2}$, em que $u^i$ é **contínua e estritamente crescente** para todo $i$. Então **todo equilíbrio walrasiano é Pareto eficiente**.
+:::
+
+*Demonstração.* Seja $(\bx^*,\bp)$ um equilíbrio e suponha, por contradição, que exista alocação viável $(\hat{\bx}^i)_i$ com $\hat{\bx}^i\pref_i\bx^{*i}$ para todo $i$ e $\hat{\bx}^k\prefs_k\bx^{*k}$ para algum $k$. Como $\bx^{*k}$ é *ótimo* no orçamento de $k$, a cesta estritamente melhor tem de ser inacessível: $\bp\cdot\hat{\bx}^k>\bp\cdot\bar{\bx}^k$. E para os demais agentes, $\hat{\bx}^i\pref_i\bx^{*i}$ exige $\bp\cdot\hat{\bx}^i\ge\bp\cdot\bar{\bx}^i$ — se custasse estritamente menos, a monotonicidade estrita permitiria comprar um pouco mais de tudo, ainda dentro do orçamento, e superar $\bx^{*i}$. Somando sobre os agentes: $\bp\cdot\sum_i\hat{\bx}^i>\bp\cdot\sum_i\bar{\bx}^i$. Mas a viabilidade diz $\sum_i\hat{\bx}^i\le\sum_i\bar{\bx}^i$, que multiplicada por $\bp\ge\mathbf 0$ dá a desigualdade oposta — contradição. $\blacksquare$
+
+Note a economia de hipóteses: nada de convexidade, diferenciabilidade ou interioridade — só monotonicidade estrita (e, implicitamente, a ausência de externalidades: a utilidade de cada um depende só da própria cesta). É a formalização definitiva da "mão invisível": preços que equilibram mercados esgotam os ganhos de troca.
+
+### O Segundo Teorema do Bem-Estar
+
+O Primeiro Teorema diz que o mercado não desperdiça; não diz que o resultado é *justo* — o equilíbrio herda a distribuição implícita nas dotações. O Segundo Teorema responde à pergunta inversa: *qualquer* alocação eficiente pode ser alcançada pelo mercado?
+
+::: {.callout-important title="Segundo Teorema do Bem-Estar"}
+Considere uma economia de trocas $\left(u^i,\bar{\bx}^i\right)_{i=1,2}$, onde $u^i$ é **contínua, estritamente crescente e estritamente côncava** para todo $i$. Então, se $\bx^*$ é uma alocação eficiente, $\bx^*$ é a alocação correspondente ao equilíbrio walrasiano da economia $\left(u^i,\bx^{*i}\right)_{i=1,2}$ — i.e., a economia cuja dotação inicial é $\bar{\bx}\equiv\bx^*$.
+:::
+
+Em palavras: escolhida a alocação eficiente desejada, basta **redistribuir as dotações** (transferências de recursos, *lump-sum*) e deixar o mercado funcionar — os preços de suporte fazem o resto. Duas observações:
+
+1. **A convexidade agora é essencial.** No Primeiro Teorema ela não aparecia; aqui, sem preferências convexas pode não existir reta de preços que *separe* os conjuntos "melhor que $\bx^*$" dos dois agentes — a reta tangente cruza a curva de indiferença não-convexa e o agente, posto diante daqueles preços, escolheria *outro* ponto. (Geometricamente, o teorema é uma aplicação do **teorema do hiperplano separador** a conjuntos convexos disjuntos.)
+2. **Eficiência e distribuição se separam.** O par de teoremas fundamenta a divisão de trabalho clássica da economia pública: o mercado cuida da *eficiência*; a política redistributiva, operando sobre *dotações* (e não sobre preços), cuida da *equidade*. Na prática, transferências verdadeiramente lump-sum são raras — impostos distorcem preços e nos devolvem aos pesos mortos do capítulo anterior.
+
+Na caixa de Edgeworth, a transferência move $\omega$ para $\omega'$ na reta orçamentária que suporta o ponto eficiente desejado $e'$: muda-se o *ponto de partida*, não os preços relativos de equilíbrio.
+
+## A economia com produção
+
+O aparato se estende a economias com firmas. O **ambiente com produção** tem:
+
+- **Firmas**, indexadas por $f=1,\dots,m$, caracterizadas por uma tecnologia representada por $\mathbb Y^{f}$ (o *conjunto de produção*: vetores $\by\in\Rn$ com insumos como entradas negativas e produtos como positivas). Firmas são tomadoras de preços e maximizadoras de lucro;
+- **Consumidores**, indexados por $h=1,\dots,H$, caracterizados por um conjunto de consumo $\mathbb X^h$, preferências racionais e contínuas $\pref_h$ (representáveis por $u^h$), dotações iniciais $\bar{\bx}^h\in\Rnpos$ e **participações acionárias** nas firmas $\boldsymbol\theta^h=(\theta^h_1,\dots,\theta^h_m)\in[0,1]^m$, com $\sum_h\theta_f^h=1$ para todo $f$ — os lucros pertencem, em última instância, às pessoas;
+- **Ambiente de transações**: economia competitiva — agentes tomam preços como dados; domicílios e firmas agem de forma independente e somente se relacionam via sistema de preços; inexistem externalidades e bens públicos.
+
+Uma **alocação** é uma lista $\left(\{\bx^h\}_{h=1}^H,\{\by^f\}_{f=1}^m\right)$; ela é **factível** se
+$$
+\sum_h\bx^{h}\le\sum_h\bar{\bx}^{h}+\sum_f\by^{f}.
+$$
+
+**O problema da firma.** O lucro da firma $f$ é
+$$
+\pi^{f}(\bp)=\max_{\by\in\mathbb Y^{f}}\ \bp\cdot\by,
+$$
+cuja solução é a função oferta $\by^{f}(\bp)$ (naturalmente, $\pi^f(\bp)=\bp\cdot\by^f(\bp)$). Note a elegância da convenção de sinais: *um único produto interno* $\bp\cdot\by$ é receita menos custo.
+
+**O problema do consumidor.** As escolhas ótimas resolvem
+$$
+\max_{\bx}\ u^{h}(\bx)\qquad\text{s.a.}\qquad \bp\cdot\bx\le\bp\cdot\bar{\bx}^{h}+\boldsymbol\theta^{h}\cdot\boldsymbol\pi(\bp),
+$$
+onde $\boldsymbol\pi(\bp)$ tem por entradas os lucros das firmas, $\pi^f(\bp)$. A renda individual $I^h=\bp\cdot\bar{\bx}^h+\boldsymbol\theta^h\cdot\boldsymbol\pi(\bp)$ é — como $\bar{\bx}^h$ e $\boldsymbol\theta^h$ são primitivos — uma função **de $\bp$ somente**; podemos então definir a demanda individual $\bx^h(\bp)\equiv\tilde{\bx}^h\!\left(\bp,\bp\cdot\bar{\bx}^h+\boldsymbol\theta^h\cdot\boldsymbol\pi(\bp)\right)$ e repetir toda a análise da economia de trocas.
+
+::: {.callout-important title="Definição — equilíbrio competitivo com produção"}
+Dada uma economia de propriedade privada especificada por meio de
+$\left(\{\mathbb X^h,\pref_h,\bar{\bx}^h\}_{h=1}^H,\{\mathbb Y^f\}_{f=1}^m,\{\theta^h_1,\dots,\theta^h_m\}_{h=1}^H\right)$,
+uma lista $\left(\hat{\bp},\{\hat{\bx}^h\}_{h=1}^H,\{\hat{\by}^f\}_{f=1}^m\right)$ é um **equilíbrio competitivo** se:
+
+1. $\hat{\bx}^h\in\mathbb X^h$ para todo $h$;
+2. $\hat{\by}^f\in\mathbb Y^f$ para todo $f$;
+3. $\sum_i\hat p_i\hat x_i^h\le\sum_i\hat p_i\bar x_i^h+\sum_i\sum_f\theta_f^h\hat p_i\hat y_i^f$ para todo $h$ (orçamentos respeitados);
+4. para todo $h$, $\hat{\bx}^h\pref_h\bx^h$ para todo $\bx^h\in\mathbb X^h$ tal que $\bp\cdot\bx\le\bp\cdot\bar{\bx}^h+\boldsymbol\theta^h\cdot\boldsymbol\pi(\bp)$ (consumidores otimizam);
+5. para todo $f$, $\hat{\bp}\cdot\hat{\by}^f\ge\hat{\bp}\cdot\by$ para todo $\by\in\mathbb Y^f$ (firmas otimizam); e
+6. $\widehat{X}\le\widehat{Y}+\bar X$, onde $\widehat X=\sum_h\hat{\bx}^h$, $\widehat Y=\sum_f\hat{\by}^f$ e $\bar X=\sum_h\bar{\bx}^h$ (viabilidade).
+:::
+
+A estrutura é sempre a mesma — otimização de todos + consistência —, agora com uma camada extra de coerência contábil: os lucros que entram nos orçamentos via $\boldsymbol\theta^h$ são os *mesmos* gerados pelas escolhas ótimas das firmas. Sob hipóteses análogas às da economia de trocas (e conjuntos de produção convexos), valem versões com produção da existência e dos dois teoremas do bem-estar; o caso quase-linear do capítulo anterior — onde as condições de equilíbrio reproduziam as de Pareto com $\lambda=p$ — é o exemplo mais simples dessa família. As propriedades de $\mathbb Y^f$, da função lucro e da oferta são o assunto do próximo capítulo.
+
+## Laboratório computacional em R
+
+Numa economia de trocas $2\times2$ com preferências Cobb-Douglas, o **equilíbrio walrasiano** é a raiz da função de excesso de demanda — uma linha de `uniroot`. Tomamos o bem 2 como numerário ($p_2=1$) e resolvemos $z_1(p)=0$.
+
+```{r}
+#| label: lab-eqgeral-preco
+aA <- 0.6; aB <- 0.3; eA <- c(1.0, 0.2); eB <- c(0.2, 1.0); tot <- eA + eB
+x1A <- function(p) aA*(p*eA[1] + eA[2])/p            # demanda de A pelo bem 1
+x1B <- function(p) aB*(p*eB[1] + eB[2])/p
+z1  <- function(p) x1A(p) + x1B(p) - tot[1]          # excesso de demanda do bem 1
+peq <- uniroot(z1, c(0.01, 100))$root
+mA  <- peq*eA[1] + eA[2]; xA <- c(aA*mA/peq, (1-aA)*mA)
+round(c(preco_relativo = peq, xA1 = xA[1], xA2 = xA[2],
+        xB1 = tot[1]-xA[1], xB2 = tot[2]-xA[2]), 4)
+```
+
+A caixa de Edgeworth exibe dotação, equilíbrio, a reta de preços e as duas curvas de indiferença — tangentes no equilíbrio (Primeiro Teorema do Bem-Estar em ação):
+
+```{r}
+#| label: fig-lab-eqgeral
+#| fig-cap: "Caixa de Edgeworth: no equilíbrio walrasiano as indiferenças de A (azul) e B (verde) tangenciam a reta de preços que passa pela dotação."
+#| fig-width: 4.6
+#| fig-height: 4.4
+uA <- xA[1]^aA*xA[2]^(1-aA); xB <- tot - xA; uB <- xB[1]^aB*xB[2]^(1-aB)
+x1 <- seq(0.02, tot[1]-0.02, length.out = 300)
+icA <- data.frame(x1, x2 = (uA/x1^aA)^(1/(1-aA)))                       # indiferença de A
+icB <- data.frame(x1, x2 = tot[2] - (uB/(tot[1]-x1)^aB)^(1/(1-aB)))     # indiferença de B
+bl  <- data.frame(x1, x2 = eA[2] - peq*(x1 - eA[1]))                    # reta de preços
+ggplot() +
+  annotate("rect", xmin = 0, xmax = tot[1], ymin = 0, ymax = tot[2], fill = NA, color = "grey60") +
+  geom_line(data = subset(icA, x2 >= 0 & x2 <= tot[2]), aes(x1, x2), color = az) +
+  geom_line(data = subset(icB, x2 >= 0 & x2 <= tot[2]), aes(x1, x2), color = vd) +
+  geom_line(data = subset(bl,  x2 >= 0 & x2 <= tot[2]), aes(x1, x2), color = cz, linetype = "dashed") +
+  annotate("point", x = eA[1], y = eA[2], shape = 1, size = 2.6) +
+  annotate("point", x = xA[1], y = xA[2], size = 2.6) +
+  annotate("text", x = eA[1], y = eA[2]-0.08, label = "dotação", size = 3) +
+  annotate("text", x = xA[1]-0.02, y = xA[2]+0.09, label = "equilíbrio", size = 3) +
+  coord_fixed(xlim = c(0, tot[1]), ylim = c(0, tot[2])) +
+  labs(x = expression(x[1]), y = expression(x[2]))
+```
+
+O Exercício 1 é a mesma máquina com outros números ($u=x_1x_2$, $p^*=3/4$): troque `aA`, `aB` e as dotações e reexecute.
+
+## Exercícios
+
+1. **Cobb-Douglas na caixa.** Dois agentes com $u^j(x_1,x_2)=x_1x_2$, dotações $\bar{\bx}^1=(4{,}5;\,1{,}5)$ e $\bar{\bx}^2=(1{,}5;\,3)$. (a) Encontre as demandas de cada agente como função de $p=p_1/p_2$. (b) Resolva o *market clearing* do bem 1 e mostre que $p^*=3/4$; calcule a alocação de equilíbrio. (c) Verifique que o mercado do bem 2 equilibra automaticamente (lei de Walras). (d) Encontre a curva de contrato e verifique que a alocação de equilíbrio está sobre ela.
+
+2. **Lei de Walras.** Prove que, com preferências estritamente monotônicas, $\bp\cdot\bz(\bp)=0$ para todo $\bp\gg\mathbf 0$. Onde exatamente a monotonicidade é usada? Exiba uma economia (preferências saciáveis) em que a lei de Walras falha.
+
+3. **Normalização.** Explique por que a homogeneidade de grau zero de $\bz$ permite (a) fixar $p_1=1$ (numerário) ou (b) restringir $\bp$ ao simplexo. Quantas equações *independentes* tem o sistema $\bz(\bp)=\mathbf 0$ com $n$ bens? Quantas incógnitas efetivas?
+
+4. **Existência e fronteira.** Na prova de existência, a função $f(\bp)=(\bp+\bz^+(\bp))/\alpha(\bp)$ "encarece o que falta". (a) Verifique que $f(\Delta)\subseteq\Delta$ e que $f$ é contínua se $\bz$ o é. (b) Explique por que preferências fortemente monótonas criam um problema na *fronteira* do simplexo e como isso é tratado (informalmente).
+
+5. **Primeiro Teorema.** Onde a prova do Primeiro Teorema usa que os preços são não-negativos? E onde usaria a *ausência de externalidades*? Construa um exemplo de externalidade de consumo em que o equilíbrio walrasiano não é Pareto eficiente.
+
+6. **Segundo Teorema.** Desenhe uma caixa de Edgeworth em que o agente 1 tem preferências não-convexas e exiba uma alocação eficiente que **não** pode ser suportada como equilíbrio. Qual passo da separação falha?
+
+7. **Robinson Crusoe.** Um consumidor-firma: Robinson tem $u(c,\ell)=c^{1/2}\ell^{1/2}$ ($c$ consumo, $\ell$ lazer), dotação de tempo $T=1$ e firma com tecnologia $y=f(n)=n^{1/2}$ (trabalho $n=1-\ell$), da qual detém 100\% das ações. (a) Monte o problema da firma e do consumidor com preços $(p,w)$ e a definição de equilíbrio. (b) Resolva. (c) Verifique que a alocação coincide com a do planejador que maximiza $u$ sujeito à tecnologia — os dois teoremas em ação.

@@ -1,0 +1,82 @@
+# Introdução
+
+Microeconomia é o estudo das **decisões individuais** — de consumidores e de firmas — e de como essas decisões, postas em contato umas com as outras nos mercados, produzem um resultado coletivo: preços, quantidades trocadas, alocação de recursos. O curso adota integralmente o método que organiza a teoria econômica moderna, o **individualismo metodológico**: toda explicação de um fenômeno agregado parte da compreensão das motivações individuais, impõe **consistência recíproca** entre essas motivações por meio do conceito de **equilíbrio**, e retorna ao indivíduo para avaliar o impacto das interações sociais [@jehle2011; @varian2015].
+
+O objetivo destas notas é **organizar o curso em torno desse método**, mostrando, a cada passo, três coisas: (i) a **motivação econômica** — que pergunta o modelo responde; (ii) a **estrutura axiomática e a derivação matemática** — quais hipóteses (axiomas) impomos sobre o comportamento e que teoremas delas decorrem; e (iii) a **estática comparativa** — o que acontece com a escolha de equilíbrio quando um preço, a renda ou um parâmetro muda, lido sempre em diagramas e em equações.
+
+A referência central é @jehle2011, complementada por @varian2015 (e, para resultados clássicos, por @masColell1995, @debreu1959 e @starr2009). Ao longo do texto indicamos as fontes originais — @samuelson1938 sobre preferências reveladas, @slutsky1915 sobre a decomposição do efeito-preço, @roy1947 sobre a identidade que leva seu nome, @vonNeumann1944 sobre utilidade esperada e @arrowDebreu1954 sobre a existência de equilíbrio geral.
+
+## O programa do curso: três perguntas, uma arquitetura
+
+A teoria microeconômica competitiva é construída em **três movimentos**, e o curso inteiro é a repetição deste mesmo esqueleto em ambientes cada vez mais ricos. Vale a pena enxergar a arquitetura antes de entrar nos detalhes.
+
+1. **O indivíduo otimiza.** Dado um ambiente (preços, renda, tecnologia), cada agente escolhe a **melhor** alternativa factível. Para o consumidor, isso é maximizar uma relação de preferências sujeita à restrição orçamentária; para a firma, maximizar lucro (ou minimizar custo) sujeita à restrição tecnológica. Deste primeiro movimento saem as **funções de demanda** e de **oferta** individuais.
+
+2. **Os planos são tornados compatíveis: equilíbrio.** As escolhas individuais são feitas isoladamente, mas não podem ser todas realizadas simultaneamente se forem incompatíveis. O conceito de **equilíbrio** — competitivo, neste curso — é a exigência de que os preços se ajustem até que a soma das decisões individuais "feche": a oferta agregada iguala a demanda agregada em cada mercado.
+
+3. **Avalia-se o resultado: bem-estar.** De volta ao indivíduo, perguntamos se a alocação de equilíbrio é **eficiente** (no sentido de Pareto) e como compará-la com alternativas. É aqui que entram os **Teoremas do Bem-Estar**, que ligam o equilíbrio competitivo à eficiência.
+
+::: {.callout-tip title="A mesma estrutura, ambientes crescentes"}
+Cada módulo do curso reaplica os três movimentos — **otimizar → equilibrar → avaliar** — a um ambiente mais geral. Começamos com a escolha individual sob certeza (consumidor e firma); juntamos um único mercado (**equilíbrio parcial**); juntamos todos os mercados ao mesmo tempo (**equilíbrio geral**); e, por fim, trocamos a certeza pelo risco (**escolha sob incerteza** e **finanças**). A complexidade nunca cresce por capricho: cada camada relaxa uma hipótese da anterior e, com isso, **compra um fenômeno novo** (interdependência de mercados, eficiência da concorrência, atitude perante o risco).
+:::
+
+## O mapa das aulas
+
+Estas notas seguem a **ordem dos slides da disciplina** — a sequência em que o professor trabalha os temas, indicada pela numeração dos arquivos em `Aulas/`. A tabela abaixo é o mapa. Essa ordem é coerente com a **cadeia de dependência do próprio Varian** (orçamento → preferências → utilidade → escolha → demanda) e com a rota, que ele registra como comum, de apresentar o **equilíbrio logo após a teoria do consumidor**: por isso o equilíbrio (parcial e geral) aparece antes mesmo da teoria da firma.
+
+| # | Capítulo destas notas | Pergunta central | Varian 9ª / Jehle-Reny 3ª |
+|---|---|---|---|
+| 1 | A Escolha Individual | Como representar gostos por preferências e por uma função utilidade | V 2,3,4 / JR 1.1–1.2 |
+| 2 | O Problema do Consumidor | Da utilidade às demandas: dualidade, Slutsky, bem-estar | V 5,6,8 / JR 1.3–1.5 |
+| 3 | Equilíbrio Parcial | Como um único mercado se equilibra; excedente e eficiência | V 1,24,25 / JR 4 |
+| 4 | Equilíbrio Geral | Todos os mercados de uma vez; os Teoremas do Bem-Estar | V 15,16,30,32 / JR 5.1–5.3 |
+| 5 | A Teoria da Firma | Tecnologia, custo e oferta a partir da maximização de lucro | V 19,21,22,23 / JR 3 |
+| 6 | A Escolha sob Incerteza (e Finanças) | Utilidade esperada, aversão ao risco; ativos e prêmio de risco | V 12,13 / JR 2.4, 5.4 |
+| 7 | Produção | A tecnologia em detalhe; dualidade custo–produção | JR 5.3.1 |
+| 8 | Tópicos em Teoria da Escolha | Preferências reveladas, agregação, número-índice | V 7,9,14 |
+
+::: {.callout-important title="Cobertura desta versão"}
+Estas notas são compiladas **ao longo do curso**, capítulo a capítulo, na ordem da numeração de `Aulas/`. Cada capítulo é acrescentado ao `index.qmd` quando a aula correspondente é escrita. O arquivo `CLAUDE.md` mantém o registro de quais capítulos já estão escritos e quais ainda são pendentes.
+:::
+
+## O kit matemático que usaremos o tempo todo
+
+A microeconomia é, em larga medida, **otimização aplicada a problemas econômicos** — e não fórmulas que caem do céu. Três blocos de ferramentas reaparecem em quase todas as derivações. Convém saber **por que** os usamos antes de vê-los em ação.
+
+::: {.callout-important title="Estas notas conversam com as Notas de Matemática"}
+Todo conceito matemático que usamos aqui é desenvolvido com rigor nas **Notas de Aula de Matemática para o Mestrado e Doutorado em Economia** (EPGE/FGV, Profa. Silvia Matos), que ficam **um nível acima**, em `../1. Matemática/Notas de Aula/`. Sempre que aplicarmos uma ferramenta, abriremos uma caixa **"Ferramenta matemática"** que (i) nomeia o conceito, (ii) recorda a fórmula central e (iii) indica o capítulo correspondente das Notas de Matemática. Os mapeamentos principais são: maximização do consumidor e da firma $\to$ *Otimização com Restrição (Lagrangeano, KKT)*; condições de 2ª ordem e concavidade $\to$ *Otimização (Hessiana)* e *Álgebra Linear (formas quadráticas)*; estática comparativa $\to$ *Funções de Várias Variáveis (teorema da função implícita)*; dualidade $\to$ *Funções côncavas/convexas e o teorema do envelope*.
+:::
+
+### Otimização com restrição: o Lagrangeano
+
+Quase todo problema do curso tem a forma "**maximizar um objetivo sujeito a uma restrição**": o consumidor maximiza utilidade sujeito ao orçamento; a firma minimiza custo sujeito a atingir um nível de produto. A ferramenta canônica é o **multiplicador de Lagrange**. Para
+$$
+\max_{\bx}\ \Mu(\bx)\quad\text{s.a.}\quad \bp\cdot\bx = y,
+$$
+formamos $\mathcal{L}=\Mu(\bx)+\lambda\,(y-\bp\cdot\bx)$ e impomos $\partial\mathcal{L}/\partial x_i=0$. As condições de primeira ordem dão a regra que reaparecerá dezenas de vezes:
+$$
+\boxed{\ \frac{\partial \Mu/\partial x_i}{\partial \Mu/\partial x_j}=\frac{p_i}{p_j}\ }
+$$
+isto é, no ótimo a **taxa marginal de substituição** iguala a **razão de preços**. O multiplicador $\lambda$ não é um artifício de cálculo: ele é a **utilidade marginal da renda**, e é essa leitura econômica que torna a dualidade do próximo capítulo transparente. *(Lagrangeano, condições de Kuhn-Tucker e a interpretação do multiplicador estão no capítulo* Otimização com Restrição *das Notas de Matemática.)*
+
+### O teorema do envelope: por que funções-valor são fáceis de derivar
+
+Quando guardamos o **valor ótimo** de um problema como função dos parâmetros — a utilidade indireta $\vfun(\bp,y)$, a função custo $c(\bw,q)$ — queremos saber como esse valor reage a um parâmetro. O **teorema do envelope** diz que, ao derivar a função-valor, podemos **ignorar a reação da escolha ótima** e derivar apenas em relação à aparição direta do parâmetro:
+$$
+\frac{d}{d\alpha}\,\Mu\big(\bx^{*}(\alpha),\alpha\big)=\frac{\partial \mathcal{L}}{\partial \alpha}\bigg|_{\bx^{*}}.
+$$
+É esse teorema que produz, quase de graça, a **identidade de Roy** e o **lema de Shephard** — os dois resultados que conectam funções-valor a funções de demanda. *(O teorema do envelope é tratado no capítulo* Otimização *das Notas de Matemática.)*
+
+### Convexidade, concavidade e o sinal das segundas ordens
+
+A maior parte dos nossos resultados qualitativos — demanda que se inclina para baixo, custo que cresce de forma convexa, unicidade da escolha — depende de **hipóteses de curvatura**: preferências **convexas**, funções utilidade **quase-côncavas**, conjuntos de produção **convexos**. Essas hipóteses garantem que as condições de primeira ordem sejam **suficientes** (e não só necessárias) e que o ótimo seja **único**. Em termos operacionais, isso se lê no sinal da **Hessiana orlada** e nas **formas quadráticas** associadas. *(Concavidade, quase-concavidade e o critério da Hessiana estão nos capítulos* Otimização *e* Álgebra Linear *das Notas de Matemática.)*
+
+::: {.callout-note title="Convenção de notação (a mesma dos slides e dos livros)"}
+Vetores em **negrito**: $\bx=(x_1,\dots,x_n)\in\Rnpos$ é uma **cesta de consumo**, $\bp$ o vetor de **preços**, $\bw$ o vetor de **preços de fatores**. A renda é $y$ (em alguns trechos $m$). A relação de preferências é $\pref$ (fraca), $\prefs$ (estrita) e $\indif$ (indiferença). Demandas **marshallianas** (não-compensadas) aparecem como $x_i(\bp,y)$; demandas **hicksianas** (compensadas) como $x_i^{h}(\bp,u)$. As funções-valor são $\vfun(\bp,y)$ (utilidade indireta) e $\efun(\bp,u)$ (despesa). A taxa marginal de substituição é a $\MRS$.
+:::
+
+## Como usar estas notas
+
+Cada capítulo abre com a **motivação econômica**, enuncia os **axiomas/hipóteses** com precisão, desenvolve as **derivações passo a passo** (com os truques matemáticos explicitados nas caixas "Ferramenta matemática"), faz a **estática comparativa** em diagramas e fecha com uma seção **"Laboratório computacional em R"** e com **exercícios** — muitos adaptados das listas e provas da disciplina. O fio condutor é sempre o mesmo: **otimizar, equilibrar, avaliar**.
+
+Os **laboratórios em R** cumprem dois papéis. Onde há um diagrama (curva de indiferença, caixa de Edgeworth, curvas de custo), o código *gera* a figura a partir dos parâmetros — mude um preço e reexecute para ver a estática comparativa acontecer. Onde há um teorema (simetria de Slutsky, identidade de Roy, lema de Shephard), o código o *verifica* numericamente: a teoria vira um teste que ou passa ou acusa erro na conta. Todo o código é R base + `ggplot2` e roda junto com a compilação destas notas — não é ilustração decorativa, é a mesma matemática executada.

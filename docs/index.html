@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notas de Aula de Microeconomia — MFEE/FGV-EPGE</title>
+<meta name="description" content="Notas de Aula de Microeconomia para o Mestrado e Doutorado em Economia (MFEE/FGV-EPGE), Prof. Carlos Eugênio. Notas por Vítor Wilher, com laboratórios em R.">
+<style>
+  :root{
+    --bg:#f7f6f3; --panel:#ffffff; --ink:#1c1b19; --muted:#5f5b54;
+    --line:#e4e0d8; --accent:#1f4e79; --accent-2:#2e7d32; --shadow:0 1px 2px rgba(0,0,0,.05),0 8px 24px rgba(0,0,0,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#14140f; --panel:#1d1d18; --ink:#ece9e2; --muted:#a49f95;
+      --line:#302f28; --accent:#7cb0e0; --accent-2:#7ac47f; --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 30px rgba(0,0,0,.5); }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;font-size:17px}
+  .wrap{max-width:960px;margin:0 auto;padding:0 20px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  header{padding:56px 0 20px;text-align:center;border-bottom:1px solid var(--line)}
+  header img{width:88px;height:auto;opacity:.95;margin-bottom:18px}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:2.05rem;line-height:1.2;margin:.2em 0 .1em}
+  .sub{color:var(--muted);font-size:1.02rem;margin:.2em 0}
+  .sub strong{color:var(--ink);font-weight:600}
+  .lead{max-width:680px;margin:22px auto 0;color:var(--muted)}
+  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:28px 0 40px}
+  .btn{display:inline-block;padding:12px 22px;border-radius:10px;font-weight:600;font-size:1rem;
+    border:1px solid var(--line);background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+  .btn.primary{background:var(--accent);color:#fff;border-color:transparent}
+  .btn.primary:hover{text-decoration:none;filter:brightness(1.06)}
+  .btn:hover{text-decoration:none}
+  section{padding:40px 0}
+  h2{font-family:Georgia,"Times New Roman",serif;font-size:1.5rem;margin:0 0 6px}
+  .muted{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:22px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}
+  .card .n{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:700}
+  .card h3{margin:.25em 0 .3em;font-size:1.06rem;font-family:Georgia,serif;font-weight:600}
+  .card p{margin:0;font-size:.92rem;color:var(--muted)}
+  .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:18px}
+  .feat div{border-left:3px solid var(--accent-2);padding-left:14px}
+  .feat h4{margin:0 0 4px;font-size:1rem}
+  .feat p{margin:0;font-size:.92rem;color:var(--muted)}
+  .viewer{margin-top:22px;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);background:var(--panel)}
+  .viewer object,.viewer iframe{display:block;width:100%;height:78vh;border:0}
+  .viewer .fallback{padding:22px;text-align:center;color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:34px 0 60px;color:var(--muted);font-size:.9rem}
+  footer .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  code{background:var(--line);padding:1px 6px;border-radius:5px;font-size:.86em}
+  @media (max-width:560px){ header{padding:40px 0 16px} h1{font-size:1.7rem} .viewer object,.viewer iframe{height:70vh} }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <img src="epge.png" alt="EPGE/FGV">
+    <h1>Notas de Aula de Microeconomia</h1>
+    <p class="sub">Mestrado e Doutorado em Economia — <strong>MFEE / FGV-EPGE</strong></p>
+    <p class="sub">Professor <strong>Carlos Eugênio Ellery Lustosa da Costa</strong> · notas por <strong>Vítor Wilher</strong></p>
+    <p class="lead">Notas de aula construídas sobre a disciplina de Microeconomia da EPGE, seguindo o fio condutor
+      <em>otimizar → equilibrar → avaliar</em>. Cada capítulo apresenta a teoria como <strong>otimização aplicada</strong>,
+      com derivações passo a passo, diagramas em TikZ e um <strong>laboratório computacional em R</strong>.</p>
+    <div class="cta">
+      <a class="btn primary" href="apostila.pdf">Ler a apostila (PDF)</a>
+      <a class="btn" href="apostila.pdf" download="Notas_Microeconomia_MFEE.pdf">Baixar PDF</a>
+    </div>
+  </div>
+</header>
+
+<section class="wrap">
+  <h2>Conteúdo</h2>
+  <p class="muted">Nove capítulos, na ordem em que a teoria se constrói, mais os gabaritos das listas.</p>
+  <div class="grid">
+    <div class="card"><div class="n">Cap. 1</div><h3>A Escolha Individual</h3><p>Preferências, axiomas, utilidade e a taxa marginal de substituição.</p></div>
+    <div class="card"><div class="n">Cap. 2</div><h3>O Problema do Consumidor</h3><p>UMP e EMP, dualidade, demanda hicksiana e a equação de Slutsky.</p></div>
+    <div class="card"><div class="n">Cap. 3</div><h3>Equilíbrio Parcial</h3><p>Oferta, demanda, excedentes, impostos e peso morto.</p></div>
+    <div class="card"><div class="n">Cap. 4</div><h3>Equilíbrio Geral</h3><p>Economia de trocas, caixa de Edgeworth e os teoremas do bem-estar.</p></div>
+    <div class="card"><div class="n">Cap. 5</div><h3>A Teoria da Firma</h3><p>Custos, oferta competitiva e maximização de lucro.</p></div>
+    <div class="card"><div class="n">Cap. 6</div><h3>Escolha sob Incerteza e Finanças</h3><p>Utilidade esperada, aversão a risco e Arrow-Pratt.</p></div>
+    <div class="card"><div class="n">Cap. 7</div><h3>Produção</h3><p>Tecnologia, isoquantas, TMST e retornos de escala.</p></div>
+    <div class="card"><div class="n">Cap. 8</div><h3>Tópicos em Teoria da Escolha</h3><p>Preferência revelada, bens compostos e separabilidade.</p></div>
+    <div class="card"><div class="n">Cap. 9</div><h3>Gabaritos das Listas 1 e 2</h3><p>Soluções comentadas, com verificação numérica em R.</p></div>
+  </div>
+
+  <div class="feat">
+    <div><h4>Otimização aplicada</h4><p>Cada resultado econômico é apresentado como um problema de otimização, com a ferramenta matemática nomeada.</p></div>
+    <div><h4>Laboratórios em R</h4><p>Curvas de indiferença, caixa de Edgeworth e verificação numérica de Slutsky, Roy e Shephard — código executado na própria compilação.</p></div>
+    <div><h4>Diagramas em TikZ</h4><p>Figuras vetoriais no PDF: restrição orçamentária, excedentes, curvas de custo e diagramas de dualidade.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Ler online</h2>
+  <p class="muted">Visualização do PDF (para leitura em tela cheia, use o botão acima).</p>
+  <div class="viewer">
+    <object data="apostila.pdf" type="application/pdf">
+      <iframe src="apostila.pdf" title="Apostila de Microeconomia"></iframe>
+      <p class="fallback">Seu navegador não exibe PDFs embutidos. <a href="apostila.pdf">Abrir a apostila</a>.</p>
+    </object>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <div>
+      <div>Notas de estudo de autoria de <strong>Vítor Wilher</strong>.</div>
+      <div class="muted">Baseadas nos slides da disciplina (Prof. Carlos Eugênio), em Jehle &amp; Reny (2011) e Varian (2015).</div>
+    </div>
+    <div>
+      <div><a href="https://github.com/vitorwilher">GitHub</a> · <a href="apostila.pdf">Apostila (PDF)</a></div>
+      <div class="muted">Fontes em Quarto · compilação com LuaLaTeX + knitr.</div>
+    </div>
+  </div>
+  <div class="wrap muted" style="margin-top:16px;font-size:.84rem">
+    Material de terceiros (livros-texto, slides e listas originais) não é redistribuído aqui — apenas as notas de autoria própria.
+  </div>
+</footer>
+</body>
+</html>
